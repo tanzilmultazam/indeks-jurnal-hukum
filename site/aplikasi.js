@@ -158,7 +158,7 @@ function halPeringkat(jenis) {
       const orcid = penulis && web(o.orcid) ? `, <a href="${esc(o.orcid)}" rel="noopener">ORCID</a>` : "";
       return `<li><span class="no">${no}</span><div>${nama}
       <div class="fakta">${esc(penulis ? o.afiliasi || "Afiliasi tidak tercatat" : jr.penerbit || "Penerbit tidak tercatat")}${orcid}</div>
-      <div class="fakta">${angka(n)} artikel, ${angka(total)} sitasi total, ${total ? Math.round(100 * sendiri / total) : 0}% sitasi sendiri</div></div>
+      <div class="fakta">${angka(n)} artikel, ${angka(total)} sitasi total, ${total ? Math.round(100 * sendiri / total) : 0}% sitasi sendiri</div>${penulis && new Set(o.nama.toLowerCase().split(/\s+/)).size === 1 ? `<div class="fakta tanda">Nama tunggal, profil bisa memuat lebih dari satu orang</div>` : ""}</div>
       <span class="skor"><b>${angka(bersih)}</b> sitasi</span></li>`;
     }).join("");
     document.getElementById("lagi").hidden = semua.length <= pilih.tampil;
