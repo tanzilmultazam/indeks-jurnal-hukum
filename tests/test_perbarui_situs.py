@@ -23,3 +23,11 @@ def test_koreksi_menolak_alamat_tidak_sah(tmp_path):
     except ValueError:
         return
     raise AssertionError
+
+
+def test_alamat_artikel_dipakai_setelah_doaj_dan_dapat_kembali():
+    d = [{"id": "A", "doaj": False, "issn": [], "situs": "http://lama"}]
+    p.terapkan(d, {}, artikel={"A": "https://baru"})
+    assert (d[0]["situs"], d[0]["situs_sumber"], d[0]["situs_openalex"]) == ("https://baru", "artikel", "http://lama")
+    p.terapkan(d, {})
+    assert (d[0]["situs"], d[0]["situs_sumber"]) == ("http://lama", "openalex")

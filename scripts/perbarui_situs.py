@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Memperbaiki alamat situs jurnal, karena alamat di OpenAlex sering tertinggal.
 
-Urutan kepercayaan: data/koreksi_situs.csv, lalu DOAJ, lalu OpenAlex.
+Urutan kepercayaan: data/koreksi_situs.csv, DOAJ, data/situs_artikel.csv (tautan artikel terbaru),
+lalu OpenAlex.
 """
 import csv
 import json
@@ -38,16 +39,23 @@ def dari_doaj(issn):
     return None
 
 
-def terapkan(jurnal, koreksi, cari=dari_doaj):
+def terapkan(jurnal, koreksi, cari=dari_doaj, artikel=None):
+    artikel = artikel or {}
     for j in jurnal:
+        if j.get("situs_sumber", "openalex") == "openalex":
+            j["situs_openalex"] = j["situs"]
         if j["id"] in koreksi:
             j["situs"], j["situs_sumber"] = koreksi[j["id"]], "kurasi"
             continue
         url = cari(j["issn"]) if j["doaj"] else None
         if url:
             j["situs"], j["situs_sumber"] = url, "doaj"
-        elif j.get("situs_sumber") != "doaj":  # DOAJ gagal: pertahankan hasil sebelumnya
-            j["situs_sumber"] = "openalex"
+        elif j.get("situs_sumber") == "doaj" and j["doaj"]:
+            pass  # DOAJ sedang gagal: pertahankan hasil sebelumnya
+        elif j["id"] in artikel:
+            j["situs"], j["situs_sumber"] = artikel[j["id"]], "artikel"
+        else:
+            j["situs"], j["situs_sumber"] = j.get("situs_openalex"), "openalex"
     return Counter(j["situs_sumber"] for j in jurnal)
 
 
@@ -64,7 +72,9 @@ def main():
     berkas = AKAR / "site/data/jurnal.json"
     d = json.loads(berkas.read_text(encoding="utf-8"))
     lama = {j["id"]: j["situs"] for j in d["jurnal"]}
-    hitung = terapkan(d["jurnal"], baca_koreksi(AKAR / "data/koreksi_situs.csv"))
+    a = AKAR / "data/situs_artikel.csv"
+    hitung = terapkan(d["jurnal"], baca_koreksi(AKAR / "data/koreksi_situs.csv"),
+                      artikel=baca_koreksi(a) if a.exists() else {})
     berkas.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     p = AKAR / "site/data/peringkat.json"
     tulis_csv_jurnal(d, json.loads(p.read_text(encoding="utf-8")) if p.exists() else {})
