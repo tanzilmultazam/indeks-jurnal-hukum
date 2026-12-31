@@ -22,6 +22,10 @@ Alur kerja **Perbarui indeks** berjalan tanggal 3 setiap bulan, dan setiap kali 
 
 Peringkat sitasi memerlukan kunci API OpenAlex. Daftar jurnal dapat dibangun tanpa kunci, tetapi kuotanya kecil dan dapat habis dipakai bersama. Buat kunci gratis di <https://openalex.org/settings/api>, lalu simpan di *Settings > Secrets and variables > Actions* dengan nama `OPENALEX_API_KEY`. Jangan menaruh kunci di berkas mana pun.
 
+## Badge
+
+`scripts/buat_badge.py` membuat badge SVG tiap jurnal saat situs diterbitkan (`badge/<id>.svg` dan `badge/<id>-terindeks.svg`). Kode pasangnya tersedia di halaman profil jurnal. Berkasnya tidak disimpan di repositori.
+
 ## Kurasi
 
 Tambahkan satu baris ke `data/kurasi.csv`:

@@ -9,6 +9,7 @@ const INDIKATOR = [
   ["lisensi", "Lisensi", "Lisensi artikel tercatat."]
 ];
 const NAMA = "NusaLex";
+const ALAMAT = "https://tanzilmultazam.github.io/indeks-jurnal-hukum/";
 const PER = 50;
 const isi = document.getElementById("isi");
 // Navigasi halaman bernomor. Mengembalikan indeks awal; "ganti" dipanggil dengan nomor halaman baru.
@@ -148,7 +149,7 @@ function halJurnal(id) {
     <dt>Pengaruh sitasi</dt><dd>${pg ? `${kali(pg[2])}× (rentang ${kali(pg[3])}–${kali(pg[4])}), ${TINGKAT[pg[6]][0].toLowerCase()}` : "Belum dinilai"}. <a href="#/metode">Cara hitung</a></dd>
     <dt>Indeks h</dt><dd>${j.h ?? "Tidak tercatat"}</dd>
     <dt>Porsi topik hukum</dt><dd>${Math.round(j.porsi * 100)}%</dd></dl>
-    <p class="aksi"><a class="tombol" href="https://openalex.org/${j.id}">Lihat di OpenAlex</a><a class="tombol" href="${esc(koreksi)}">Laporkan data keliru</a></p></section>
+    <p class="aksi"><a class="tombol" href="https://openalex.org/${j.id}">Lihat di OpenAlex</a><a class="tombol" href="${esc(koreksi)}">Laporkan data keliru</a>${j.terindeks ? `<button type="button" id="keBadge">Ambil badge</button>` : ""}</p></section>
   <section><h2>Kelengkapan metadata</h2>
     ${j.meta ? `<p class="redup">${angka(j.n)} artikel, ${data.jendela.join("–")}</p><ul class="ukur">${INDIKATOR.map(([k, n, d]) => `<li><span>${n}</span><b>${j.meta[k]}%</b><span class="rel"><i style="width:${j.meta[k]}%"></i></span><span class="fakta">${d}</span></li>`).join("")}</ul>` : "<p>Belum ada artikel tercatat pada periode ini.</p>"}</section></div>
   <h2>Karya per tahun</h2>
@@ -156,10 +157,31 @@ function halJurnal(id) {
   ${asal && asal.atas.length ? `<h2>Jurnal yang paling banyak menyitasi</h2>
   <p class="redup">Sitasi ke artikel terbitan ${papan.jendela.join("–")}, tanpa sitasi sendiri. ${persen(asal.indeks, asal.total)} dari ${angka(asal.total)} sitasi berasal dari ${angka(asal.jumlah)} jurnal di indeks ini. Sisanya dari luar indeks.</p>
   <ul class="papan tanpa">${asal.atas.map(([s, n]) => `<li><div>${tautJurnal(s)}</div><span class="skor"><b>${angka(n)}</b> ${persen(n, asal.total)}</span></li>`).join("")}</ul>` : ""}
+  ${j.terindeks ? `<section class="badge" id="badge"><h2>Badge untuk situs jurnal</h2>
+  <p>Tempel kode ini di situs jurnal. Gambarnya diperbarui otomatis saat data berubah dan selalu tertaut ke halaman ini.</p>
+  <fieldset><legend>Pilih badge</legend>${(pg ? [["", "Dengan kelas Lex"], ["-terindeks", "Terindeks saja"]] : [["-terindeks", "Terindeks"]]).map(([v, t], i) => `<label><input type="radio" name="jenisBadge" value="${v}"${i ? "" : " checked"}><img src="badge/${j.id}${v}.svg" width="260" height="80" alt="Contoh badge: ${t}"><span>${t}</span></label>`).join("")}</fieldset>
+  <label>Kode HTML<textarea id="kodeBadge" rows="4" readonly spellcheck="false"></textarea></label>
+  <p class="aksi"><button type="button" id="salinBadge">Salin kode</button></p>
+  <p class="fakta">Di OJS, buat blok baru lewat plugin Custom Block Manager, tempel kode dalam mode HTML, lalu aktifkan bloknya di sidebar. Badge ini menunjukkan pengaruh sitasi, bukan akreditasi.</p></section>` : ""}
   <h2>Artikel</h2>
   <form class="baris" id="cariArtikel"><label>Kata dalam judul atau abstrak<input type="search" name="q"></label>
   <label>Urutkan<select name="s"><option value="publication_date:desc">Terbaru</option><option value="cited_by_count:desc">Sitasi terbanyak</option></select></label><button>Cari artikel</button></form>
   <ol class="artikel" id="artikel" aria-live="polite"></ol>`;
+  if (j.terindeks) {
+    const kode = document.getElementById("kodeBadge"), salin = document.getElementById("salinBadge");
+    const tulis = () => {
+      const v = document.querySelector("[name=jenisBadge]:checked").value;
+      kode.value = `<a href="${ALAMAT}#/jurnal/${j.id}" target="_blank" rel="noopener"><img src="${ALAMAT}badge/${j.id}${v}.svg" width="260" height="80" alt="Profil jurnal ini di NusaLex, Indeks Jurnal Hukum Indonesia" style="max-width:100%;height:auto"></a>`;
+      salin.textContent = "Salin kode";
+    };
+    document.querySelectorAll("[name=jenisBadge]").forEach(r => r.addEventListener("change", tulis));
+    salin.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(kode.value); salin.textContent = "Kode tersalin"; }
+      catch { kode.focus(); kode.select(); salin.textContent = "Tekan lama lalu salin"; }
+    });
+    document.getElementById("keBadge").addEventListener("click", () => document.getElementById("badge").scrollIntoView());
+    tulis();
+  }
   const f = document.getElementById("cariArtikel");
   const jalan = () => artikel(j.id, f.q.value.trim(), f.s.value);
   f.addEventListener("submit", e => { e.preventDefault(); jalan(); });
@@ -326,6 +348,8 @@ function halMetode() {
   <li>Metadata yang kosong dapat berarti jurnal belum mengirimkannya ke Crossref, atau OpenAlex belum memprosesnya.</li>
   <li>Status akreditasi nasional tidak ditampilkan. Untuk keperluan resmi, periksa <a href="https://sinta.kemdiktisaintek.go.id/journals">situs SINTA</a>.</li>
   <li>Jumlah sitasi mengikuti cakupan OpenAlex dan berbeda dari Scopus atau Google Scholar.</li></ul>
+  <h2>Badge untuk situs jurnal</h2>
+  <p>Setiap jurnal terindeks dapat memasang badge dari halaman profilnya. Ada dua pilihan: dengan kelas Lex, atau hanya tanda terindeks. Badge mengikuti data terbaru, sehingga kelas yang tampil dapat naik atau turun. Badge tidak boleh dipakai sebagai bukti akreditasi.</p>
   <h2>Koreksi</h2>
   <p>Keputusan otomatis dapat diubah lewat kurasi manual yang mencantumkan alasan. <a href="${REPO}/issues/new">Ajukan koreksi</a> atau <a href="${REPO}">lihat kode dan catatan kurasinya</a>.</p>`;
 }

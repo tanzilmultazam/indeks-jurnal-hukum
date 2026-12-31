@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/terbitkan.yml"]
+    paths: ["site/**", "scripts/buat_badge.py", ".github/workflows/terbitkan.yml"]
 
 permissions:
   contents: read
@@ -24,6 +24,8 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - name: Buat badge jurnal
+        run: python3 scripts/buat_badge.py
       - name: Beri nomor versi pada berkas agar browser tidak memakai cache lama
         run: |
           sed -i "s/aplikasi\.js\"/aplikasi.js?v=${GITHUB_SHA::8}\"/; s/gaya\.css\"/gaya.css?v=${GITHUB_SHA::8}\"/" site/index.html

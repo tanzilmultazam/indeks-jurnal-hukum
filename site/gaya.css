@@ -126,3 +126,11 @@ h2 .lex{font-size:1rem}
 .blokLex.lexA:hover{color:#2b1d00}.blokLex.lexB:hover,.blokLex.lexC:hover{color:#fff}.blokLex.lexD:hover{color:#2f3646}
 .blokLex.kosong{border:1.5px dashed #858da0;color:var(--redup)}
 @media(min-width:48rem){.blokLex{width:7rem;min-height:8rem}.blokLex b{font-size:3.9rem}.blokLex .kecil{font-size:1.1rem}}
+.badge fieldset{border:0;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.75rem}
+.badge legend{font-size:.875rem;font-weight:600;margin-bottom:.4rem;padding:0}
+.badge fieldset label{display:grid;grid-template-columns:auto 1fr;gap:.5rem;align-items:center;padding:.75rem;border:1.5px solid var(--garis);border-radius:14px;cursor:pointer;max-width:100%}
+.badge fieldset label:has(:checked){border-color:var(--merah);background:#fdf3f5}
+.badge fieldset img{grid-column:1/-1;max-width:100%;height:auto}
+.badge input{width:1.25rem;min-height:1.25rem;height:1.25rem;margin:0;accent-color:var(--merah)}
+.badge .aksi{margin-top:.75rem}
+textarea{display:block;width:100%;max-width:44rem;margin-top:.25rem;padding:.6rem;font:.85rem/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--tinta);background:var(--kabut);border:1px solid #858da0;border-radius:var(--sudut);resize:vertical}
