@@ -1,0 +1,44 @@
+name: Perbarui indeks
+
+on:
+  schedule:
+    - cron: "17 20 2 * *" # tanggal 3 setiap bulan, 03.17 WIB
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "config.json", "data/kurasi.csv", ".github/workflows/perbarui.yml"]
+
+concurrency:
+  group: perbarui
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  perbarui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest && pytest -q
+      - name: Ambil data OpenAlex
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/bangun_indeks.py
+      - name: Simpan perubahan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site/data
+          if git diff --cached --quiet; then echo "Tidak ada perubahan"; exit 0; fi
+          git commit -m "Perbarui data OpenAlex $(date -u +%F)"
+          git pull --rebase origin main
+          git push
+          gh workflow run terbitkan.yml || true

@@ -1,0 +1,18 @@
+{
+  "nama": "Indeks Jurnal Hukum Indonesia",
+  "singkatan": "IJHI",
+  "negara": "ID",
+  "subbidang_hukum": "3308",
+  "topik_hukum_tambahan": {
+    "T12332": "Comparative constitutional jurisprudence studies",
+    "T10749": "International Law and Human Rights",
+    "T13773": "International Labor and Employment Law"
+  },
+  "min_karya": 10,
+  "porsi_inti": 0.6,
+  "porsi_inti_dengan_nama": 0.4,
+  "porsi_terkait": 0.4,
+  "porsi_terkait_dengan_nama": 0.2,
+  "min_artikel_jendela": 20,
+  "jendela_tahun": 5
+}
