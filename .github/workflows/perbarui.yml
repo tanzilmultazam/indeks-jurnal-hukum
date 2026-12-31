@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 20 2 * *" # tanggal 3 setiap bulan, 03.17 WIB
   workflow_dispatch:
+    inputs:
+      lacak:
+        description: Lacak alamat situs dari artikel terbaru (memakai sekitar 0,1 dolar kuota)
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths: ["scripts/bangun_indeks.py", "config.json", "data/kurasi.csv", ".github/workflows/perbarui.yml"]
@@ -31,6 +36,7 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/bangun_indeks.py
       - name: Lacak alamat dari artikel terbaru
+        if: github.event_name != 'workflow_dispatch' || inputs.lacak
         continue-on-error: true
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}

@@ -5,6 +5,7 @@ Alur: ambil kandidat -> klasifikasi -> kurasi manual -> kelengkapan metadata -> 
 Kunci API dibaca dari variabel lingkungan OPENALEX_API_KEY (opsional, disarankan).
 """
 import csv
+import http.client
 import datetime as dt
 import json
 import os
@@ -65,7 +66,7 @@ def ambil(jalur, **param):
                 raise KuotaHabis(f"Kuota OpenAlex habis (429): {isi}") from e
             if e.code != 429 and e.code < 500:
                 raise RuntimeError(f"HTTP {e.code} untuk {url}: {isi}") from e
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (OSError, http.client.HTTPException, ValueError) as e:  # termasuk unduhan yang terputus
             print(f"  ulang ({e})", file=sys.stderr)
         time.sleep(2 ** coba)
     raise RuntimeError(f"Gagal mengambil {url}")
