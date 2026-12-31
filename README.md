@@ -11,11 +11,13 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `config.json` | Semua ambang klasifikasi dan syarat dasar |
 | `data/kurasi.csv` | Keputusan manual yang mengalahkan hasil otomatis |
 | `data/koreksi_situs.csv` | Alamat situs jurnal yang dikoreksi manual |
+| `data/jenis_penerbit.csv` | Koreksi manual jenis penerbit (PTN, PTS, lembaga negara, nonpemerintah, swasta) |
 | `data/situs_artikel.csv` | Alamat situs yang dilacak dari artikel terbaru (otomatis) |
 | `data/audit_klasifikasi.csv` | Hasil klasifikasi seluruh kandidat, termasuk yang ditolak |
 | `data/topik.csv` | Topik OpenAlex pada jurnal yang masuk |
 | `scripts/bangun_indeks.py` | Pengambilan dan pengolahan data (Python 3.12, tanpa dependensi) |
 | `scripts/bangun_peringkat.py` | Pengaruh sitasi per artikel (ternormalisasi per tahun, dengan rentang bootstrap) serta total sitasi jurnal dan penulis, tanpa sitasi sendiri |
+| `scripts/jenis_penerbit.py` | Mengelompokkan penerbit dan afiliasi penulis dari nama, domain situs, dan koreksi manual |
 | `site/` | Situs statis; data di `site/data/jurnal.json` dan `jurnal.csv` |
 
 ## Pembaruan

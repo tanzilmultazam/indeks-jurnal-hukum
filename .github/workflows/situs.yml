@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["data/koreksi_situs.csv", "scripts/perbarui_situs.py", "scripts/lacak_situs.py", ".github/workflows/situs.yml"]
+    paths: ["data/koreksi_situs.csv", "scripts/perbarui_situs.py", "scripts/lacak_situs.py", "scripts/jenis_penerbit.py", "data/jenis_penerbit.csv", ".github/workflows/situs.yml"]
 
 concurrency:
   group: perbarui
@@ -29,6 +29,8 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/lacak_situs.py
       - run: python scripts/perbarui_situs.py
+      - name: Kelompokkan jenis penerbit
+        run: python scripts/jenis_penerbit.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
