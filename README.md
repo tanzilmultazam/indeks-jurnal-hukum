@@ -1,4 +1,4 @@
-# Indeks Jurnal Hukum Indonesia
+# NusaLex: Indeks Jurnal Hukum Indonesia
 
 Direktori jurnal hukum Indonesia yang disusun otomatis dari [OpenAlex](https://openalex.org). Tiap jurnal ditampilkan bersama kelas pengaruh sitasi (Lex A sampai D), status DOAJ, dan kelengkapan metadatanya (DOI, abstrak, referensi, ORCID, afiliasi, lisensi).
 
