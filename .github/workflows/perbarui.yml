@@ -47,6 +47,8 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/bangun_peringkat.py
+      - name: Pasang data APJHI
+        run: python scripts/pasang_apjhi.py
       - name: Kelompokkan jenis penerbit
         run: python scripts/jenis_penerbit.py
       - name: Simpan perubahan
