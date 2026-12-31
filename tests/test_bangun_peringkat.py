@@ -85,3 +85,21 @@ def test_pengaruh_dinormalisasi_per_tahun():
     assert h["SA"][2] == 1.5 and h["SB"][2] == 0.5
     assert (h["SA"][6], h["SB"][6]) == (1, 4)
     assert h["SA"][5] == 20.0 and h["SB"][5] == 0.0
+
+
+def test_asal_sitasi_tanpa_jurnal_sendiri_dan_tanpa_dua_teratas():
+    k = {}
+    for i in range(60):
+        k[f"T{i}"] = karya(f"T{i}", "ST", 2022, 7, [])
+        k[f"U{i}"] = karya(f"U{i}", "SU", 2022, 2, [])
+    # ST disitasi 3x oleh SA, 2x oleh SB, 1x oleh SC, 1x sendiri per artikel
+    for s, n in [("SA", 3), ("SB", 2), ("SC", 1), ("ST", 1)]:
+        for x in range(n):
+            w = f"{s}{x}"
+            k[w] = karya(w, s, 2026, 0, [], [f"T{i}" for i in range(60)])
+    h = p.hitung_asal(k, J, {"min_artikel": 50, "bootstrap": 100, "batas_tinggi": 2})
+    a = h["ST"]
+    assert a["total"] == 360 and a["indeks"] == 360 and a["jumlah"] == 3
+    assert a["atas"] == [["SA", 180], ["SB", 120], ["SC", 60]]
+    assert h["SU"]["atas"] == []
+    assert a["tanpa2"][0] == round(1 / 1.5, 2) and h["SU"]["tanpa2"][0] == round(2 / 1.5, 2)

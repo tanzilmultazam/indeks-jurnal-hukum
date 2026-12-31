@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bangun_indeks import AKAR, ambil  # noqa: E402
+from bangun_indeks import AKAR, NAMA_HUKUM_ISLAM, ambil  # noqa: E402
 
 PERIODE = ("semua", "jendela")
 JUMLAH_PENULIS = 100
@@ -129,9 +129,41 @@ def tingkat(bawah, atas, tinggi):
     return 4 if atas < 1 else 3
 
 
-def hitung_pengaruh(korpus, jendela, cfg):
+def asal_sitasi(korpus):
+    """Untuk tiap artikel: jumlah sitasi dari tiap jurnal terindeks lain."""
+    asal = collections.defaultdict(collections.Counter)
+    for w in korpus.values():
+        for r in w["rujukan"]:
+            t = korpus.get(r)
+            if t and t["jurnal"] != w["jurnal"]:
+                asal[r][w["jurnal"]] += 1
+    return asal
+
+
+def hitung_asal(korpus, jendela, cfg):
+    """Dari jurnal mana sitasi berasal, dan pengaruh jurnal tanpa dua penyitasi terbesarnya."""
+    bersih, asal = bersih_per_karya(korpus), asal_sitasi(korpus)
+    total, sumber = collections.Counter(), collections.defaultdict(collections.Counter)
+    for i, w in korpus.items():
+        if jendela[0] <= w["tahun"] <= jendela[1]:
+            total[w["jurnal"]] += bersih[i]
+            sumber[w["jurnal"]].update(asal[i])
+    urut = {j: sorted(c.items(), key=lambda x: (-x[1], x[0])) for j, c in sumber.items()}
+    dua = {j: {s for s, _ in u[:2]} for j, u in urut.items()}
+    # Pengurangan yang sama diterapkan pada semua jurnal, sehingga rata-ratanya tetap sebanding.
+    sisa = {i: max(0, bersih[i] - sum(n for s, n in asal[i].items() if s in dua.get(w["jurnal"], ())))
+            for i, w in korpus.items()}
+    hasil = {}
+    for b in hitung_pengaruh(korpus, jendela, cfg, sisa):
+        j = b[0]
+        hasil[j] = {"total": total[j], "indeks": sum(sumber[j].values()), "jumlah": len(sumber[j]),
+                    "atas": [list(x) for x in urut.get(j, [])[:5]], "tanpa2": [b[2], b[3], b[4], b[6]]}
+    return hasil
+
+
+def hitung_pengaruh(korpus, jendela, cfg, bersih=None):
     """Rata-rata sitasi ternormalisasi per tahun, porsi 10% teratas, dan rentang bootstrap 95%."""
-    bersih = bersih_per_karya(korpus)
+    bersih = bersih or bersih_per_karya(korpus)
     per_tahun = collections.defaultdict(list)
     for i, w in korpus.items():
         if jendela[0] <= w["tahun"] <= jendela[1]:
@@ -228,6 +260,30 @@ def identitas(korpus, ids):
                 "afiliasi": inst[a].most_common(1)[0][0] if inst[a] else None} for a in nama}
 
 
+def lapor_kelompok(korpus, jendela, islam):
+    """Diagnostik: apakah jurnal hukum Islam menyitasi lebih banyak, dan dari mana sitasinya."""
+    n, ruj, arus = collections.Counter(), collections.Counter(), collections.Counter()
+    kena, luar = collections.Counter(), collections.Counter()
+    bersih = bersih_per_karya(korpus)
+    for i, w in korpus.items():
+        if not jendela[0] <= w["tahun"] <= jendela[1]:
+            continue
+        a = w["jurnal"] in islam
+        n[a] += 1
+        kena[a] += bersih[i]
+        ruj[a] += len(w["rujukan"])
+    for w in korpus.values():
+        for r in w["rujukan"]:
+            t = korpus.get(r)
+            if t and t["jurnal"] != w["jurnal"] and jendela[0] <= t["tahun"] <= jendela[1]:
+                arus[w["jurnal"] in islam, t["jurnal"] in islam] += 1
+    for a, nama in ((True, "Islam"), (False, "lain")):
+        dalam = arus[True, a] + arus[False, a]
+        print(f"::notice::Kelompok {nama}: {n[a]} artikel, {kena[a] / n[a]:.2f} sitasi/artikel, "
+              f"{ruj[a] / n[a]:.1f} rujukan/artikel, sitasi dari indeks {dalam}, "
+              f"dari jurnal hukum Islam {arus[True, a]}, di luar indeks {kena[a] - dalam}")
+
+
 def main():
     print("::notice::Kunci OpenAlex " + ("terpasang" if os.environ.get("OPENALEX_API_KEY", "").strip() else "BELUM terpasang (secret OPENALEX_API_KEY kosong)"))
     d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
@@ -241,6 +297,9 @@ def main():
 
     cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))["pengaruh"]
     pengaruh = hitung_pengaruh(korpus, jendela, cfg)
+    asal = hitung_asal(korpus, jendela, cfg)
+    islam = {j["id"] for j in jurnal if NAMA_HUKUM_ISLAM.search(j["nama"])}
+    lapor_kelompok(korpus, jendela, islam)
     hj = hitung_jurnal(korpus, jendela)
     kotor = kotor_penulis(korpus, jendela)
     ingat = {}
@@ -258,7 +317,7 @@ def main():
     orang = identitas(korpus, {a for p in PERIODE for a, _ in atas[p]})
     hasil = {
         "diperbarui": d["diperbarui"], "jendela": jendela, "artikel": len(korpus),
-        "pengaruh": pengaruh, "pengaruh_cfg": cfg,
+        "pengaruh": pengaruh, "pengaruh_cfg": cfg, "asal": asal,
         # Kolom: id, artikel, sitasi total, sitasi sendiri, sitasi bersih
         "jurnal": {p: sorted(([k, n, s, x, max(0, s - x)] for k, (n, s, x) in hj[p].items() if n),
                              key=lambda b: (-b[4], b[0])) for p in PERIODE},
