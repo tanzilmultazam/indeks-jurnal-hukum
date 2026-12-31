@@ -57,3 +57,13 @@ button:hover{background:var(--tinta);color:#fff}
  .dua{grid-template-columns:1fr 1fr}
  .baris{grid-template-columns:minmax(0,1fr) 14rem auto}
 }
+[hidden]{display:none!important}
+.tab{margin:1rem 0;border-bottom:1px solid var(--garis)}
+.tab a{padding:.6rem 0;font-weight:600;text-decoration:none;margin-bottom:-1px}
+.tab a[aria-current]{color:var(--tinta);border-bottom:3px solid var(--merah)}
+.periode{max-width:18rem;margin:1.25rem 0}
+.papan{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinta)}
+.papan li{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;gap:.25rem .5rem;padding:.8rem 0;border-bottom:1px solid var(--garis);font-variant-numeric:tabular-nums}
+.no{font-weight:700;color:var(--merah);font-size:1.0625rem}
+.skor{text-align:right;font-size:.8rem;color:var(--redup)}
+.skor b{display:block;font-size:1.35rem;line-height:1.2;color:var(--tinta)}

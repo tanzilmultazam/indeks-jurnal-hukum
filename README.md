@@ -13,13 +13,14 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `data/audit_klasifikasi.csv` | Hasil klasifikasi seluruh kandidat, termasuk yang ditolak |
 | `data/topik.csv` | Topik OpenAlex pada jurnal yang masuk |
 | `scripts/bangun_indeks.py` | Pengambilan dan pengolahan data (Python 3.12, tanpa dependensi) |
+| `scripts/bangun_peringkat.py` | Peringkat sitasi jurnal dan penulis tanpa sitasi sendiri |
 | `site/` | Situs statis; data di `site/data/jurnal.json` dan `jurnal.csv` |
 
 ## Pembaruan
 
 Alur kerja **Perbarui indeks** berjalan tanggal 3 setiap bulan, dan setiap kali `config.json`, `data/kurasi.csv`, atau skrip berubah.
 
-Kunci API OpenAlex tidak wajib, tetapi disarankan karena kuota tanpa kunci kecil dan dapat habis dipakai bersama. Buat kunci gratis di <https://openalex.org/settings/api>, lalu simpan di *Settings > Secrets and variables > Actions* dengan nama `OPENALEX_API_KEY`. Jangan menaruh kunci di berkas mana pun.
+Peringkat sitasi memerlukan kunci API OpenAlex. Daftar jurnal dapat dibangun tanpa kunci, tetapi kuotanya kecil dan dapat habis dipakai bersama. Buat kunci gratis di <https://openalex.org/settings/api>, lalu simpan di *Settings > Secrets and variables > Actions* dengan nama `OPENALEX_API_KEY`. Jangan menaruh kunci di berkas mana pun.
 
 ## Kurasi
 

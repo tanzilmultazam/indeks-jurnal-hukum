@@ -15,7 +15,8 @@ const angka = n => Number(n || 0).toLocaleString("id-ID");
 const web = u => /^https?:\/\//i.test(u || "") ? u : null;
 const tgl = s => new Date(s + "T00:00:00Z").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const lipat = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-let data, peta;
+let data, peta, papan = null;
+const pilih = { periode: "semua", tampil: PER };
 const saring = { q: "", status: "terindeks", sinta: "", doaj: "", urut: "nama", tampil: PER };
 
 const batang = j => j.meta
@@ -136,6 +137,37 @@ async function artikel(id, q, urut) {
   }
 }
 
+function halPeringkat(jenis) {
+  if (!papan) { isi.innerHTML = `<h1>Peringkat belum tersedia</h1><p>Perhitungannya belum selesai. <a href="#/">Kembali ke daftar jurnal</a></p>`; return; }
+  const penulis = jenis === "penulis", J = papan.jendela.join("–");
+  document.title = `Peringkat ${jenis} | ${data.ambang.nama}`;
+  pilih.tampil = PER;
+  isi.innerHTML = `<h1>${penulis ? "Penulis" : "Jurnal"} paling banyak disitasi, tanpa sitasi sendiri</h1>
+  <nav class="tab" aria-label="Jenis peringkat"><a href="#/peringkat/penulis"${penulis ? ' aria-current="page"' : ""}>Penulis</a><a href="#/peringkat/jurnal"${penulis ? "" : ' aria-current="page"'}>Jurnal</a></nav>
+  <p>${penulis ? "Sitasi ke artikel penulis di jurnal terindeks, dikurangi sitasi dari karya yang juga ia tulis." : "Sitasi ke artikel jurnal, dikurangi sitasi dari artikel di jurnal yang sama."} Angka ini bukan ukuran mutu. <a href="#/metode">Baca cara hitungnya</a></p>
+  <label class="periode">Artikel yang dihitung<select id="periode"><option value="semua">Semua tahun terbit</option><option value="jendela"${pilih.periode === "jendela" ? " selected" : ""}>Terbit ${J}</option></select></label>
+  <ol class="papan" id="papan"></ol>
+  <button class="lagi" id="lagi" type="button">Tampilkan ${PER} lagi</button>`;
+  const gambar = () => {
+    const semua = papan[jenis][pilih.periode].filter(b => penulis || peta.has(b[0]));
+    let no = 0, lalu = null;
+    const baris = semua.map((b, i) => { if (b[4] !== lalu) { no = i + 1; lalu = b[4]; } return [no, b]; });
+    document.getElementById("papan").innerHTML = baris.slice(0, pilih.tampil).map(([no, [id, n, total, sendiri, bersih]]) => {
+      const o = penulis ? papan.orang[id] : null, jr = penulis ? null : peta.get(id);
+      const nama = penulis ? `<a class="nama" href="https://openalex.org/${id}" rel="noopener">${esc(o.nama)}</a>` : `<a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>`;
+      const orcid = penulis && web(o.orcid) ? `, <a href="${esc(o.orcid)}" rel="noopener">ORCID</a>` : "";
+      return `<li><span class="no">${no}</span><div>${nama}
+      <div class="fakta">${esc(penulis ? o.afiliasi || "Afiliasi tidak tercatat" : jr.penerbit || "Penerbit tidak tercatat")}${orcid}</div>
+      <div class="fakta">${angka(n)} artikel, ${angka(total)} sitasi total, ${total ? Math.round(100 * sendiri / total) : 0}% sitasi sendiri</div></div>
+      <span class="skor"><b>${angka(bersih)}</b> sitasi</span></li>`;
+    }).join("");
+    document.getElementById("lagi").hidden = semua.length <= pilih.tampil;
+  };
+  document.getElementById("periode").addEventListener("change", e => { pilih.periode = e.target.value; pilih.tampil = PER; gambar(); });
+  document.getElementById("lagi").addEventListener("click", () => { pilih.tampil += PER; gambar(); });
+  gambar();
+}
+
 function halMetode() {
   document.title = `Metode | ${data.ambang.nama}`;
   const a = data.ambang, p = x => `${Math.round(x * 100)}%`;
@@ -151,7 +183,14 @@ function halMetode() {
   <ul><li>Memiliki ISSN yang tercatat.</li><li>Ada karya tercatat pada tahun ini atau tahun lalu.</li>
   <li>Sedikitnya ${a.min_artikel_jendela} artikel pada ${data.jendela.join("–")}.</li><li>Tidak ditandai OpenAlex sebagai dugaan jurnal bajakan.</li></ul>
   <h2>Yang tidak dinilai</h2>
-  <p>Indeks ini tidak memeriksa mutu telaah sejawat, etika penerbitan, atau kelayakan dewan editor. Tidak ada skor gabungan atau peringkat buatan sendiri.</p>
+  <p>Indeks ini tidak memeriksa mutu telaah sejawat, etika penerbitan, atau kelayakan dewan editor. Tidak ada skor gabungan.</p>
+  ${papan ? `<h2>Peringkat sitasi</h2>
+  <ul><li>Jurnal: sitasi dari artikel di jurnal yang sama tidak dihitung.</li>
+  <li>Penulis: hanya artikel di jurnal terindeks yang dihitung. Sitasi dari karya apa pun yang juga ditulis penulis itu dikurangkan. Sitasi dari rekan penulisnya tetap dihitung.</li>
+  <li>Semua penulis sebuah artikel mendapat jumlah sitasi yang sama, tanpa memandang urutan nama.</li>
+  <li>OpenAlex mengenali penulis secara otomatis. Dua orang bernama sama bisa tergabung, dan satu orang bisa terpecah menjadi beberapa profil.</li>
+  <li>Jurnal dan penulis yang lebih lama aktif cenderung lebih tinggi. Pilih terbitan ${papan.jendela.join("–")} untuk perbandingan yang lebih setara.</li>
+  <li>Peringkat ini tidak dirancang untuk menilai kinerja dosen, kenaikan jabatan, atau mutu artikel.</li></ul>` : ""}
   <h2>Keterbatasan data</h2>
   <ul><li>Jurnal yang belum masuk OpenAlex, atau tidak tercatat berasal dari Indonesia, tidak muncul di sini.</li>
   <li>Metadata yang kosong dapat berarti jurnal belum mengirimkannya ke Crossref, atau OpenAlex belum memprosesnya.</li>
@@ -164,12 +203,17 @@ function halMetode() {
 function rute(awal) {
   const m = location.hash.match(/^#\/jurnal\/(S\d+)$/);
   urutan++;
-  if (m) halJurnal(m[1]); else if (location.hash === "#/metode") halMetode(); else halDaftar();
+  const pr = location.hash.match(/^#\/peringkat\/(penulis|jurnal)$/);
+  if (m) halJurnal(m[1]); else if (pr) halPeringkat(pr[1]); else if (location.hash === "#/metode") halMetode(); else halDaftar();
   if (awal !== true) { scrollTo(0, 0); isi.focus({ preventScroll: true }); }
 }
 
-fetch("data/jurnal.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
-  data = d;
+Promise.all([
+  fetch("data/jurnal.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch("data/peringkat.json").then(r => r.ok ? r.json() : null).catch(() => null)
+]).then(([d, p]) => {
+  data = d; papan = p;
+  document.getElementById("navPeringkat").hidden = !p;
   d.jurnal.forEach(j => { j._cari = lipat([j.nama, j.penerbit, ...j.issn].join(" ")); });
   peta = new Map(d.jurnal.map(j => [j.id, j]));
   document.getElementById("tanggal").textContent = `Diperbarui ${tgl(d.diperbarui)}.`;
