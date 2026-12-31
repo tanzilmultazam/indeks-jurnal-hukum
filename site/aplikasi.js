@@ -771,7 +771,7 @@ function halMetode() {
   <p>Profil jurnal mengelompokkan artikel menurut volume dan nomor, untuk tiga tahun terbit terakhir jurnal itu. Tiap edisi memuat:</p>
   <ul><li>Penulis internal: persentase penulis yang berafiliasi di lembaga penerbit, dari penulis yang afiliasinya tercatat. Kosong untuk asosiasi, yayasan, dan penerbit swasta.</li>
   <li>Lembaga luar penerbit: jumlah lembaga berbeda di luar penerbit, bukan jumlah penulis. Lembaga luar negeri ikut dihitung.</li>
-  <li>Dari provinsi lain: lembaga di Indonesia yang provinsinya berbeda dari penerbit. Provinsi diambil dari lokasi lembaga di OpenAlex, dengan koreksi untuk Banten dan provinsi pemekaran. Lembaga negara tingkat pusat dianggap berada di DKI Jakarta.</li>
+  <li>Dari provinsi lain: lembaga di Indonesia yang provinsinya berbeda dari penerbit. Provinsi diambil dari lokasi lembaga di OpenAlex, dengan koreksi untuk Banten dan provinsi pemekaran. Untuk asosiasi, yayasan, dan penerbit swasta, provinsinya diambil dari alamat di situs jurnal atau di Garuda. Lembaga negara tingkat pusat dianggap berada di DKI Jakarta kecuali alamatnya tercatat lain.</li>
   <li>Provinsi: jumlah provinsi asal penulis, termasuk provinsi penerbit.</li>
   <li>Negara: jumlah negara asal penulis, termasuk Indonesia. Negara lain dipisah menjadi Asia Tenggara dan kawasan lain.</li>
   <li>Lembaga yang tidak dikenali OpenAlex tidak ikut dihitung, sehingga angkanya bisa lebih rendah dari kenyataan. Kampus dengan banyak lokasi hanya dicatat di satu provinsi.</li>

@@ -1,4 +1,5 @@
 """Keberagaman asal penulis per edisi, untuk tiga tahun terbit terakhir tiap jurnal. Dipakai hitung_afiliasi.py."""
+import csv
 import re
 from collections import Counter, defaultdict
 
@@ -39,6 +40,28 @@ def provinsi_rumah(ids, provinsi):
     return c.most_common(1)[0][0] if c else None
 
 
+def provinsi_penerbit(jurnal, berkas):
+    """{ID jurnal: provinsi} dari data/provinsi_penerbit.csv; berlaku untuk semua jurnal penerbit yang sama.
+
+    Lembaga negara tingkat pusat yang tidak dicatat di sana dianggap berada di DKI Jakarta.
+    """
+    with berkas.open(encoding="utf-8", newline="") as f:
+        catatan = {b["kunci"]: b["provinsi"] for b in csv.DictReader(f)}
+    salah = set(catatan.values()) - set(PROVINSI.values())
+    if salah:
+        raise ValueError(f"Provinsi tidak dikenal: {salah}")
+    langsung = {j["id"]: catatan.get(j["id"]) or catatan.get(j["penerbit"]) for j in jurnal}
+    grup = {j["pn"]: langsung[j["id"]] for j in jurnal if j.get("pn") and langsung[j["id"]]}
+    hasil = {}
+    for j in jurnal:
+        p = langsung[j["id"]] or grup.get(j.get("pn"))
+        if not p and j.get("jenis") == "negara" and not re.search(r"kantor wilayah|daerah|pengadilan", (j["penerbit"] or "").lower()):
+            p = "DKI Jakarta"
+        if p:
+            hasil[j["id"]] = p
+    return hasil
+
+
 class Hitungan:
     def __init__(self):
         self.artikel = self.penulis = self.tercatat = self.internal = 0
@@ -51,10 +74,10 @@ class Hitungan:
                 sorted(nomor(p) for p in self.provinsi), sorted(self.negara, key=lambda c: (c != "ID", c not in ASIA_TENGGARA, c))]
 
 
-def hitung_edisi(karya, rumah, dari_sendiri, provinsi, nomor, tahun_kini, pusat=frozenset()):
+def hitung_edisi(karya, rumah, dari_sendiri, provinsi, nomor, tahun_kini, tetapan=None):
     """Per jurnal: {"p": provinsi penerbit, "t": total tiga tahun, "e": [[volume, nomor, tahun, *angka], …]} dari yang terbaru.
 
-    pusat: jurnal lembaga negara tingkat pusat, yang tidak ada di daftar lembaga OpenAlex tetapi berkedudukan di Jakarta.
+    tetapan: {jurnal: provinsi penerbit} yang ditentukan di luar OpenAlex; didahulukan.
     """
     per = defaultdict(list)
     for w in karya:
@@ -64,7 +87,7 @@ def hitung_edisi(karya, rumah, dari_sendiri, provinsi, nomor, tahun_kini, pusat=
     for j, daftar in per.items():
         akhir = max(w["publication_year"] for w in daftar)
         ids, dikenal = rumah.get(j, (set(), False))
-        asal = provinsi_rumah(ids, provinsi) or ("DKI Jakarta" if j in pusat else None)
+        asal = (tetapan or {}).get(j) or provinsi_rumah(ids, provinsi)
         edisi, tahun, total = defaultdict(Hitungan), defaultdict(Counter), Hitungan()
         for w in daftar:
             if w["publication_year"] <= akhir - JUMLAH_TAHUN:

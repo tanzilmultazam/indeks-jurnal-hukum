@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR, KuotaHabis, ambil  # noqa: E402
 from bangun_peringkat import kelompok_jurnal, pendek, semua_karya  # noqa: E402
-from edisi import hitung_edisi, peta_provinsi  # noqa: E402
+from edisi import hitung_edisi, peta_provinsi, provinsi_penerbit  # noqa: E402
 from kelompok_penerbit import domain, nama_indonesia  # noqa: E402
 from susun_penerbit import PADANAN  # noqa: E402
 
@@ -165,8 +165,8 @@ def main():
         cursor = r["meta"].get("next_cursor") if r["results"] else None
     rumah = peta_rumah(jurnal, lembaga)
     provinsi, edisi = peta_provinsi(lembaga), {}
-    nama_provinsi = {p: i for i, p in enumerate(sorted({p for p in provinsi.values() if p}))}
-    pusat = {j["id"] for j in jurnal if j["jenis"] == "negara" and not re.search(r"kantor wilayah|daerah|pengadilan", (j["penerbit"] or "").lower())}
+    tetapan = provinsi_penerbit(semua, AKAR / "data/provinsi_penerbit.csv")
+    nama_provinsi = {p: i for i, p in enumerate(sorted({p for p in provinsi.values() if p} | set(tetapan.values())))}
     contoh = set(filter(None, os.environ.get("CONTOH", "").split(",")))  # uji coba pada beberapa jurnal, tanpa menyimpan
     if contoh:
         semua = [j for j in semua if j["id"] in contoh]
@@ -177,7 +177,7 @@ def main():
         karya = list(semua_karya(saring, "id,authorships,primary_location,publication_year,biblio"))
         milik = {i: rumah[i] for i in ids if i in rumah}
         baru = hitung_edisi(karya, {i: (r[0], bool(r[0])) for i, r in milik.items()}, penguji(milik), provinsi,
-                            nama_provinsi.get, kini, pusat)
+                            nama_provinsi.get, kini, tetapan)
         karya = [w for w in karya if w["publication_year"] <= sampai]
         return baru, dict(hitung(karya, milik)), dict(hitung_negara(karya)), dict(hitung_lembaga(karya))
 
@@ -195,6 +195,9 @@ def main():
         print("CONTOH2 " + json.dumps(ringkas_lembaga(asal), ensure_ascii=False, separators=(",", ":")))
         print("Tanpa provinsi", sum(p is None for p in provinsi.values()), Counter((x.get("geo") or {}).get("region") for x in lembaga if not provinsi[pendek(x["id"])]).most_common(20))
         return
+    kosong = [j["nama"] for j in semua if j["id"] in edisi and edisi[j["id"]]["p"] < 0]
+    print(f"::notice::Edisi: {sum(len(x['e']) for x in edisi.values())} edisi dari {len(edisi)} jurnal; provinsi penerbit kosong {len(kosong)}")
+    print("Provinsi penerbit kosong:\n" + "\n".join(kosong))
     LUARAN_EDISI.write_text(json.dumps({"provinsi": list(nama_provinsi), "jurnal": dict(sorted(edisi.items()))}, ensure_ascii=False,
                                        separators=(",", ":")), encoding="utf-8")
     LUARAN.write_text(json.dumps({"diperbarui": d["diperbarui"], "jendela": [dari, sampai], "jurnal": dict(sorted(hasil.items())),
