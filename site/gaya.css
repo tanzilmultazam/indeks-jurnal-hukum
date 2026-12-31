@@ -56,10 +56,6 @@ button:hover,.tombol:hover,.baris button{background:var(--merah);color:#fff}
  .baris{grid-template-columns:minmax(0,1fr) 14rem auto}
 }
 [hidden]{display:none!important}
-.tab{gap:.3rem;margin:1.25rem 0;padding:.3rem;background:var(--kabut);border-radius:14px;max-width:34rem}
-.tab a{flex:1;display:flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.3rem .5rem;text-align:center;line-height:1.15;font-weight:650;text-decoration:none;color:var(--tinta);border-radius:var(--sudut)}
-.tab a:hover{background:#fff;color:var(--merah)}
-.tab a[aria-current]{background:var(--merah);color:#fff}
 .periode{max-width:18rem;margin:1.25rem 0}
 .papan{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinta)}
 .papan li{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;gap:.25rem .5rem;padding:.8rem 0;border-bottom:1px solid var(--garis);font-variant-numeric:tabular-nums}
@@ -98,24 +94,14 @@ select{appearance:none;padding-right:2.1rem;background:#fff url("data:image/svg+
 .lex{display:inline-block;padding:.12rem .5rem;border-radius:6px;font-size:.8rem;font-weight:700;line-height:1.35;white-space:nowrap;vertical-align:.1em}
 h2 .lex{font-size:1rem}
 .lexA{background:var(--emas);color:#2b1d00}.lexB{background:var(--merah);color:#fff}.lexC{background:var(--biru);color:#fff}.lexD{background:#dde2ea;color:#2f3646}
-.pita{display:flex;gap:4px;margin-top:1.5rem}
-.pita button{flex:var(--n) 1 0;min-width:4.3rem;flex-direction:column;align-items:flex-start;gap:0;min-height:4.2rem;padding:.5rem .6rem;border:0;border-radius:6px;font-weight:500;line-height:1.25;text-align:left;white-space:nowrap}
-.pita button:first-child{border-radius:14px 6px 6px 14px}.pita button:last-child{border-radius:6px 14px 14px 6px}
-.pita button.lexA,.pita button.lexA:hover{background:var(--emas);color:#2b1d00}.pita button.lexB:hover{background:var(--merah)}.pita button.lexC:hover{background:var(--biru)}
-.pita button.lexD,.pita button.lexD:hover{background:#dde2ea;color:#2f3646}
-.pita button:hover b{text-decoration:underline}
-.pita button[aria-pressed=true]{outline:3px solid var(--tinta);outline-offset:2px}
-.pita b{font-size:1.05rem}
 .kelas{list-style:none;padding:0;margin:.5rem 0}.kelas li{margin:.4rem 0}
 .aksi{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
 .daftar,.papan{border-top-color:var(--merah)}
 .papan+.halaman,.daftar+.halaman{padding-top:.25rem}
-@media(max-width:30rem){.jurnalKata{display:none}}
 @media(min-width:48rem){
  .spandukIsi{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:2rem}
  .utama a{flex:none;min-width:7rem}
  .merek img{height:5rem}
- .pita button{min-width:6.2rem}
 }
 .kepala{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start;margin-top:1.75rem}
 .kepala h1{margin-top:0}
@@ -144,7 +130,6 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .filter summary{min-height:2rem}
 .legenda{margin:.75rem 0 0;color:var(--tinta)}
 .legenda p{margin:0 0 .6rem;color:var(--redup)}.legenda b{color:var(--tinta)}
-.pita{margin-top:1.25rem}
 .hitung{margin-top:.25rem}
 .tautan{min-height:2rem;padding:0 .3rem;border:0;background:none;color:var(--biru);text-decoration:underline;font-weight:500}
 .tautan:hover{background:none;color:var(--merah)}
@@ -165,8 +150,6 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
  .filter summary{display:none}
  .filter>div{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:0}
 }
-.jurnalKata{display:none}
-@media(min-width:48rem){.jurnalKata{display:inline}}
 .spandukIsi{grid-template-columns:minmax(0,1fr)}
 @media(min-width:48rem){.spandukIsi{grid-template-columns:minmax(0,1fr) auto}}
 @media(max-width:22rem){.merek img{height:3.25rem}.nl{font-size:1.75rem}.oleh{font-size:.95rem}.utama{gap:.35rem}.utama a{padding-inline:.4rem}}
@@ -188,7 +171,6 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .tabLex .lexC[aria-pressed=true]{background:var(--biru)}
 .tabLex .lexD[aria-pressed=true]{background:#2f3646}
 .tabLex .lexSemua[aria-pressed=true]{background:var(--tinta)}
-.tabLex:not([hidden])+.awalDaftar>.papan{border-top:0;margin-top:0}
 .artiLex{margin:.9rem 0 0;color:var(--redup)}.artiLex b{color:var(--tinta)}
 @media(min-width:48rem){.tabLex button{flex-direction:row;gap:.5rem;flex:0 1 9rem;min-height:3rem}}
 .tabLex [data-lex="0"]{flex-grow:1.2}
@@ -205,3 +187,9 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .kepala .cap{margin-top:.75rem}
 @media(max-width:47.99rem){.pilihan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pilihan .periode{max-width:none}}
 @media(min-width:48rem){.pilihan .periode{flex:1 1 12rem}}
+.daftar{border-top:1px solid var(--garis)}
+.artiLex:empty{display:none}
+.tabLex~.hitung{margin-top:.6rem}
+.uji{margin-top:1.25rem}
+.nilai+.fakta{margin-top:-.4rem}
+@media(min-width:48rem){.filter>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
