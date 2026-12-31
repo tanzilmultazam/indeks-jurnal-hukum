@@ -30,6 +30,8 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/bangun_indeks.py
+      - name: Perbarui alamat situs dari DOAJ dan koreksi manual
+        run: python scripts/perbarui_situs.py
       - name: Hitung peringkat sitasi
         continue-on-error: true # bila gagal, peringkat lama tetap dipakai
         env:
