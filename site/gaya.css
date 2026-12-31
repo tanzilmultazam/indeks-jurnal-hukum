@@ -171,3 +171,10 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 @media(min-width:48rem){.spandukIsi{grid-template-columns:minmax(0,1fr) auto}}
 @media(max-width:22rem){.merek img{height:3.25rem}.nl{font-size:1.75rem}.oleh{font-size:.95rem}.utama{gap:.35rem}.utama a{padding-inline:.4rem}}
 @media(max-width:22rem){.tahun{gap:2px}.tahun li{font-size:.62rem}}
+.kelompok{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.25rem 0 .6rem}
+.kelompok a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.5rem;padding:.2rem .8rem;border:1px solid var(--merah);border-radius:999px;color:var(--merah);font-weight:650;text-decoration:none;line-height:1.15}
+.kelompok a:hover{background:var(--kabut)}
+.kelompok a[aria-current]{background:var(--merah);color:#fff}
+.kelompok span{font-weight:500;font-variant-numeric:tabular-nums}
+#ringkas{max-width:44rem}
+@media(max-width:30rem){.kelompok{gap:.4rem}.kelompok a{padding-inline:.65rem;font-size:.95rem}}

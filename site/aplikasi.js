@@ -39,7 +39,7 @@ const web = u => /^https?:\/\//i.test(u || "") ? u : null;
 const tgl = s => new Date(s + "T00:00:00Z").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const lipat = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 let data, peta, papan = null;
-const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tingkat", hal: { penulis: 1, jurnal: 1, asal: 1 } };
+const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tingkat", kel: { penulis: "", jurnal: "" }, hal: { penulis: 1, jurnal: 1, asal: 1 } };
 const LEX = { 1: "A", 2: "B", 3: "C", 4: "D" };
 const lencana = t => `<span class="lex lex${LEX[t]}">Lex ${LEX[t]}</span>`;
 const TINGKAT = {
@@ -154,6 +154,7 @@ function halJurnal(id) {
   <div class="dua"><section><h2>Identitas</h2><dl class="isian">
     <dt>ISSN</dt><dd>${esc(j.issn.join(", ") || "Tidak tercatat")}</dd>
     <dt>Situs</dt><dd>${web(j.situs) ? `<a href="${esc(j.situs)}" rel="noopener nofollow">${esc(j.situs.replace(/^https?:\/\//, "").replace(/\/$/, "")).replace(/\//g, "/<wbr>")}</a>` : "Tidak tercatat"}${web(j.situs) && (j.situs_sumber || "openalex") === "openalex" ? `<br><span class="fakta">Menurut OpenAlex, mungkin sudah pindah</span>` : ""}</dd>
+    ${j.jenis === undefined ? "" : `<dt>Jenis penerbit</dt><dd>${j.jenis ? `<a href="#/peringkat/jurnal/${j.jenis}">${KELOMPOK[j.jenis][0]}</a>` : KELOMPOK.belum[0]}</dd>`}
     <dt>Akreditasi</dt><dd><a href="https://sinta.kemdiktisaintek.go.id/journals" rel="noopener">Periksa di situs SINTA</a></dd>
     <dt>DOAJ</dt><dd>${j.doaj ? "Terdaftar" : "Tidak terdaftar"}</dd>
     <dt>Biaya terbit</dt><dd>${j.apc ? `${esc(j.apc[1])} ${angka(j.apc[0])}` : "Tidak tercatat"}</dd>
@@ -263,16 +264,39 @@ function halAsal() {
   gambar();
 }
 
-function halPeringkat(jenis) {
+// Kelompok penerbit jurnal atau afiliasi penulis. Diisi oleh scripts/jenis_penerbit.py.
+const KELOMPOK = {
+  ptn: ["PTN", "perguruan tinggi negeri, termasuk UIN, IAIN, dan perguruan tinggi kedinasan"],
+  pts: ["PTS", "perguruan tinggi swasta"],
+  negara: ["Lembaga negara", "kementerian, badan, dan lembaga negara"],
+  nonpemerintah: ["Lembaga nonpemerintah", "lembaga riset, asosiasi, dan yayasan di luar pemerintah", "Nonpemerintah"],
+  swasta: ["Penerbit swasta", "PT, CV, dan penerbit komersial"],
+  belum: ["Belum dikelompokkan", "data yang tersedia belum cukup untuk menentukan jenisnya", "Belum jelas"]
+};
+const jenisDari = x => x?.jenis || "belum";
+
+function halPeringkat(jenis, kel = "") {
   if (!papan) { isi.innerHTML = `<h1>Peringkat belum tersedia</h1><p>Perhitungannya belum selesai. <a href="#/">Kembali ke daftar jurnal</a></p>`; return; }
   const penulis = jenis === "penulis", J = papan.jendela.join("–");
-  document.title = `Peringkat ${jenis} | ${NAMA}`;
+  const milik = id => jenisDari(penulis ? papan.orang[id] : peta.get(id)), masuk = b => !kel || milik(b[0]) === kel;
+  if (pilih.kel[jenis] !== kel) { pilih.kel[jenis] = kel; pilih.hal[jenis] = 1; }
+  document.title = `Peringkat ${jenis}${kel ? ` ${KELOMPOK[kel][0]}` : ""} | ${NAMA}`;
   isi.innerHTML = `<h1>${penulis ? "Penulis paling banyak disitasi, tanpa sitasi sendiri" : "Pengaruh sitasi jurnal hukum, tanpa sitasi sendiri"}</h1>
   ${tab(jenis)}
   <p><span id="uraian"></span> Angka ini bukan ukuran mutu. <a href="#/metode">Baca cara hitungnya</a></p>
+  <nav class="kelompok" id="kelompok" aria-label="${penulis ? "Afiliasi penulis" : "Jenis penerbit"}"></nav>
+  <p class="fakta" id="ringkas"></p>
   <div class="pilihan"><label class="periode">Ukuran<select id="periode">${[...(penulis ? [] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
   ${penulis ? "" : `<label class="periode" id="wadahUrut">Urutkan<select id="urutNilai">${[["tingkat", "Kelas Lex"], ["tinggi", "Nilai tertinggi"], ["rendah", "Nilai terendah"], ["top", "Porsi artikel di 10% teratas"], ["artikel", "Jumlah artikel"], ["nama", "Nama"]].map(([v, t]) => `<option value="${v}"${pilih.urutNilai === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`}</div>
   <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}`;
+  const ringkas = (ukuran, h) => {
+    if (penulis) return `${kel ? `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}. ` : ""}Kelompok mengikuti afiliasi di profil OpenAlex. Yang tampil hanya mereka yang masuk 100 penulis teratas secara keseluruhan.`;
+    if (!kel) return "Pilih jenis penerbit untuk melihat peringkat di dalam kelompoknya.";
+    const arti = `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}.`;
+    if (ukuran !== "pengaruh" || !h.length) return arti;
+    const v = h.map(b => b[2]).sort((a, b) => a - b), t = v.length >> 1;
+    return `${arti} Nilai tengahnya ${kali(v.length % 2 ? v[t] : (v[t - 1] + v[t]) / 2)}×, dan ${angka(h.filter(b => b[6] < 3).length)} dari ${angka(h.length)} jurnal masuk Lex A atau B.`;
+  };
   const gambar = () => {
     const el = document.getElementById("papan"), ukuran = pilih[jenis];
     const ganti = n => { pilih.hal[jenis] = n; gambar(); };
@@ -280,8 +304,14 @@ function halPeringkat(jenis) {
     document.getElementById("uraian").textContent = penulis ? "Sitasi ke artikel penulis di jurnal terindeks, dikurangi sitasi dari karya yang juga ia tulis."
       : ukuran === "pengaruh" ? `Tiap artikel dibandingkan dengan rata-rata artikel hukum yang terbit pada tahun yang sama. Nilai 2,0× berarti dua kali rata-rata. Hanya jurnal dengan minimal ${papan.pengaruh_cfg.min_artikel} artikel.`
       : "Jumlah seluruh sitasi ke artikel jurnal. Ukuran ini menguntungkan jurnal yang terbit banyak dan sudah lama.";
+    const seluruh = (ukuran === "pengaruh" ? papan.pengaruh : papan[jenis][ukuran]).filter(b => penulis || peta.has(b[0]));
+    const jumlah = {};
+    seluruh.forEach(b => { const k = milik(b[0]); jumlah[k] = (jumlah[k] || 0) + 1; });
+    document.getElementById("kelompok").innerHTML = [["", ["Semua"]], ...Object.entries(KELOMPOK)].filter(([k]) => !k || jumlah[k] || k === kel)
+      .map(([k, [t, , p]]) => `<a href="#/peringkat/${jenis}${k ? `/${k}` : ""}"${k === kel ? ' aria-current="page"' : ""}>${p || t} <span>${angka(k ? jumlah[k] || 0 : seluruh.length)}</span></a>`).join("");
+    document.getElementById("ringkas").textContent = ringkas(ukuran, seluruh.filter(masuk));
     if (ukuran === "pengaruh") {
-      const semua = papan.pengaruh.filter(b => peta.has(b[0]));
+      const semua = seluruh.filter(masuk);
       const cara = { tinggi: (a, b) => b[2] - a[2], rendah: (a, b) => a[2] - b[2], top: (a, b) => b[5] - a[5], artikel: (a, b) => b[1] - a[1],
         nama: (a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id") }[pilih.urutNilai];
       if (cara) semua.sort(cara);
@@ -296,7 +326,7 @@ function halPeringkat(jenis) {
       }).join("");
       return;
     }
-    const semua = papan[jenis][ukuran].filter(b => penulis || peta.has(b[0]));
+    const semua = seluruh.filter(masuk);
     let no = 0, lalu = null;
     const baris = semua.map((b, i) => { if (b[4] !== lalu) { no = i + 1; lalu = b[4]; } return [no, b]; });
     const awal = halaman(semua.length, pilih.hal[jenis], ganti);
@@ -344,6 +374,12 @@ function halMetode() {
   <li>Kebiasaan menyitasi berbeda antarcabang hukum. Perbedaan itu belum dikoreksi, sehingga cabang yang lebih banyak menyitasi cenderung lebih tinggi.</li>
   <li>Sitasi dalam putusan, peraturan, buku, dan artikel tanpa daftar referensi di OpenAlex tidak terlihat.</li></ul>
   <p>Rancangan ini merujuk pada <a href="https://arxiv.org/abs/2502.18427">Thelwall dan Jiang (2025)</a> tentang kelayakan OpenAlex untuk analisis sitasi, serta <a href="https://econpapers.repec.org/paper/ucaucaiel/12.htm">Eisenberg dan Wells (2014)</a> tentang pengelompokan jurnal hukum.</p>
+  <h3>Jenis penerbit</h3>
+  <ul>${Object.values(KELOMPOK).map(([t, d]) => `<li>${t}: ${d}.</li>`).join("")}
+  <li>OpenAlex tidak menyediakan pengelompokan ini. Indeks menentukannya dari nama penerbit, lalu dari domain situs (.go.id, .ac.id, .or.id, .co.id), dengan koreksi manual.</li>
+  <li>Nilai dan kelas Lex tidak berubah. Tiap kelompok hanya menyaring peringkat yang sama, sehingga angka antarkelompok tetap dapat dibandingkan.</li>
+  <li>Status hukum lembaga nonpemerintah dan penerbit swasta tidak diperiksa ke akta atau data perusahaan.</li>
+  <li>Penulis dikelompokkan menurut afiliasi yang tercatat di profil OpenAlex, yang bisa tertinggal bila penulis pindah lembaga.</li></ul>
   ${papan.asal ? `<h3>Asal sitasi</h3>
   <ul><li>Bagian ini terpisah dan tidak mengubah peringkat utama.</li>
   <li>Porsi dihitung terhadap seluruh sitasi jurnal di OpenAlex, tanpa sitasi sendiri.</li>
@@ -373,8 +409,8 @@ function rute(awal) {
   urutan++;
   const bagian = location.hash.startsWith("#/peringkat") ? "peringkat" : location.hash === "#/metode" ? "metode" : "jurnal";
   document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === bagian ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  const pr = location.hash.match(/^#\/peringkat\/(penulis|jurnal|asal)$/);
-  if (m) halJurnal(m[1]); else if (pr) pr[1] === "asal" ? halAsal() : halPeringkat(pr[1]); else if (location.hash === "#/metode") halMetode(); else halDaftar();
+  const pr = location.hash.match(/^#\/peringkat\/(penulis|jurnal|asal)(?:\/(ptn|pts|negara|nonpemerintah|swasta|belum))?$/);
+  if (m) halJurnal(m[1]); else if (pr) pr[1] === "asal" ? halAsal() : halPeringkat(pr[1], pr[2]); else if (location.hash === "#/metode") halMetode(); else halDaftar();
   if (awal !== true) { scrollTo(0, 0); isi.focus({ preventScroll: true }); }
 }
 

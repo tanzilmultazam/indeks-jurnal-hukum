@@ -44,11 +44,12 @@ const LEMBAGA = {
   "Maritime University of Raja Ali Haji": "Universitas Maritim Raja Ali Haji",
   "Nahdlatul Ulama Islamic University": "Universitas Islam Nahdlatul Ulama Jepara",
   "Audit Board of Indonesia": "Badan Pemeriksa Keuangan Republik Indonesia",
+  "University of Petroleum": "Universitas Proklamasi 45 Yogyakarta", // situs jurnalnya di up45.ac.id
   "Constitutional Court of the Republic of Indonesia": "Mahkamah Konstitusi Republik Indonesia",
   "Faculty of Medicine Universitas Indonesia": "Fakultas Kedokteran Universitas Indonesia"
 };
 // Lembaga asing, nama diri, atau yang belum pasti: biarkan apa adanya.
-const TETAP = new Set(["University of Petroleum", "Kampala International University", "Gümüşhane University", "University of Customs and Finance",
+const TETAP = new Set(["Kampala International University", "Gümüşhane University", "University of Customs and Finance",
   "Airlangga University Press", "Muhammadiyah University Press", "President University"]);
 
 function lembaga(nama) {
