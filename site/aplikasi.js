@@ -38,6 +38,8 @@ const tgl = s => new Date(s + "T00:00:00Z").toLocaleDateString("id-ID", { day: "
 const lipat = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 let data, peta, papan = null;
 const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tingkat", hal: { penulis: 1, jurnal: 1, asal: 1 } };
+const LEX = { 1: "A", 2: "B", 3: "C", 4: "D" };
+const lex = id => { const b = papan?._nilai?.get(id); return b ? `Lex ${LEX[b[6]]}` : ""; };
 const TINGKAT = {
   1: ["Jauh di atas rata-rata", "Sedikitnya dua kali rata-rata, bahkan pada batas bawah rentangnya."],
   2: ["Di atas rata-rata", "Seluruh rentangnya di atas rata-rata."],
@@ -45,7 +47,7 @@ const TINGKAT = {
   4: ["Di bawah rata-rata", "Seluruh rentangnya di bawah rata-rata."]
 };
 const kali = x => x.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const saring = { q: "", status: "terindeks", sinta: "", doaj: "", urut: "nama", hal: 1 };
+const saring = { q: "", status: "terindeks", lex: "", doaj: "", urut: "nama", hal: 1 };
 
 const batang = j => j.meta
   ? `<span class="batang" role="img" aria-label="Kelengkapan metadata: ${INDIKATOR.map(([k, n]) => `${n} ${j.meta[k]}%`).join(", ")}">${INDIKATOR.map(([k, n]) => `<i style="--p:${j.meta[k]}%" title="${n} ${j.meta[k]}%"></i>`).join("")}</span>`
@@ -55,7 +57,7 @@ function cocok() {
   const kata = lipat(saring.q).split(/\s+/).filter(Boolean);
   const hasil = data.jurnal.filter(j =>
     (saring.status === "semua" || (saring.status === "terindeks" ? j.terindeks : !j.terindeks)) &&
-    (!saring.sinta || (saring.sinta === "0" ? !j.sinta : j.sinta === +saring.sinta)) &&
+    (!saring.lex || !papan || (papan._nilai.get(j.id)?.[6] ?? 0) === +saring.lex) &&
     (!saring.doaj || (saring.doaj === "ya") === j.doaj) &&
     kata.every(k => j._cari.includes(k)));
   const rata = j => j.meta ? INDIKATOR.reduce((a, [k]) => a + j.meta[k], 0) : -1;
@@ -64,7 +66,7 @@ function cocok() {
     const arah = saring.urut === "tinggi" ? -1 : 1; // jurnal tanpa nilai selalu di akhir
     return hasil.sort((a, b) => { const x = nilai(a), y = nilai(b); return !x || !y ? !x - !y : arah * (x[2] - y[2]); });
   }
-  const urut = { sitasi: (a, b) => b.sitasi - a.sitasi, artikel: (a, b) => b.n - a.n, sinta: (a, b) => (a.sinta || 9) - (b.sinta || 9), metadata: (a, b) => rata(b) - rata(a) }[saring.urut];
+  const urut = { sitasi: (a, b) => b.sitasi - a.sitasi, artikel: (a, b) => b.n - a.n, metadata: (a, b) => rata(b) - rata(a) }[saring.urut];
   return urut ? hasil.sort(urut) : hasil;
 }
 
@@ -75,7 +77,7 @@ function gambarDaftar() {
   document.getElementById("daftar").innerHTML = h.slice(awal, awal + PER).map(j => `<li><div>
     <a class="nama" href="#/jurnal/${j.id}">${esc(j.nama)}</a>
     <div class="fakta">${esc(j.penerbit || "Penerbit tidak tercatat")}</div>
-    <div class="fakta">${[j.sinta && `<b>SINTA ${j.sinta}</b>`, j.doaj && "<b>DOAJ</b>", `${angka(j.n)} artikel`, `${angka(j.sitasi)} sitasi`].filter(Boolean).join(", ")}</div>
+    <div class="fakta">${[lex(j.id) && `<b>${lex(j.id)}</b>`, j.doaj && "<b>DOAJ</b>", `${angka(j.n)} artikel`, `${angka(j.sitasi)} sitasi`].filter(Boolean).join(", ")}</div>
     ${papan ? `<div class="fakta">Nilai pengaruh ${papan._nilai.has(j.id) ? `<b>${kali(papan._nilai.get(j.id)[2])}×</b>` : "tidak dihitung"}</div>` : ""}
     ${j.terindeks ? "" : `<div class="fakta tanda">${j.kategori === "terkait" ? "Hukum bukan bidang utama" : "Belum memenuhi syarat dasar"}</div>`}
     </div>${batang(j)}</li>`).join("") || `<li><p>Tidak ada jurnal yang cocok. Kurangi kata kunci atau ubah status menjadi Semua.</p></li>`;
@@ -86,13 +88,13 @@ function halDaftar() {
   const op = (v, t, k) => `<option value="${v}"${saring[k] === v ? " selected" : ""}>${t}</option>`;
   const n = data.jurnal.filter(j => j.terindeks).length;
   isi.innerHTML = `<h1>${angka(n)} jurnal hukum Indonesia, dan seberapa lengkap metadatanya</h1>
-  <p>Cari jurnal, periksa status SINTA dan DOAJ, lalu lihat bagian metadata yang masih kosong. Angka artikel dan metadata mencakup terbitan ${data.jendela.join("–")}.</p>
+  <p>Cari jurnal, lihat kelas pengaruh sitasi dan status DOAJ, lalu periksa bagian metadata yang masih kosong. Angka artikel dan metadata mencakup terbitan ${data.jendela.join("–")}.</p>
   <form class="alat" id="alat">
     <label class="cari">Nama jurnal, penerbit, atau ISSN<input type="search" name="q" value="${esc(saring.q)}" autocomplete="off"></label>
     <label>Status<select name="status">${op("terindeks", "Terindeks", "status")}${op("tinjau", "Perlu ditinjau", "status")}${op("semua", "Semua", "status")}</select></label>
-    <label>SINTA<select name="sinta">${op("", "Semua", "sinta")}${[1, 2, 3, 4, 5, 6].map(x => op(String(x), `SINTA ${x}`, "sinta")).join("")}${op("0", "Tidak tercatat", "sinta")}</select></label>
+    ${papan ? `<label>Kelas<select name="lex">${op("", "Semua", "lex")}${[1, 2, 3, 4].map(x => op(String(x), `Lex ${LEX[x]}`, "lex")).join("")}${op("0", "Belum dinilai", "lex")}</select></label>` : ""}
     <label>DOAJ<select name="doaj">${op("", "Semua", "doaj")}${op("ya", "Terdaftar", "doaj")}${op("tidak", "Tidak terdaftar", "doaj")}</select></label>
-    <label>Urutkan<select name="urut">${op("nama", "Nama", "urut")}${papan ? op("tinggi", "Nilai tertinggi", "urut") + op("rendah", "Nilai terendah", "urut") : ""}${op("metadata", "Metadata terlengkap", "urut")}${op("sinta", "Peringkat SINTA", "urut")}${op("artikel", "Artikel terbanyak", "urut")}${op("sitasi", "Sitasi terbanyak", "urut")}</select></label>
+    <label>Urutkan<select name="urut">${op("nama", "Nama", "urut")}${papan ? op("tinggi", "Nilai tertinggi", "urut") + op("rendah", "Nilai terendah", "urut") : ""}${op("metadata", "Metadata terlengkap", "urut")}${op("artikel", "Artikel terbanyak", "urut")}${op("sitasi", "Sitasi terbanyak", "urut")}</select></label>
   </form>
   <p class="legenda">Enam batang di tiap baris, dari kiri: ${INDIKATOR.map(x => x[1]).join(", ")}. Batang penuh berarti semua artikel memilikinya.${papan ? ` Nilai pengaruh membandingkan sitasi per artikel dengan rata-rata jurnal hukum, dan hanya dihitung untuk jurnal terindeks dengan minimal ${papan.pengaruh_cfg.min_artikel} artikel.` : ""}</p>
   <div class="hitung awalDaftar" tabindex="-1"><p id="jumlah" aria-live="polite"></p><p><a href="data/jurnal.csv" download>Unduh CSV</a></p></div>
@@ -119,12 +121,12 @@ function halJurnal(id) {
   <div class="dua"><section><h2>Identitas</h2><dl class="isian">
     <dt>ISSN</dt><dd>${esc(j.issn.join(", ") || "Tidak tercatat")}</dd>
     <dt>Situs</dt><dd>${web(j.situs) ? `<a href="${esc(j.situs)}" rel="noopener nofollow">${esc(j.situs.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a>` : "Tidak tercatat"}</dd>
-    <dt>SINTA</dt><dd>${j.sinta ? `Peringkat ${j.sinta}` : `Tidak tercatat di OpenAlex, <a href="https://sinta.kemdiktisaintek.go.id/journals">periksa di SINTA</a>`}</dd>
+    <dt>Akreditasi</dt><dd><a href="https://sinta.kemdiktisaintek.go.id/journals" rel="noopener">Periksa di situs SINTA</a></dd>
     <dt>DOAJ</dt><dd>${j.doaj ? "Terdaftar" : "Tidak terdaftar"}</dd>
     <dt>Biaya terbit</dt><dd>${j.apc ? `${esc(j.apc[1])} ${angka(j.apc[0])}` : "Tidak tercatat"}</dd>
     <dt>Karya tercatat</dt><dd>${angka(j.karya)} (${j.awal ?? "?"}–${j.terakhir ?? "?"})</dd>
     <dt>Sitasi</dt><dd>${angka(j.sitasi)}</dd>
-    ${pg ? `<dt>Pengaruh sitasi</dt><dd>${kali(pg[2])}× rata-rata, ${TINGKAT[pg[6]][0].toLowerCase()} <a href="#/metode">(cara hitung)</a></dd>` : ""}
+    ${pg ? `<dt>Kelas</dt><dd><b>Lex ${LEX[pg[6]]}</b>, ${TINGKAT[pg[6]][0].toLowerCase()} (${kali(pg[2])}×). <a href="#/metode">Cara hitung</a></dd>` : `<dt>Kelas</dt><dd>Belum dinilai</dd>`}
     <dt>Indeks h</dt><dd>${j.h ?? "Tidak tercatat"}</dd>
     <dt>Porsi topik hukum</dt><dd>${Math.round(j.porsi * 100)}%</dd></dl>
     <p><a href="https://openalex.org/${j.id}">Lihat di OpenAlex</a><br><a href="${esc(koreksi)}">Laporkan data yang keliru</a></p></section>
@@ -199,7 +201,7 @@ function halAsal() {
       const a = A[b[0]], t2 = a.tanpa2;
       return `<li><div><a class="nama" href="#/jurnal/${b[0]}">${esc(peta.get(b[0]).nama)}</a>
       <div class="fakta">${a.atas.slice(0, 2).map(([s, n]) => `${tautJurnal(s)} (${angka(n)})`).join(", ") || "Belum ada penyitasi dari jurnal terindeks"}</div>
-      <div class="fakta">${angka(a.total)} sitasi. Pengaruh ${kali(b[2])}×, tanpa keduanya ${kali(t2[0])}×${t2[3] !== b[6] ? ` <span class="tanda">(menjadi ${TINGKAT[t2[3]][0].toLowerCase()})</span>` : ""}</div></div>
+      <div class="fakta">${angka(a.total)} sitasi. Pengaruh ${kali(b[2])}×, tanpa keduanya ${kali(t2[0])}×${t2[3] !== b[6] ? ` <span class="tanda">(menjadi Lex ${LEX[t2[3]]})</span>` : ""}</div></div>
       <span class="skor"><b>${persen(porsiDua(a), 1)}</b> dari dua jurnal</span></li>`;
     }).join("");
   };
@@ -215,7 +217,7 @@ function halPeringkat(jenis) {
   ${tab(jenis)}
   <p><span id="uraian"></span> Angka ini bukan ukuran mutu. <a href="#/metode">Baca cara hitungnya</a></p>
   <label class="periode">Ukuran<select id="periode">${[...(penulis ? [] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
-  ${penulis ? "" : `<label class="periode" id="wadahUrut">Urutkan<select id="urutNilai">${[["tingkat", "Kelompok tingkat"], ["tinggi", "Nilai tertinggi"], ["rendah", "Nilai terendah"], ["top", "Porsi artikel di 10% teratas"], ["artikel", "Jumlah artikel"], ["nama", "Nama"]].map(([v, t]) => `<option value="${v}"${pilih.urutNilai === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`}
+  ${penulis ? "" : `<label class="periode" id="wadahUrut">Urutkan<select id="urutNilai">${[["tingkat", "Kelas Lex"], ["tinggi", "Nilai tertinggi"], ["rendah", "Nilai terendah"], ["top", "Porsi artikel di 10% teratas"], ["artikel", "Jumlah artikel"], ["nama", "Nama"]].map(([v, t]) => `<option value="${v}"${pilih.urutNilai === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`}
   <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}`;
   const gambar = () => {
     const el = document.getElementById("papan"), ukuran = pilih[jenis];
@@ -231,12 +233,12 @@ function halPeringkat(jenis) {
       if (cara) semua.sort(cara);
       const awal = halaman(semua.length, pilih.hal.jurnal, ganti), tampil = semua.slice(awal, awal + PER);
       const baris = ([id, n, skor, lo, hi, top, t]) => { const jr = peta.get(id); return `<li><div><a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>
-        <div class="fakta">${esc(jr.penerbit || "Penerbit tidak tercatat")}${jr.sinta ? `, <b>SINTA ${jr.sinta}</b>` : ""}</div>
-        <div class="fakta">${angka(n)} artikel, ${Math.round(top)}% di antaranya masuk 10% tersitasi teratas</div>${cara ? `<div class="fakta">${TINGKAT[t][0]}</div>` : ""}</div>
+        <div class="fakta">${esc(jr.penerbit || "Penerbit tidak tercatat")}</div>
+        <div class="fakta">${angka(n)} artikel, ${Math.round(top)}% di antaranya masuk 10% tersitasi teratas</div>${cara ? `<div class="fakta"><b>Lex ${LEX[t]}</b>, ${TINGKAT[t][0].toLowerCase()}</div>` : ""}</div>
         <span class="skor"><b>${kali(skor)}×</b> ${kali(lo)}–${kali(hi)}</span></li>`; };
       el.innerHTML = cara ? `<ul class="papan tanpa">${tampil.map(baris).join("")}</ul>` : [1, 2, 3, 4].map(t => {
         const isiT = tampil.filter(b => b[6] === t);
-        return isiT.length ? `<h2>${TINGKAT[t][0]} <span class="jml">${semua.filter(b => b[6] === t).length} jurnal</span></h2><p class="fakta">${TINGKAT[t][1]}</p><ul class="papan tanpa">${isiT.map(baris).join("")}</ul>` : "";
+        return isiT.length ? `<h2>Lex ${LEX[t]}: ${TINGKAT[t][0].toLowerCase()} <span class="jml">${semua.filter(b => b[6] === t).length} jurnal</span></h2><p class="fakta">${TINGKAT[t][1]}</p><ul class="papan tanpa">${isiT.map(baris).join("")}</ul>` : "";
       }).join("");
       return;
     }
@@ -280,7 +282,10 @@ function halMetode() {
   <ul><li>Sitasi tiap artikel dibagi rata-rata sitasi artikel di seluruh jurnal terindeks yang terbit pada tahun yang sama. Nilai jurnal adalah rata-rata dari hasil itu.</li>
   <li>Porsi artikel yang masuk 10% tersitasi teratas ditampilkan agar satu artikel populer tidak menyesatkan pembaca.</li>
   <li>Rentang 95% dihitung dengan mengambil ulang sampel artikel ${angka(papan.pengaruh_cfg.bootstrap)} kali (bootstrap).</li>
-  <li>Jurnal dibagi ke dalam empat tingkat menurut rentang itu, bukan menurut nomor urut. Jurnal dalam tingkat yang sama sebaiknya tidak dianggap berbeda hanya karena selisih angka yang kecil.</li>
+  <li>Jurnal dibagi ke dalam empat kelas menurut rentang itu, bukan menurut nomor urut:
+    <ul>${[1, 2, 3, 4].map(t => `<li><b>Lex ${LEX[t]}</b>, ${TINGKAT[t][0].toLowerCase()}. ${TINGKAT[t][1]}</li>`).join("")}</ul></li>
+  <li>Kelas Lex adalah istilah indeks ini untuk pengaruh sitasi. Kelas ini bukan akreditasi pemerintah dan tidak setara dengan peringkat SINTA atau kuartil Scopus.</li>
+  <li>Jurnal dalam kelas yang sama sebaiknya tidak dianggap berbeda hanya karena selisih angka yang kecil.</li>
   <li>Jurnal dengan kurang dari ${papan.pengaruh_cfg.min_artikel} artikel pada ${papan.jendela.join("–")} tidak dinilai.</li>
   <li>Kebiasaan menyitasi berbeda antarcabang hukum. Perbedaan itu belum dikoreksi, sehingga cabang yang lebih banyak menyitasi cenderung lebih tinggi.</li>
   <li>Sitasi dalam putusan, peraturan, buku, dan artikel tanpa daftar referensi di OpenAlex tidak terlihat.</li></ul>
@@ -300,7 +305,7 @@ function halMetode() {
   <h2>Keterbatasan data</h2>
   <ul><li>Jurnal yang belum masuk OpenAlex, atau tidak tercatat berasal dari Indonesia, tidak muncul di sini.</li>
   <li>Metadata yang kosong dapat berarti jurnal belum mengirimkannya ke Crossref, atau OpenAlex belum memprosesnya.</li>
-  <li>Data SINTA adalah salinan OpenAlex${data.versi_sinta ? ` edisi ${tgl(data.versi_sinta)}` : ""}. Jurnal yang di sini tertulis “Tidak tercatat” bisa saja terakreditasi, misalnya karena ISSN-nya tidak cocok atau masa akreditasinya sedang diperbarui. Untuk keperluan resmi, periksa <a href="https://sinta.kemdiktisaintek.go.id/journals">situs SINTA</a>.</li>
+  <li>Status akreditasi nasional tidak ditampilkan. Untuk keperluan resmi, periksa <a href="https://sinta.kemdiktisaintek.go.id/journals">situs SINTA</a>.</li>
   <li>Jumlah sitasi mengikuti cakupan OpenAlex dan berbeda dari Scopus atau Google Scholar.</li></ul>
   <h2>Koreksi</h2>
   <p>Keputusan otomatis dapat diubah lewat kurasi manual yang mencantumkan alasan. <a href="${REPO}/issues/new">Ajukan koreksi</a> atau <a href="${REPO}">lihat kode dan catatan kurasinya</a>.</p>`;
