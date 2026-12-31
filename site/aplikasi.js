@@ -49,7 +49,7 @@ const TINGKAT = {
   4: ["Di bawah rata-rata", "Seluruh rentangnya di bawah rata-rata."]
 };
 const kali = x => x.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const saring = { q: "", status: "terindeks", lex: "", doaj: "", jenis: "", scopus: "", apjhi: "", volume: "", urut: "tinggi", hal: 1 };
+const saring = { q: "", status: "terindeks", lex: "", doaj: "", jenis: "", scopus: "", apjhi: "", sinta: "", volume: "", urut: "tinggi", hal: 1 };
 
 const batang = j => j.meta
   ? `<span class="batang" role="img" aria-label="Kelengkapan metadata: ${INDIKATOR.map(([k, n]) => `${n} ${j.meta[k]}%`).join(", ")}">${INDIKATOR.map(([k, n]) => `<i style="--p:${j.meta[k]}%" title="${n} ${j.meta[k]}%"></i>`).join("")}</span>`
@@ -57,9 +57,12 @@ const batang = j => j.meta
 
 // Scopus dan keanggotaan berasal dari data APJHI (scripts/pasang_apjhi.py), jadi hanya mencakup jurnal anggota.
 const PILIHAN_SCOPUS = [["", "Semua"], ["ya", "Scopus"], ["Q1", "Q1"], ["Q2", "Q2"], ["Q3", "Q3"], ["Q4", "Q4"], ["baru", "Belum berkuartil"]];
+const PILIHAN_SINTA = [["", "Semua"], ...[1, 2, 3, 4, 5, 6].map(n => [`${n}`, `SINTA ${n}`]), ["lewat", "Masanya sudah lewat"], ["tidak", "Tidak tercatat"]];
+// [peringkat, tahun akhir bila masa akreditasinya sudah lewat] (scripts/pasang_sinta.py)
+const namaSinta = j => `SINTA ${j.akreditasi[0]}${j.akreditasi[1] ? `, s.d. ${j.akreditasi[1]}` : ""}`;
 const PILIHAN_APJHI = [["", "Semua"], ["ya", "Anggota"]];
 const namaScopus = j => `Scopus${j.scopus[1] === "baru" ? "" : ` ${j.scopus[1]}`}`;
-const tanda = j => j.apjhi || j.scopus ? `<div class="cap">${j.apjhi ? `<span class="capApjhi">Anggota APJHI</span>` : ""}${j.scopus ? `<span class="capScopus">${namaScopus(j)}</span>` : ""}</div>` : "";
+const tanda = j => j.apjhi || j.scopus || j.akreditasi ? `<div class="cap">${j.apjhi ? `<span class="capApjhi">Anggota APJHI</span>` : ""}${j.scopus ? `<span class="capScopus">${namaScopus(j)}</span>` : ""}${j.akreditasi ? `<span class="capSinta">${namaSinta(j)}</span>` : ""}</div>` : "";
 // Volume terbit: dibaca pada tahun berjalan dan dua tahun sebelumnya, karena catatan tahun terakhir di OpenAlex sering belum lengkap.
 const VOLUME = { kali: 2, tambah: 20, dasar: 5, ratus: 100 };
 const PILIHAN_VOLUME = [["", "Semua"], ["lonjak", "Melonjak"], ["ratus", `Lebih dari ${VOLUME.ratus} per tahun`], ["dua", "Melonjak dan lebih dari 100"]];
@@ -85,6 +88,7 @@ const sitasiBersih = j => papan?._sitasi.get(j.id) ?? j.sitasi; // tanpa sitasi 
 const UJI = {
   scopus: (j, v) => !v || (v === "ya" ? !!j.scopus : j.scopus?.[1] === v),
   apjhi: (j, v) => !v || !!j.apjhi,
+  sinta: (j, v) => !v || (v === "tidak" ? !j.akreditasi : v === "lewat" ? !!j.akreditasi?.[1] : j.akreditasi?.[0] === +v),
   volume: (j, v) => !v || ((v === "ratus" || volume(j).lonjak.length > 0) && (v === "lonjak" || volume(j).ratus.length > 0)),
   status: (j, v) => v === "semua" || (v === "terindeks") === j.terindeks,
   lex: (j, v) => !v || !papan || (papan._nilai.get(j.id)?.[6] ?? 0) === +v,
@@ -153,7 +157,7 @@ function gambarDaftar() {
   const h = cocok();
   document.getElementById("ringkas").textContent = ringkasKelompok();
   document.getElementById("jumlah").textContent = `${angka(h.length)} jurnal`;
-  document.getElementById("hapus").hidden = !(saring.q || saring.lex || saring.doaj || saring.jenis || saring.scopus || saring.apjhi || saring.volume || saring.status !== "terindeks");
+  document.getElementById("hapus").hidden = !(saring.q || saring.lex || saring.doaj || saring.jenis || saring.scopus || saring.apjhi || saring.sinta || saring.volume || saring.status !== "terindeks");
   const awal = halaman(h.length, saring.hal, n => { saring.hal = n; gambarDaftar(); });
   document.getElementById("daftar").innerHTML = h.slice(awal, awal + PER).map(j => `<li><div>
     <a class="nama" href="#/jurnal/${j.id}">${esc(j.nama)}</a>
@@ -201,8 +205,9 @@ function halDaftar(jenis) {
     <label class="cari">Cari jurnal<input type="search" name="q" value="${esc(saring.q)}" placeholder="Nama, penerbit, atau ISSN" autocomplete="off"></label>
     <label>Jenis penerbit<select name="jenis">${op("", "Semua", "jenis")}${Object.entries(KELOMPOK).map(([k, [t, , p]]) => op(k, p || t, "jenis")).join("")}</select></label>
     <label class="urutkan">Urutkan<select name="urut">${papan ? op("tinggi", "Nilai tertinggi", "urut") + op("rendah", "Nilai terendah", "urut") + op("top", "Porsi di 10% teratas", "urut") + (papan.asal ? op("dua", "Porsi dua jurnal terbesar", "urut") + op("sama", "Porsi penerbit yang sama", "urut") : "") : ""}${op("nama", "Nama", "urut")}${op("metadata", "Metadata terlengkap", "urut")}${op("artikel", "Artikel terbanyak", "urut")}${op("sitasi", "Sitasi terbanyak", "urut")}</select></label>
-    <details class="filter" id="filter"${lebar.matches || saring.doaj || saring.scopus || saring.apjhi || saring.volume || saring.status !== "terindeks" ? " open" : ""}><summary>Filter lainnya</summary><div>
+    <details class="filter" id="filter"${lebar.matches || saring.doaj || saring.scopus || saring.apjhi || saring.sinta || saring.volume || saring.status !== "terindeks" ? " open" : ""}><summary>Filter lainnya</summary><div>
     <label>Status<select name="status">${op("terindeks", "Terindeks", "status")}${op("tinjau", "Perlu ditinjau", "status")}${op("semua", "Semua", "status")}</select></label>
+    <label>SINTA<select name="sinta">${PILIHAN_SINTA.map(([v, t]) => op(v, t, "sinta")).join("")}</select></label>
     <label>Scopus<select name="scopus">${PILIHAN_SCOPUS.map(([v, t]) => op(v, t, "scopus")).join("")}</select></label>
     <label>APJHI<select name="apjhi">${PILIHAN_APJHI.map(([v, t]) => op(v, t, "apjhi")).join("")}</select></label>
     <label>DOAJ<select name="doaj">${op("", "Semua", "doaj")}${op("ya", "Terdaftar", "doaj")}${op("tidak", "Tidak terdaftar", "doaj")}</select></label>
@@ -216,6 +221,7 @@ function halDaftar(jenis) {
   <p><b>Enam batang.</b> Dari kiri: ${INDIKATOR.map(x => x[1]).join(", ")}. Batang penuh berarti semua artikel memilikinya.</p>
   <p>Jumlah artikel dan metadata mencakup terbitan ${data.jendela.join("–")}. Sitasi mencakup semua tahun, tanpa sitasi sendiri.</p>
   <p><b>Volume melonjak.</b> Jumlah artikel setahun minimal ${VOLUME.kali} kali biasanya dan bertambah minimal ${VOLUME.tambah}, pada ${tahunVolume()[0]}–${tahunVolume()[2]}. Sebabnya bisa wajar. <a href="#/metode/volume">Penjelasan lengkap</a></p>
+  <p><b>SINTA.</b> Peringkat akreditasi nasional, terpisah dari kelas Lex. Keterangan "s.d. 2025" berarti masa akreditasinya tercatat sampai 2025. Jurnal tanpa tanda belum tentu tidak terakreditasi. <a href="#/metode/sinta">Sumber datanya</a></p>
   <p><b>Scopus dan Anggota APJHI.</b> Data dari APJHI, hanya untuk jurnal anggotanya. Jurnal tanpa tanda Scopus belum tentu tidak terindeks Scopus.</p></details>
   ${papan ? `<div class="tabLex" id="tabLex" role="group" aria-label="Kelas Lex"></div><p class="artiLex" id="artiLex" aria-live="polite"></p>` : ""}
   <div class="hitung awalDaftar" tabindex="-1"><p><span id="jumlah" aria-live="polite"></span> <button type="button" class="tautan" id="hapus" hidden>Hapus filter</button></p><a class="tombol" href="data/jurnal.csv" download>Unduh CSV</a></div>
@@ -224,7 +230,7 @@ function halDaftar(jenis) {
   lebar.onchange = e => { const d = document.getElementById("filter"); if (d) d.open = e.matches; };
   const f = document.getElementById("alat");
   f.addEventListener("submit", e => { e.preventDefault(); document.activeElement.blur(); });
-  document.getElementById("hapus").addEventListener("click", () => { Object.assign(saring, { q: "", status: "terindeks", lex: "", doaj: "", jenis: "", scopus: "", apjhi: "", volume: "", hal: 1 }); alamatDaftar(); halDaftar(); });
+  document.getElementById("hapus").addEventListener("click", () => { Object.assign(saring, { q: "", status: "terindeks", lex: "", doaj: "", jenis: "", scopus: "", apjhi: "", sinta: "", volume: "", hal: 1 }); alamatDaftar(); halDaftar(); });
   document.getElementById("tabLex")?.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
@@ -264,7 +270,7 @@ function halJurnal(id) {
     <dt>ISSN</dt><dd>${esc(j.issn.join(", ") || "Tidak tercatat")}</dd>
     <dt>Situs</dt><dd>${web(j.situs) ? `<a href="${esc(j.situs)}" rel="noopener nofollow">${esc(j.situs.replace(/^https?:\/\//, "").replace(/\/$/, "")).replace(/\//g, "/<wbr>")}</a>` : "Tidak tercatat"}${web(j.situs) && (j.situs_sumber || "openalex") === "openalex" ? `<br><span class="fakta">Menurut OpenAlex, mungkin sudah pindah</span>` : ""}</dd>
     ${j.jenis === undefined ? "" : `<dt>Jenis penerbit</dt><dd>${j.jenis ? `<a href="#/jenis/${j.jenis}">${KELOMPOK[j.jenis][0]}</a>` : KELOMPOK.belum[0]}</dd>`}
-    <dt>Akreditasi</dt><dd><a href="https://sinta.kemdiktisaintek.go.id/journals" rel="noopener">Periksa di situs SINTA</a></dd>
+    <dt>Akreditasi</dt><dd>${j.akreditasi ? `SINTA ${j.akreditasi[0]}${j.akreditasi[1] ? `, masa akreditasi tercatat sampai ${j.akreditasi[1]}` : ""}` : "Tidak tercatat di data kami"}<br><a href="https://sinta.kemdiktisaintek.go.id/journals${j.issn.length ? `?q=${esc(j.issn[0].replace("-", ""))}` : ""}" rel="noopener">Periksa di situs SINTA</a></dd>
     ${j.apjhi ? `<dt>Keanggotaan</dt><dd>Anggota APJHI</dd>` : ""}
     ${j.scopus ? `<dt>Scopus</dt><dd><a href="https://www.scopus.com/sourceid/${esc(j.scopus[0])}" rel="noopener">Terindeks</a>, ${j.scopus[1] === "baru" ? "belum berkuartil SJR" : `<a href="https://www.scimagojr.com/journalsearch.php?q=${esc(j.scopus[0])}&amp;tip=sid&amp;clean=0" rel="noopener">SJR ${j.scopus[1]}</a>`}<br><span class="fakta">Menurut data APJHI, Desember 2026</span></dd>` : ""}
     <dt>DOAJ</dt><dd>${j.doaj ? "Terdaftar" : "Tidak terdaftar"}</dd>
@@ -473,7 +479,7 @@ function halMetode() {
   const kurasi = data.jurnal.filter(j => j.terindeks && j.kurasi?.keputusan === "inti").sort((x, y) => x.nama.localeCompare(y.nama, "id"));
   const J = data.jendela.join("–");
   const bagian = [["masuk", "Cara jurnal masuk indeks"], ["metadata", "Kelengkapan metadata"], ...(papan ? [["lex", "Nilai dan kelas Lex"], ["asal", "Asal sitasi"], ["penulis", "Peringkat penulis"]] : []),
-    ["volume", "Volume terbit"], ["kelompok", "Jenis penerbit, Scopus, dan APJHI"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]];
+    ["sinta", "Peringkat SINTA"], ["volume", "Volume terbit"], ["kelompok", "Jenis penerbit, Scopus, dan APJHI"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]];
   const h2 = k => `<h2 id="metode-${k}">${bagian.find(b => b[0] === k)[1]}</h2>`;
   isi.innerHTML = `<h1>Metode</h1>
   <p>NusaLex mengukur pengaruh sitasi dan kelengkapan metadata jurnal hukum Indonesia dari data terbuka OpenAlex. Hasilnya bukan akreditasi dan bukan penilaian mutu.</p>
@@ -538,6 +544,13 @@ function halMetode() {
   <li>OpenAlex mengenali penulis secara otomatis. Dua orang bernama sama bisa tergabung, dan satu orang bisa terpecah menjadi beberapa profil.</li>
   <li>Peringkat ini tidak dirancang untuk menilai kinerja dosen, kenaikan jabatan, atau mutu artikel. Penulis dapat meminta koreksi dari halaman profilnya.</li></ul>
   <p>Rancangan ini merujuk pada <a href="https://doi.org/10.48550/arXiv.1501.04431">Waltman dan van Eck (2015)</a> tentang pembagian sitasi ke para penulis, <a href="https://doi.org/10.1371/journal.pbio.3000384">Ioannidis dkk. (2019)</a> tentang sitasi sendiri dan ukuran berdampingan, serta <a href="https://doi.org/10.1038/520429a">Manifesto Leiden (2015)</a> tentang batas pemakaian metrik.</p>` : ""}
+  ${h2("sinta")}
+  <p>SINTA adalah akreditasi jurnal nasional dari pemerintah. Peringkatnya ditampilkan sebagai keterangan dan tidak memengaruhi nilai atau kelas Lex.</p>
+  <ul><li>Sumber utamanya daftar SINTA di <a href="https://openalex.org/source-lists/sinta-s1">OpenAlex</a>${data.versi_sinta ? `, edisi ${tgl(data.versi_sinta)}` : ""}. Daftar itu hanya memuat jurnal yang masa akreditasinya mencakup tahun edisinya.</li>
+  <li>Jurnal terindeks yang kosong di daftar itu diperiksa di situs SINTA pada 1 Januari 2027 dengan mencocokkan ISSN. Bila peringkatnya masih tampil di sana tetapi masanya sudah lewat, tahun akhirnya dicantumkan, misalnya "SINTA 1, s.d. 2025".</li>
+  <li>Masa yang sudah lewat tidak selalu berarti peringkatnya dicabut. Jurnal bisa sedang menunggu hasil akreditasi ulang.</li>
+  <li>"Tidak tercatat" berarti kami tidak menemukan peringkatnya, bukan berarti jurnal itu tidak terakreditasi. ISSN yang berbeda di OpenAlex dan SINTA bisa menjadi sebabnya.</li>
+  <li>Untuk keperluan resmi, periksa <a href="https://sinta.kemdiktisaintek.go.id/journals">situs SINTA</a>.</li></ul>
   ${h2("volume")}
   <p>Jumlah karya per tahun diperiksa untuk ${tahunVolume()[0]}–${tahunVolume()[2]}. Tahun terakhir bisa belum lengkap di OpenAlex, jadi dua tahun sebelumnya ikut dilihat.</p>
   <ul><li>Volume melonjak: jumlahnya minimal ${VOLUME.kali} kali nilai tengah tiga tahun sebelumnya dan bertambah minimal ${VOLUME.tambah} karya.</li>
@@ -562,7 +575,6 @@ function halMetode() {
   <li>Metadata yang kosong dapat berarti jurnal belum mengirimkannya ke Crossref, atau OpenAlex belum memprosesnya.</li>
   <li>Alamat situs jurnal diambil dari DOAJ bila terdaftar di sana. Bila tidak, dari tautan artikel terbarunya, lalu dari OpenAlex yang kadang masih memuat alamat lama.</li>
   <li>Nama penerbit diambil dari OpenAlex. Bila kosong atau jelas keliru, nama diambil dari keterangan di situs jurnal, lalu dari Crossref.</li>
-  <li>Status akreditasi nasional tidak ditampilkan. Untuk keperluan resmi, periksa <a href="https://sinta.kemdiktisaintek.go.id/journals">situs SINTA</a>.</li>
   <li>Jumlah sitasi mengikuti cakupan OpenAlex dan berbeda dari Scopus atau Google Scholar.</li></ul>
   ${h2("badge")}
   <p>Setiap jurnal terindeks dapat memasang badge dari halaman profilnya. Ada dua pilihan: dengan kelas Lex, atau hanya tanda terindeks. Badge mengikuti data terbaru, sehingga kelas yang tampil dapat naik atau turun. Badge tidak boleh dipakai sebagai bukti akreditasi.</p>

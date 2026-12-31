@@ -192,8 +192,7 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .tabLex~.hitung{margin-top:.6rem}
 .uji{margin-top:1.25rem}
 .nilai+.fakta{margin-top:-.4rem}
-@media(min-width:48rem){.filter>div{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:47.99rem){.filter>div>label:last-child{grid-column:1/-1}}
+@media(min-width:48rem){.filter>div{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .volume b{color:var(--tinta,inherit)}
 .tahun .lonjak{font-weight:700}
 .tahun .lonjak i{background:var(--merah)}
@@ -214,3 +213,4 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .daftarIsi a{display:inline-flex;align-items:center;min-height:2.1rem}
 @media(min-width:48rem){.daftarIsi ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #isi>ul:not([class]){max-width:44rem}
+.cap .capSinta{color:var(--biru);background:#fff}
