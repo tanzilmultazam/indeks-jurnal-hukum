@@ -96,7 +96,12 @@ def main():
     if BERKAS.exists():
         with BERKAS.open(encoding="utf-8", newline="") as f:
             lama = {b["openalex_id"]: b for b in csv.DictReader(f)}
-    perlu = [j for j in d["jurnal"] if j["terindeks"] and not j.get("penerbit_openalex", j["penerbit"])]
+    k = AKAR / "data/koreksi_penerbit.csv"  # yang sudah diperiksa manusia tidak dicari lagi
+    sudah = set()
+    if k.exists():
+        with k.open(encoding="utf-8", newline="") as f:
+            sudah = {b["kunci"] for b in csv.DictReader(f) if b["penerbit"]}
+    perlu = [j for j in d["jurnal"] if j["terindeks"] and not j.get("penerbit_openalex", j["penerbit"]) and j["id"] not in sudah]
     with ThreadPoolExecutor(8) as ex:
         situs = dict(zip([j["id"] for j in perlu], ex.map(dari_situs, [j["situs"] for j in perlu])))
     for j in perlu:

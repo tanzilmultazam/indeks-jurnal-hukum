@@ -11,6 +11,8 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `config.json` | Semua ambang klasifikasi dan syarat dasar |
 | `data/kurasi.csv` | Keputusan manual yang mengalahkan hasil otomatis |
 | `data/koreksi_situs.csv` | Alamat situs jurnal yang dikoreksi manual |
+| `data/koreksi_penerbit.csv` | Nama penerbit yang sudah diperiksa, dengan dasarnya |
+| `data/penerbit_lacak.csv` | Hasil mentah pencarian penerbit di Crossref, DOAJ, dan situs jurnal (otomatis) |
 | `data/jenis_penerbit.csv` | Koreksi manual jenis penerbit (PTN, PTS, lembaga negara, nonpemerintah, swasta) |
 | `data/situs_artikel.csv` | Alamat situs yang dilacak dari artikel terbaru (otomatis) |
 | `data/audit_klasifikasi.csv` | Hasil klasifikasi seluruh kandidat, termasuk yang ditolak |

@@ -42,6 +42,11 @@ jobs:
         run: python scripts/lacak_situs.py
       - name: Perbarui alamat situs dari DOAJ dan koreksi manual
         run: python scripts/perbarui_situs.py
+      - name: Lacak penerbit yang kosong
+        continue-on-error: true
+        run: python scripts/lacak_penerbit.py
+      - name: Pasang nama penerbit
+        run: python scripts/perbarui_penerbit.py
       - name: Kelompokkan jenis penerbit
         run: python scripts/jenis_penerbit.py
       - name: Simpan perubahan

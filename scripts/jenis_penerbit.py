@@ -38,7 +38,7 @@ def dari_nama(nama):
     k = n.lower()
     if not n:
         return ""
-    if re.search(r"\b(kementerian|mahkamah|komisi yudisial|puslitbang|badan (strategi kebijakan|pembinaan|pemeriksa|riset)|dewan perwakilan"
+    if re.search(r"\b(kementerian|mahkamah|komisi yudisial|puslitbang|badan (strategi kebijakan|pembinaan|pemeriksa|riset)|dewan perwakilan|direktorat jenderal"
                  r"|constitutional court|audit board|ministry of)\b", k):
         return "negara"
     if re.search(r"\b(universitas|institut|sekolah tinggi|politeknik)\b.*\bnegeri\b|^(stain|iain|uin)\b|\(uin\)|\bstate\b.*\b(university|institute|college)\b"
@@ -52,7 +52,7 @@ def dari_nama(nama):
         return "ptn" if inti.strip() in PTN else "pts"
     if re.search(r"^(institut|sekolah tinggi|stai|stis|stih|stmik|politeknik|ma'had aly)\b|\b(stih|insuri)\b|^uir press$|university", k):
         return "pts"
-    if re.search(r"^(yayasan|asosiasi|perkumpulan|masyarakat|majelis|lppi yayasan)\b|\bfoundation\b", k):
+    if re.search(r"^(yayasan|asosiasi|perkumpulan|ikatan|komunitas|aspirasi masyarakat|masyarakat|majelis|lppi yayasan)\b|\bfoundation\b", k):
         return "nonpemerintah"
     if re.search(r"^(pt|cv)\b", k):
         return "swasta"
@@ -78,7 +78,7 @@ def dari_petunjuk(nama, situs=None):
     k, h = (nama or "").lower(), (urlparse(situs or "").hostname or "").lower()
     if re.search(r"\b(institute|institut|center|centre|laboratory|lembaga|pusat|research|peneliti)\b", k):
         return "nonpemerintah"
-    if re.search(r"\b(publisher|publishing|press|publikasi|group)\b", k):
+    if re.search(r"\b(publisher|publishing|press|publikasi|group|grup)\b", k):
         return "swasta"
     if re.search(r"institut|research|riset|yayasan", h):
         return "nonpemerintah"
