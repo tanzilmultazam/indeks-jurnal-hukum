@@ -193,3 +193,16 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .uji{margin-top:1.25rem}
 .nilai+.fakta{margin-top:-.4rem}
 @media(min-width:48rem){.filter>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.asal,.judulKolom{display:none}
+.asalPonsel{color:var(--tinta)}
+@media(min-width:48rem){
+ .asalPonsel{display:none}
+ .daftar.tiga>li,.judulKolom{grid-template-columns:minmax(0,1fr) 11.5rem 7.5rem;column-gap:1.5rem}
+ .judulKolom{display:grid;margin-top:.75rem;padding-bottom:.4rem;font-size:.9rem;font-weight:650;color:var(--redup)}
+ .judulKolom span:last-child{text-align:right}
+ .judulKolom+.daftar{border-top-color:var(--tinta)}
+ .asal{display:grid;gap:.15rem;align-content:start;color:var(--redup);font-size:.9rem;font-variant-numeric:tabular-nums;padding-top:.15rem}
+ .asal span{display:grid;grid-template-columns:2.6rem 1fr;gap:.4rem}
+ .asal span:only-child{display:block}
+ .asal b{color:var(--tinta);text-align:right}
+}
