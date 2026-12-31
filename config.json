@@ -9,10 +9,19 @@
     "T13773": "International Labor and Employment Law"
   },
   "min_karya": 10,
-  "porsi_inti": 0.6,
+  "porsi_inti": 0.7,
   "porsi_inti_dengan_nama": 0.4,
   "porsi_terkait": 0.4,
   "porsi_terkait_dengan_nama": 0.2,
   "min_artikel_jendela": 20,
-  "jendela_tahun": 5
+  "jendela_tahun": 5,
+  "topik_hukum_islam": {
+    "T14348": "Marriage and Family Dynamics",
+    "T13646": "Qur’anic Interpretation Studies",
+    "T11365": "Islamic Finance and Banking Studies",
+    "T13815": "Islamic Thought and Society Studies",
+    "T14132": "Medical Research and Islamic Perspectives",
+    "T12651": "Halal products and consumer behavior",
+    "T10794": "Islamic Studies and History"
+  }
 }

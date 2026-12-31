@@ -1,2 +1,46 @@
-# indeks-jurnal-hukum
-Indeks jurnal hukum Indonesia berbasis data terbuka OpenAlex
+# Indeks Jurnal Hukum Indonesia
+
+Direktori jurnal hukum Indonesia yang disusun otomatis dari [OpenAlex](https://openalex.org). Tiap jurnal ditampilkan bersama status SINTA dan DOAJ serta kelengkapan metadatanya (DOI, abstrak, referensi, ORCID, afiliasi, lisensi).
+
+Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
+
+## Isi repositori
+
+| Lokasi | Isi |
+|---|---|
+| `config.json` | Semua ambang klasifikasi dan syarat dasar |
+| `data/kurasi.csv` | Keputusan manual yang mengalahkan hasil otomatis |
+| `data/audit_klasifikasi.csv` | Hasil klasifikasi seluruh kandidat, termasuk yang ditolak |
+| `data/topik.csv` | Topik OpenAlex pada jurnal yang masuk |
+| `scripts/bangun_indeks.py` | Pengambilan dan pengolahan data (Python 3.12, tanpa dependensi) |
+| `site/` | Situs statis; data di `site/data/jurnal.json` dan `jurnal.csv` |
+
+## Pembaruan
+
+Alur kerja **Perbarui indeks** berjalan tanggal 3 setiap bulan, dan setiap kali `config.json`, `data/kurasi.csv`, atau skrip berubah.
+
+Kunci API OpenAlex tidak wajib, tetapi disarankan karena kuota tanpa kunci kecil dan dapat habis dipakai bersama. Buat kunci gratis di <https://openalex.org/settings/api>, lalu simpan di *Settings > Secrets and variables > Actions* dengan nama `OPENALEX_API_KEY`. Jangan menaruh kunci di berkas mana pun.
+
+## Kurasi
+
+Tambahkan satu baris ke `data/kurasi.csv`:
+
+```csv
+openalex_id,keputusan,alasan,penilai,tanggal
+S0000000000,keluar,Jurnal pengabdian masyarakat,Nama penilai,2027-01-15
+```
+
+`keputusan` berisi `inti`, `terkait`, atau `keluar`. Alasan wajib diisi dan akan tampil di halaman jurnal. Penilai sebaiknya tidak memutus jurnal yang ia kelola sendiri.
+
+## Menjalankan di komputer sendiri
+
+```sh
+python scripts/bangun_indeks.py
+python -m http.server -d site
+```
+
+Pengujian: `pip install pytest && pytest`.
+
+## Sumber data
+
+Data OpenAlex berlisensi CC0. Peringkat SINTA berasal dari salinan yang dimuat OpenAlex.

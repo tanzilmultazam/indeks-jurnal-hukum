@@ -25,7 +25,12 @@ KOLOM = ("id,display_name,issn_l,issn,host_organization_name,works_count,cited_b
 NAMA_HUKUM = re.compile(
     r"\b(hukum|law|laws|legal\w*|yuridi\w*|yuris\w*|juris\w*|yustisi\w*|justisi\w*|justici\w*|"
     r"notari\w*|kenotariatan|konstitusi|constitution\w*|lex|legislasi|peradilan|yudisial|"
-    r"judicial|rechts\w*|syari\W?ah|syariah|sharia|ahkam|fiqh|fikih)\b", re.I)
+    r"ius|iuris|justitia\w*|yustitia\w*|judicial|rechts\w*|syari\W?ah|syariah|sharia|ahkam|fiqh|fikih)\b", re.I)
+# Skema topik OpenAlex menempatkan hukum Islam di luar bidang Law. Untuk jurnal yang
+# namanya jelas menyebut hukum Islam, topik studi Islam terkait ikut dihitung.
+NAMA_HUKUM_ISLAM = re.compile(
+    r"\b(ahkam|fiqh|fikih|ahwal|syakh?shiy\w*)\b"
+    r"|(?=.*\b(hukum|law)\b)(?=.*\b(islam\w*|syari\W?ah|sharia|shariah|keluarga|muamalah|mu.amala[ht])\b)", re.I)
 PROSIDING = re.compile(r"\b(prosiding|proceedings?|conference|seminar nasional)\b", re.I)
 
 # Tiap indikator dihitung sebagai porsi artikel dalam jendela lima tahun.
@@ -101,7 +106,9 @@ def porsi_hukum(sumber, cfg):
     total = sum(t["count"] for t in topik)
     if not total:
         return 0.0
-    tambahan = cfg["topik_hukum_tambahan"]
+    tambahan = set(cfg["topik_hukum_tambahan"])
+    if NAMA_HUKUM_ISLAM.search(sumber.get("display_name") or ""):
+        tambahan |= set(cfg["topik_hukum_islam"])
     hukum = sum(t["count"] for t in topik
                 if t["subfield"]["id"].rsplit("/", 1)[-1] == cfg["subbidang_hukum"]
                 or t["id"].rsplit("/", 1)[-1] in tambahan)

@@ -35,6 +35,14 @@ def test_klasifikasi(nama, porsi, hasil):
     assert b.klasifikasi(nama, porsi, CFG) == hasil
 
 
+def test_topik_islam_hanya_untuk_nama_hukum_islam():
+    t = [topik("T11365", 1402, 70), topik("T1", 3308, 30)]
+    porsi = lambda nama: b.porsi_hukum({"display_name": nama, "topics": t}, CFG)
+    assert porsi("Al-Uqud: Jurnal Hukum Ekonomi Syari'ah") == 1
+    assert porsi("Jurnal Ekonomi Syariah") == pytest.approx(0.3)
+    assert porsi("Jurnal Hukum Bisnis") == pytest.approx(0.3)
+
+
 def test_catatan_status():
     ok = {"issn": ["1234-5678"], "terakhir": 2026, "n": 50, "dicurigai": False}
     assert b.catatan_status(ok, CFG, 2026) == []
