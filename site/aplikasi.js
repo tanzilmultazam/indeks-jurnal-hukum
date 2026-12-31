@@ -130,8 +130,11 @@ function halJurnal(id) {
   const maks = Math.max(1, ...j.tahunan.map(t => t[1]));
   const alasan = [...(j.kategori === "terkait" ? ["Hukum bukan bidang utama menurut topik artikelnya"] : []), ...j.catatan];
   const koreksi = `${REPO}/issues/new?title=${encodeURIComponent(`Koreksi: ${j.nama}`)}&body=${encodeURIComponent(`ID OpenAlex: ${j.id}\n\nYang perlu dikoreksi:\n\nBukti (tautan):\n`)}`;
-  isi.innerHTML = `<h1>${esc(j.nama)}</h1>
-  <p class="redup">${esc(j.penerbit || "Penerbit tidak tercatat")}</p>
+  const blok = pg
+    ? `<a class="blokLex lex${LEX[pg[6]]}" href="#/metode" title="Lihat cara hitung"><span class="kecil">Lex</span><b>${LEX[pg[6]]}</b><span class="kecil">${kali(pg[2])}×</span></a>`
+    : papan ? `<a class="blokLex kosong" href="#/metode" title="Lihat syarat penilaian"><span class="kecil">Belum dinilai</span></a>` : "";
+  isi.innerHTML = `<div class="kepala"><div><h1>${esc(j.nama)}</h1>
+  <p class="redup">${esc(j.penerbit || "Penerbit tidak tercatat")}</p></div>${blok}</div>
   ${alasan.length ? `<div class="catatan"><strong>Perlu ditinjau</strong><ul>${alasan.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
   ${j.kurasi ? `<p>Ditetapkan lewat kurasi: ${esc(j.kurasi.alasan)}${j.kurasi.tanggal ? ` (${esc(j.kurasi.tanggal)})` : ""}</p>` : ""}
   <div class="dua"><section><h2>Identitas</h2><dl class="isian">
@@ -142,7 +145,7 @@ function halJurnal(id) {
     <dt>Biaya terbit</dt><dd>${j.apc ? `${esc(j.apc[1])} ${angka(j.apc[0])}` : "Tidak tercatat"}</dd>
     <dt>Karya tercatat</dt><dd>${angka(j.karya)} (${j.awal ?? "?"}–${j.terakhir ?? "?"})</dd>
     <dt>Sitasi</dt><dd>${angka(j.sitasi)}</dd>
-    ${pg ? `<dt>Kelas</dt><dd>${lencana(pg[6])} ${TINGKAT[pg[6]][0].toLowerCase()} (${kali(pg[2])}×). <a href="#/metode">Cara hitung</a></dd>` : `<dt>Kelas</dt><dd>Belum dinilai</dd>`}
+    <dt>Pengaruh sitasi</dt><dd>${pg ? `${kali(pg[2])}× (rentang ${kali(pg[3])}–${kali(pg[4])}), ${TINGKAT[pg[6]][0].toLowerCase()}` : "Belum dinilai"}. <a href="#/metode">Cara hitung</a></dd>
     <dt>Indeks h</dt><dd>${j.h ?? "Tidak tercatat"}</dd>
     <dt>Porsi topik hukum</dt><dd>${Math.round(j.porsi * 100)}%</dd></dl>
     <p class="aksi"><a class="tombol" href="https://openalex.org/${j.id}">Lihat di OpenAlex</a><a class="tombol" href="${esc(koreksi)}">Laporkan data keliru</a></p></section>
