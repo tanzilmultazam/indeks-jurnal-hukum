@@ -39,7 +39,7 @@ const web = u => /^https?:\/\//i.test(u || "") ? u : null;
 const tgl = s => new Date(s + "T00:00:00Z").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const lipat = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 let data, peta, papan = null;
-const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tingkat", kel: { penulis: "", jurnal: "" }, hal: { penulis: 1, jurnal: 1, asal: 1 } };
+const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tinggi", lex: 1, kel: { penulis: "", jurnal: "" }, hal: { penulis: 1, jurnal: 1, asal: 1 } };
 const LEX = { 1: "A", 2: "B", 3: "C", 4: "D" };
 const lencana = t => `<span class="lex lex${LEX[t]}">Lex ${LEX[t]}</span>`;
 const TINGKAT = {
@@ -309,8 +309,9 @@ function halPeringkat(jenis, kel = "") {
   ${tab(jenis)}
   <p><span id="uraian"></span> Angka ini bukan ukuran mutu. <a href="#/metode">Baca cara hitungnya</a></p>
   <div class="pilihan"><label class="periode">${penulis ? "Jenis afiliasi" : "Jenis penerbit"}<select id="kelompok"></select></label><label class="periode">Ukuran<select id="periode">${[...(penulis ? [] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
-  ${penulis ? "" : `<label class="periode" id="wadahUrut">Urutkan<select id="urutNilai">${[["tingkat", "Kelas Lex"], ["tinggi", "Nilai tertinggi"], ["rendah", "Nilai terendah"], ["top", "Porsi artikel di 10% teratas"], ["artikel", "Jumlah artikel"], ["nama", "Nama"]].map(([v, t]) => `<option value="${v}"${pilih.urutNilai === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`}</div>
+  ${penulis ? "" : `<label class="periode" id="wadahUrut">Urutkan<select id="urutNilai">${[["tinggi", "Nilai tertinggi"], ["rendah", "Nilai terendah"], ["top", "Porsi artikel di 10% teratas"], ["artikel", "Jumlah artikel"], ["nama", "Nama"]].map(([v, t]) => `<option value="${v}"${pilih.urutNilai === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`}</div>
   <p class="fakta" id="ringkas"></p>
+  <div class="tabLex" id="tabLex" role="group" aria-label="Kelas Lex" hidden></div>
   <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}`;
   const ringkas = (ukuran, h) => {
     if (penulis) return `${kel ? `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}. ` : ""}Kelompok mengikuti afiliasi di profil OpenAlex. Yang tampil hanya mereka yang masuk 100 penulis teratas secara keseluruhan.`;
@@ -333,20 +334,24 @@ function halPeringkat(jenis, kel = "") {
     document.getElementById("kelompok").innerHTML = [["", ["Semua"]], ...Object.entries(KELOMPOK)].filter(([k]) => !k || jumlah[k] || k === kel)
       .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : seluruh.length)})</option>`).join("");
     document.getElementById("ringkas").textContent = ringkas(ukuran, seluruh.filter(masuk));
+    const tabLex = document.getElementById("tabLex");
+    tabLex.hidden = ukuran !== "pengaruh";
     if (ukuran === "pengaruh") {
-      const semua = seluruh.filter(masuk);
+      const sekelompok = seluruh.filter(masuk), isiLex = t => t ? sekelompok.filter(b => b[6] === t) : sekelompok;
+      // Kelas yang dipilih bisa kosong di kelompok ini: tampilkan kelas berisi yang teratas, tanpa mengubah pilihan.
+      const kini = isiLex(pilih.lex).length ? pilih.lex : [1, 2, 3, 4].find(t => isiLex(t).length) || 0;
+      tabLex.innerHTML = [1, 2, 3, 4, 0].map(t => { const n = isiLex(t).length;
+        return `<button type="button" class="lex${LEX[t] || "Semua"}" data-lex="${t}" aria-pressed="${t === kini}"${n ? "" : " disabled"}><b>${t ? `Lex ${LEX[t]}` : "Semua"}</b> ${angka(n)}</button>`; }).join("");
+      const semua = [...isiLex(kini)];
       const cara = { tinggi: (a, b) => b[2] - a[2], rendah: (a, b) => a[2] - b[2], top: (a, b) => b[5] - a[5], artikel: (a, b) => b[1] - a[1],
         nama: (a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id") }[pilih.urutNilai];
-      if (cara) semua.sort(cara);
+      semua.sort(cara);
       const awal = halaman(semua.length, pilih.hal.jurnal, ganti), tampil = semua.slice(awal, awal + PER);
       const baris = ([id, n, skor, lo, hi, top, t]) => { const jr = peta.get(id); return `<li><div><a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>
         <div class="fakta">${esc(lembaga(jr.penerbit) || "Penerbit tidak tercatat")}</div>
-        <div class="fakta">${angka(n)} artikel, ${Math.round(top)}% masuk 10% tersitasi teratas</div>${cara ? `<div class="fakta">${lencana(t)} ${TINGKAT[t][0].toLowerCase()}</div>` : ""}</div>
+        <div class="fakta">${angka(n)} artikel, ${Math.round(top)}% masuk 10% tersitasi teratas</div>${kini ? "" : `<div class="fakta">${lencana(t)} ${TINGKAT[t][0].toLowerCase()}</div>`}</div>
         <span class="skor"><b>${kali(skor)}×</b> ${kali(lo)}–${kali(hi)}</span></li>`; };
-      el.innerHTML = cara ? `<ul class="papan tanpa">${tampil.map(baris).join("")}</ul>` : [1, 2, 3, 4].map(t => {
-        const isiT = tampil.filter(b => b[6] === t);
-        return isiT.length ? `<h2>${lencana(t)} ${TINGKAT[t][0]} <span class="jml">${semua.filter(b => b[6] === t).length} jurnal</span></h2><p class="fakta">${TINGKAT[t][1]}</p><ul class="papan tanpa">${isiT.map(baris).join("")}</ul>` : "";
-      }).join("");
+      el.innerHTML = `${kini ? `<p class="artiLex"><b>${TINGKAT[kini][0]}.</b> ${TINGKAT[kini][1]}</p>` : ""}<ul class="papan tanpa">${tampil.map(baris).join("")}</ul>`;
       return;
     }
     const semua = seluruh.filter(masuk);
@@ -363,6 +368,14 @@ function halPeringkat(jenis, kel = "") {
       <span class="skor"><b>${angka(bersih)}</b> sitasi</span></li>`;
     }).join("")}</ol>`;
   };
+  document.getElementById("tabLex").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    pilih.lex = +b.dataset.lex;
+    pilih.hal.jurnal = 1;
+    gambar();
+    document.querySelector(`#tabLex [data-lex="${pilih.lex}"]`).focus({ preventScroll: true }); // tab digambar ulang
+  });
   document.getElementById("kelompok").addEventListener("change", e => {
     kel = e.target.value;
     history.replaceState(null, "", `#/peringkat/${jenis}${kel ? `/${kel}` : ""}`); // tautan tetap bisa dibagikan

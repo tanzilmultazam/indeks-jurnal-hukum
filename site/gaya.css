@@ -177,3 +177,17 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .alat .cari{grid-column:1/-1}
 .alat select,.pilihan select{text-overflow:ellipsis}
 @media(min-width:48rem){.alat{grid-template-columns:minmax(0,1fr) 15rem 15rem}.alat .cari{grid-column:auto}}
+.tabLex{display:flex;gap:.3rem;margin-top:1.5rem;border-bottom:3px solid var(--merah)}
+.tabLex[hidden]{display:none}
+.tabLex button{flex:1 1 0;min-width:0;flex-direction:column;gap:0;min-height:3.4rem;padding:.35rem .2rem;border:0;border-radius:var(--sudut) var(--sudut) 0 0;background:var(--kabut);color:var(--tinta);font-weight:500;line-height:1.25;font-variant-numeric:tabular-nums}
+.tabLex b{white-space:nowrap}
+.tabLex button:hover:not(:disabled) b{text-decoration:underline}
+.tabLex button:disabled{color:var(--redup);cursor:default}
+.tabLex [aria-pressed=true],.tabLex [aria-pressed=true]:hover{background:var(--merah);color:#fff}
+.tabLex .lexA[aria-pressed=true]{background:var(--emas);color:#2b1d00}
+.tabLex .lexC[aria-pressed=true]{background:var(--biru)}
+.tabLex .lexD[aria-pressed=true]{background:#2f3646}
+.tabLex .lexSemua[aria-pressed=true]{background:var(--tinta)}
+.tabLex:not([hidden])+.awalDaftar>.papan{border-top:0;margin-top:0}
+.artiLex{margin:.9rem 0 0;color:var(--redup)}.artiLex b{color:var(--tinta)}
+@media(min-width:48rem){.tabLex button{flex-direction:row;gap:.5rem;flex:0 1 9rem;min-height:3rem}}
