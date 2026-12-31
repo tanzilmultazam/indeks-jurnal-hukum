@@ -2,6 +2,10 @@ name: Hitung afiliasi penulis
 
 on:
   workflow_dispatch:
+    inputs:
+      contoh:
+        description: ID jurnal untuk uji coba, dipisah koma (hasil hanya dicetak di log)
+        default: ""
 
 concurrency:
   group: perbarui
@@ -23,8 +27,10 @@ jobs:
       - run: python scripts/susun_penerbit.py
       - env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          CONTOH: ${{ inputs.contoh }}
         run: python scripts/hitung_afiliasi.py
-      - env:
+      - if: ${{ !inputs.contoh }}
+        env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"

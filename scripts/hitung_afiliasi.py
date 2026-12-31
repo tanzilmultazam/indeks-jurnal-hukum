@@ -4,6 +4,7 @@
 Lembaga penerbit dikenali dari domain situs (.ac.id/.go.id) dan nama penerbit, lalu dicocokkan dengan
 data lembaga OpenAlex. Penulis dihitung per artikel: orang yang menulis tiga artikel dihitung tiga kali.
 """
+import datetime as dt
 import json
 import os
 import re
@@ -15,11 +16,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR, KuotaHabis, ambil  # noqa: E402
 from bangun_peringkat import kelompok_jurnal, pendek, semua_karya  # noqa: E402
+from edisi import hitung_edisi, peta_provinsi  # noqa: E402
 from kelompok_penerbit import domain, nama_indonesia  # noqa: E402
 from susun_penerbit import PADANAN  # noqa: E402
 
 LUARAN = AKAR / "site/data/afiliasi.json"
 LUARAN_LEMBAGA = AKAR / "site/data/afiliasi_penulis.json"  # dimuat hanya di profil jurnal
+LUARAN_EDISI = AKAR / "site/data/edisi.json"  # dimuat hanya di profil jurnal
 JUMLAH_LEMBAGA = 20
 JENIS = {"ptn", "pts", "negara"}  # asosiasi, yayasan, dan perusahaan bukan tempat dosen berafiliasi
 KUOTA_MINIMAL = 0.2
@@ -75,23 +78,30 @@ def peta_rumah(jurnal, lembaga):
     return {j["id"]: (ids[k], teks[k] | {n for i in ids[k] for n in lain[i]}) for j in jurnal for k in [j.get("pn") or j["id"]]}
 
 
+def penguji(rumah):
+    """Fungsi (jurnal, penulis) -> True bila penulisnya berafiliasi dengan lembaga penerbit jurnal itu."""
+    pola = {j: re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(nama))) + r")\b") if nama else None for j, (_, nama) in rumah.items()}
+
+    def uji(j, a):
+        if j not in rumah:
+            return False
+        if any(x.get("id") and pendek(x["id"]) in rumah[j][0] for x in a.get("institutions") or []):
+            return True
+        return bool(pola[j] and any(pola[j].search(baku(t)) for t in a.get("raw_affiliation_strings") or [] if t))
+    return uji
+
+
 def hitung(karya, rumah):
     """Per jurnal: [penulis dari penerbit sendiri, penulis yang afiliasinya tercatat, semua penulis]."""
-    h = defaultdict(lambda: [0, 0, 0])
+    h, sendiri = defaultdict(lambda: [0, 0, 0]), penguji(rumah)
     for w in karya:
         j = pendek(w["primary_location"]["source"]["id"])
         if j not in rumah:
             continue
-        ids, nama = rumah[j]
-        pola = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(nama))) + r")\b") if nama else None
         for a in w.get("authorships") or []:
-            inst = {pendek(x["id"]) for x in a.get("institutions") or [] if x.get("id")}
-            teks = [baku(t) for t in a.get("raw_affiliation_strings") or [] if t]
             h[j][2] += 1
-            if not inst and not teks:
-                continue
-            h[j][1] += 1
-            h[j][0] += bool(inst & ids or (pola and any(pola.search(t) for t in teks)))
+            h[j][1] += bool(a.get("institutions") or a.get("raw_affiliation_strings"))
+            h[j][0] += sendiri(j, a)
     return h
 
 
@@ -144,30 +154,48 @@ def main():
         if isinstance(sisa, (int, float)) and sisa + (r.get("prepaid_remaining_usd") or 0) < KUOTA_MINIMAL:
             raise KuotaHabis("Sisa kuota tidak cukup; hitungan afiliasi ditunda.")
     dari, sampai = d["jendela"]
+    kini = max(sampai, dt.datetime.now(dt.timezone.utc).year)
     semua = [j for j in d["jurnal"] if j["terindeks"]]
     jurnal = [j for j in semua if j.get("jenis") in JENIS]
     lembaga, cursor = [], "*"
     while cursor:
         r = ambil("institutions", filter="country_code:id", per_page=100, cursor=cursor,
-                  select="id,display_name,display_name_alternatives,homepage_url")
+                  select="id,display_name,display_name_alternatives,homepage_url,geo")
         lembaga += r["results"]
         cursor = r["meta"].get("next_cursor") if r["results"] else None
     rumah = peta_rumah(jurnal, lembaga)
+    provinsi, edisi = peta_provinsi(lembaga), {}
+    nama_provinsi = {p: i for i, p in enumerate(sorted({p for p in provinsi.values() if p}))}
+    contoh = set(filter(None, os.environ.get("CONTOH", "").split(",")))  # uji coba pada beberapa jurnal, tanpa menyimpan
+    if contoh:
+        semua = [j for j in semua if j["id"] in contoh]
 
     def satu(ids):
         saring = (f"primary_location.source.id:{'|'.join(ids)},type:article|review,is_retracted:false,is_paratext:false,"
-                  f"publication_year:{dari}-{sampai}")
-        karya = list(semua_karya(saring, "id,authorships,primary_location"))
-        return dict(hitung(karya, {i: rumah[i] for i in ids if i in rumah})), dict(hitung_negara(karya)), dict(hitung_lembaga(karya))
+                  f"publication_year:{dari}-{kini}")
+        karya = list(semua_karya(saring, "id,authorships,primary_location,publication_year,biblio"))
+        milik = {i: rumah[i] for i in ids if i in rumah}
+        baru = hitung_edisi(karya, {i: (r[0], bool(r[0])) for i, r in milik.items()}, penguji(milik), provinsi,
+                            nama_provinsi.get, kini)
+        karya = [w for w in karya if w["publication_year"] <= sampai]
+        return baru, dict(hitung(karya, milik)), dict(hitung_negara(karya)), dict(hitung_lembaga(karya))
 
     hasil, negara, asal = {}, {}, {}
     with ThreadPoolExecutor(4) as ex:
-        for h, n, k in ex.map(satu, list(kelompok_jurnal(semua))):
+        for e, h, n, k in ex.map(satu, list(kelompok_jurnal(semua))):
+            edisi.update(e)
             hasil.update(h)
             asal.update(k)
             negara.update({i: [*x[:3], x[3].most_common()] for i, x in n.items()})
     # Nol penulis dari lembaga yang tidak dikenali OpenAlex lebih mungkin gagal cocok daripada benar-benar nol.
     hasil = {i: h for i, h in hasil.items() if h[0] or rumah[i][0]}
+    if contoh:
+        print("CONTOH " + json.dumps({"provinsi": list(nama_provinsi), "jurnal": edisi}, ensure_ascii=False, separators=(",", ":")))
+        print("CONTOH2 " + json.dumps(ringkas_lembaga(asal), ensure_ascii=False, separators=(",", ":")))
+        print("Tanpa provinsi", sum(p is None for p in provinsi.values()), Counter((x.get("geo") or {}).get("region") for x in lembaga if not provinsi[pendek(x["id"])]).most_common(20))
+        return
+    LUARAN_EDISI.write_text(json.dumps({"provinsi": list(nama_provinsi), "jurnal": dict(sorted(edisi.items()))}, ensure_ascii=False,
+                                       separators=(",", ":")), encoding="utf-8")
     LUARAN.write_text(json.dumps({"diperbarui": d["diperbarui"], "jendela": [dari, sampai], "jurnal": dict(sorted(hasil.items())),
                                   "negara": dict(sorted(negara.items())), "lembaga": True},
                                  separators=(",", ":")), encoding="utf-8")
