@@ -39,7 +39,7 @@ const web = u => /^https?:\/\//i.test(u || "") ? u : null;
 const tgl = s => new Date(s + "T00:00:00Z").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const lipat = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 let data, peta, papan = null;
-const pilih = { penulis: "bagi", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tinggi", lex: 1, kel: { penulis: "", jurnal: "" }, q: { penulis: "", jurnal: "", asal: "" }, hal: { penulis: 1, jurnal: 1, asal: 1 } };
+const pilih = { scopus: "", apjhi: "", penulis: "bagi", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tinggi", lex: 1, kel: { penulis: "", jurnal: "" }, q: { penulis: "", jurnal: "", asal: "" }, hal: { penulis: 1, jurnal: 1, asal: 1 } };
 const LEX = { 1: "A", 2: "B", 3: "C", 4: "D" };
 const lencana = t => `<span class="lex lex${LEX[t]}">Lex ${LEX[t]}</span>`;
 const TINGKAT = {
@@ -384,7 +384,7 @@ function halPeringkat(jenis, kel = "") {
   ${tab(jenis)}
   <p><span id="uraian"></span> Angka ini bukan ukuran mutu. <a href="#/metode">Baca cara hitungnya</a></p>
   ${kotakCari(jenis, penulis ? "Cari penulis" : "Cari jurnal", penulis ? "Nama atau afiliasi" : "Nama, penerbit, atau ISSN")}
-  <div class="pilihan"><label class="periode">${penulis ? "Jenis afiliasi" : "Jenis penerbit"}<select id="kelompok"></select></label><label class="periode">Ukuran<select id="periode">${[...(penulis ? [["bagi", `Sitasi berbagi, ${J}`], ["baru", `Penulis baru sejak ${papan.jendela[0]}`]] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+  <div class="pilihan"><label class="periode">${penulis ? "Jenis afiliasi" : "Jenis penerbit"}<select id="kelompok"></select></label>${penulis ? "" : `<label class="periode">Scopus<select id="fScopus"></select></label><label class="periode">APJHI<select id="fApjhi"></select></label>`}<label class="periode">Ukuran<select id="periode">${[...(penulis ? [["bagi", `Sitasi berbagi, ${J}`], ["baru", `Penulis baru sejak ${papan.jendela[0]}`]] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
   ${penulis ? "" : `<label class="periode" id="wadahUrut">Urutkan<select id="urutNilai">${[["tinggi", "Nilai tertinggi"], ["rendah", "Nilai terendah"], ["top", "Porsi artikel di 10% teratas"], ["artikel", "Jumlah artikel"], ["nama", "Nama"]].map(([v, t]) => `<option value="${v}"${pilih.urutNilai === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`}</div>
   <p class="fakta" id="ringkas"></p>
   <div class="tabLex" id="tabLex" role="group" aria-label="Kelas Lex" hidden></div>
@@ -458,7 +458,7 @@ function halPeringkat(jenis, kel = "") {
       const rincian = berbagi ? `${angka(b[1])} artikel, ${angka(b[5])}% masuk 10% tersitasi teratas` : `${angka(b[1])} artikel, ${angka(b[2])} sitasi (${b[2] ? Math.round(100 * b[3] / b[2]) : 0}% sendiri)`;
       return `<li><span class="no">${no}</span><div><a class="nama" href="#/${penulis ? "penulis" : "jurnal"}/${id}">${esc(penulis ? o.nama : jr.nama)}</a>
       <div class="fakta">${esc(penulis ? lembaga(o.afiliasi) || "Afiliasi tidak tercatat" : lembaga(jr.penerbit) || "Penerbit tidak tercatat")}</div>
-      <div class="fakta">${rincian}</div>${penulis && ragu(o) ? `<div class="fakta tanda">${ragu(o)}</div>` : ""}</div>
+      <div class="fakta">${rincian}</div>${penulis ? "" : tanda(jr)}${penulis && ragu(o) ? `<div class="fakta tanda">${ragu(o)}</div>` : ""}</div>
       <span class="skor">${berbagi ? `<b>${kali(b[2])}</b> ${kali(b[3])}–${kali(b[4])}` : `<b>${angka(b[4])}</b> sitasi`}</span></li>`;
     }).join("")}</ol>`;
   };
