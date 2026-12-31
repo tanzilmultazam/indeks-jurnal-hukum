@@ -56,3 +56,32 @@ def test_kelompok_jurnal_menghormati_batas():
     j = [{"id": f"S{i}", "karya": 300} for i in range(250)]
     k = list(p.kelompok_jurnal(j))
     assert sum(map(len, k)) == 250 and max(map(len, k)) <= 26
+
+
+def test_bersih_per_karya():
+    assert p.bersih_per_karya(KORPUS) == {"W1": 9, "W2": 4, "W3": 0, "W4": 0}
+
+
+def test_bobot_teratas_tepat_10_persen_walau_seri():
+    v = [5] * 3 + [1] * 17
+    f = p.bobot_teratas(v)
+    assert abs(sum(map(f, v)) - 2) < 1e-9 and f(1) == 0
+    nol = [0] * 50
+    assert abs(sum(map(p.bobot_teratas(nol), nol)) - 5) < 1e-9
+
+
+def test_tingkat_memakai_rentang():
+    assert [p.tingkat(*x, 2) for x in [(2.1, 3), (1.2, 3), (0.9, 1.1), (0.2, 0.9)]] == [1, 2, 3, 4]
+
+
+def test_pengaruh_dinormalisasi_per_tahun():
+    k = {}
+    for t, dasar in [(2021, 10), (2025, 1)]:
+        for i in range(60):
+            for jr, kali in [("SA", 3), ("SB", 1)]:
+                w = f"W{t}{jr}{i}"
+                k[w] = karya(w, jr, t, dasar * kali, [])
+    h = {b[0]: b for b in p.hitung_pengaruh(k, J, {"min_artikel": 50, "bootstrap": 200, "batas_tinggi": 1.4})}
+    assert h["SA"][2] == 1.5 and h["SB"][2] == 0.5
+    assert (h["SA"][6], h["SB"][6]) == (1, 4)
+    assert h["SA"][5] == 20.0 and h["SB"][5] == 0.0

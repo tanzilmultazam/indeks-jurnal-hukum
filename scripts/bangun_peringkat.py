@@ -8,6 +8,7 @@ Penulis: sitasi ke artikelnya di jurnal terindeks, dikurangi sitasi dari karya m
 import collections
 import json
 import os
+import random
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -100,6 +101,63 @@ def hitung_jurnal(korpus, jendela):
     return h
 
 
+def bersih_per_karya(korpus):
+    """Sitasi tiap artikel tanpa sitasi dari jurnal yang sama."""
+    sendiri = collections.Counter(
+        r for w in korpus.values() for r in w["rujukan"]
+        if r != w["id"] and r in korpus and korpus[r]["jurnal"] == w["jurnal"])
+    return {i: max(0, w["sitasi"] - sendiri[i]) for i, w in korpus.items()}
+
+
+def bobot_teratas(nilai, porsi=0.1):
+    """Bobot keanggotaan 10% teratas; nilai seri di ambang dibagi rata agar porsinya tepat."""
+    urut = sorted(nilai, reverse=True)
+    kuota = porsi * len(urut)
+    ambang = urut[min(len(urut) - 1, int(kuota))]
+    di_atas = sum(v > ambang for v in urut)
+    seri = sum(v == ambang for v in urut)
+    pecahan = max(0.0, min(1.0, (kuota - di_atas) / seri))
+    return lambda v: 1.0 if v > ambang else pecahan if v == ambang else 0.0
+
+
+def tingkat(bawah, atas, tinggi):
+    """1 jauh di atas, 2 di atas, 3 sekitar, 4 di bawah rata-rata; berdasarkan rentang, bukan titik."""
+    if bawah >= tinggi:
+        return 1
+    if bawah > 1:
+        return 2
+    return 4 if atas < 1 else 3
+
+
+def hitung_pengaruh(korpus, jendela, cfg):
+    """Rata-rata sitasi ternormalisasi per tahun, porsi 10% teratas, dan rentang bootstrap 95%."""
+    bersih = bersih_per_karya(korpus)
+    per_tahun = collections.defaultdict(list)
+    for i, w in korpus.items():
+        if jendela[0] <= w["tahun"] <= jendela[1]:
+            per_tahun[w["tahun"]].append(bersih[i])
+    rata = {t: sum(v) / len(v) for t, v in per_tahun.items()}
+    atas10 = {t: bobot_teratas(v) for t, v in per_tahun.items()}
+    skor, top = collections.defaultdict(list), collections.Counter()
+    for i in sorted(korpus):
+        w = korpus[i]
+        if rata.get(w["tahun"]):
+            skor[w["jurnal"]].append(bersih[i] / rata[w["tahun"]])
+            top[w["jurnal"]] += atas10[w["tahun"]](bersih[i])
+    hasil = []
+    for j, v in skor.items():
+        n = len(v)
+        if n < cfg["min_artikel"]:
+            continue
+        acak, b = random.Random(j), cfg["bootstrap"]  # benih tetap: hasil dapat diulang
+        ulang = sorted(sum(acak.choices(v, k=n)) / n for _ in range(b))
+        lo, hi = ulang[int(0.025 * b)], ulang[int(0.975 * b)]
+        hasil.append([j, n, round(sum(v) / n, 2), round(lo, 2), round(hi, 2),
+                      round(100 * top[j] / n, 1), tingkat(lo, hi, cfg["batas_tinggi"])])
+    # Kolom: id, artikel, skor, batas bawah, batas atas, % di 10% teratas, tingkat
+    return sorted(hasil, key=lambda b: (b[6], -b[2], b[0]))
+
+
 def kotor_penulis(korpus, jendela):
     h = {p: collections.defaultdict(lambda: [0, 0]) for p in PERIODE}
     for w in korpus.values():
@@ -181,6 +239,8 @@ def main():
     if len(korpus) < 0.7 * harap:
         raise RuntimeError("Korpus tidak lengkap; peringkat lama dipertahankan.")
 
+    cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))["pengaruh"]
+    pengaruh = hitung_pengaruh(korpus, jendela, cfg)
     hj = hitung_jurnal(korpus, jendela)
     kotor = kotor_penulis(korpus, jendela)
     ingat = {}
@@ -198,6 +258,7 @@ def main():
     orang = identitas(korpus, {a for p in PERIODE for a, _ in atas[p]})
     hasil = {
         "diperbarui": d["diperbarui"], "jendela": jendela, "artikel": len(korpus),
+        "pengaruh": pengaruh, "pengaruh_cfg": cfg,
         # Kolom: id, artikel, sitasi total, sitasi sendiri, sitasi bersih
         "jurnal": {p: sorted(([k, n, s, x, max(0, s - x)] for k, (n, s, x) in hj[p].items() if n),
                              key=lambda b: (-b[4], b[0])) for p in PERIODE},

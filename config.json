@@ -23,5 +23,10 @@
     "T14132": "Medical Research and Islamic Perspectives",
     "T12651": "Halal products and consumer behavior",
     "T10794": "Islamic Studies and History"
+  },
+  "pengaruh": {
+    "min_artikel": 50,
+    "bootstrap": 1000,
+    "batas_tinggi": 2.0
   }
 }
