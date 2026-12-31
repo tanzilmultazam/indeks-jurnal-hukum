@@ -92,10 +92,11 @@ function cocok() {
   return urut ? hasil.sort(urut) : hasil;
 }
 
+const kurang = j => j.terindeks && j.n < papan.pengaruh_cfg.min_artikel ? `${angka(j.n)} dari ${papan.pengaruh_cfg.min_artikel} artikel` : "";
 const nilaiBaris = id => {
   if (!papan) return "";
   const b = papan._nilai.get(id);
-  return b ? `<span class="nilai">${lencana(b[6])} <b>${kali(b[2])}×</b></span>` : `<span class="fakta">Belum dinilai</span>`;
+  return b ? `<span class="nilai">${lencana(b[6])} <b>${kali(b[2])}×</b></span>` : `<span class="fakta">Belum dinilai${kurang(peta.get(id)) ? `<br>${kurang(peta.get(id))}` : ""}</span>`;
 };
 
 function gambarDaftar() {
@@ -181,7 +182,7 @@ function halJurnal(id) {
     <dt>Biaya terbit</dt><dd>${j.apc ? `${esc(j.apc[1])} ${angka(j.apc[0])}` : "Tidak tercatat"}</dd>
     <dt>Karya tercatat</dt><dd>${angka(j.karya)} (${j.awal ?? "?"}–${j.terakhir ?? "?"})</dd>
     <dt>Sitasi</dt><dd>${angka(j.sitasi)}</dd>
-    <dt>Pengaruh sitasi</dt><dd>${pg ? `${kali(pg[2])}× (rentang ${kali(pg[3])}–${kali(pg[4])}), ${TINGKAT[pg[6]][0].toLowerCase()}` : "Belum dinilai"}. <a href="#/metode">Cara hitung</a></dd>
+    <dt>Pengaruh sitasi</dt><dd>${pg ? `${kali(pg[2])}× (rentang ${kali(pg[3])}–${kali(pg[4])}), ${TINGKAT[pg[6]][0].toLowerCase()}` : `Belum dinilai${papan && kurang(j) ? `, baru ${kurang(j)} pada ${papan.jendela.join("–")}` : ""}`}. <a href="#/metode">Cara hitung</a></dd>
     <dt>Indeks h</dt><dd>${j.h ?? "Tidak tercatat"}</dd>
     <dt>Porsi topik hukum</dt><dd>${Math.round(j.porsi * 100)}%</dd></dl>
     <p class="aksi">${j.terindeks ? `<button type="button" class="penuh" id="keBadge">Ambil badge</button>` : ""}<a class="tombol" href="https://openalex.org/${j.id}">Lihat di OpenAlex</a><a class="tombol" href="${esc(koreksi)}">Laporkan data keliru</a></p></section>
@@ -319,39 +320,42 @@ function halPeringkat(jenis, kel = "") {
     const arti = `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}.`;
     if (ukuran !== "pengaruh" || !h.length) return arti;
     const v = h.map(b => b[2]).sort((a, b) => a - b), t = v.length >> 1;
-    return `${arti} Nilai tengahnya ${kali(v.length % 2 ? v[t] : (v[t - 1] + v[t]) / 2)}×, dan ${angka(h.filter(b => b[6] < 3).length)} dari ${angka(h.length)} jurnal masuk Lex A atau B.`;
+    return `${arti} Nilai tengahnya ${kali(v.length % 2 ? v[t] : (v[t - 1] + v[t]) / 2)}×, dan ${angka(h.filter(b => b[6] < 3).length)} dari ${angka(h.length)} jurnal yang dinilai masuk Lex A atau B.`;
   };
   const gambar = () => {
     const el = document.getElementById("papan"), ukuran = pilih[jenis];
     const ganti = n => { pilih.hal[jenis] = n; gambar(); };
     if (!penulis) document.getElementById("wadahUrut").hidden = ukuran !== "pengaruh";
     document.getElementById("uraian").textContent = penulis ? "Sitasi ke artikel penulis di jurnal terindeks, dikurangi sitasi dari karya yang juga ia tulis."
-      : ukuran === "pengaruh" ? `Tiap artikel dibandingkan dengan rata-rata artikel hukum yang terbit pada tahun yang sama. Nilai 2,0× berarti dua kali rata-rata. Hanya jurnal dengan minimal ${papan.pengaruh_cfg.min_artikel} artikel.`
+      : ukuran === "pengaruh" ? `Tiap artikel dibandingkan dengan rata-rata artikel hukum yang terbit pada tahun yang sama. Nilai 2,0× berarti dua kali rata-rata. Yang dinilai hanya jurnal dengan minimal ${papan.pengaruh_cfg.min_artikel} artikel.`
       : "Jumlah seluruh sitasi ke artikel jurnal. Ukuran ini menguntungkan jurnal yang terbit banyak dan sudah lama.";
-    const seluruh = (ukuran === "pengaruh" ? papan.pengaruh : papan[jenis][ukuran]).filter(b => penulis || peta.has(b[0]));
+    // Jurnal terindeks yang belum dinilai ikut ditampilkan dengan kelas 0 dan tanpa nilai.
+    const belum = ukuran === "pengaruh" ? data.jurnal.filter(j => j.terindeks && !papan._nilai.has(j.id)).map(j => [j.id, j.n, null, null, null, null, 0]) : [];
+    const seluruh = (ukuran === "pengaruh" ? papan.pengaruh : papan[jenis][ukuran]).filter(b => penulis || peta.has(b[0])).concat(belum);
     const jumlah = {};
     seluruh.forEach(b => { const k = milik(b[0]); jumlah[k] = (jumlah[k] || 0) + 1; });
     document.getElementById("kelompok").innerHTML = [["", ["Semua"]], ...Object.entries(KELOMPOK)].filter(([k]) => !k || jumlah[k] || k === kel)
       .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : seluruh.length)})</option>`).join("");
-    document.getElementById("ringkas").textContent = ringkas(ukuran, seluruh.filter(masuk));
+    document.getElementById("ringkas").textContent = ringkas(ukuran, seluruh.filter(b => masuk(b) && (ukuran !== "pengaruh" || b[6])));
     const tabLex = document.getElementById("tabLex");
     tabLex.hidden = ukuran !== "pengaruh";
     if (ukuran === "pengaruh") {
-      const sekelompok = seluruh.filter(masuk), isiLex = t => t ? sekelompok.filter(b => b[6] === t) : sekelompok;
+      const sekelompok = seluruh.filter(masuk), isiLex = t => t === "semua" ? sekelompok : sekelompok.filter(b => b[6] === t);
       // Kelas yang dipilih bisa kosong di kelompok ini: tampilkan kelas berisi yang teratas, tanpa mengubah pilihan.
-      const kini = isiLex(pilih.lex).length ? pilih.lex : [1, 2, 3, 4].find(t => isiLex(t).length) || 0;
-      tabLex.innerHTML = [1, 2, 3, 4, 0].map(t => { const n = isiLex(t).length;
-        return `<button type="button" class="lex${LEX[t] || "Semua"}" data-lex="${t}" aria-pressed="${t === kini}"${n ? "" : " disabled"}><b>${t ? `Lex ${LEX[t]}` : "Semua"}</b> ${angka(n)}</button>`; }).join("");
+      const kini = isiLex(pilih.lex).length ? pilih.lex : [1, 2, 3, 4, 0].find(t => isiLex(t).length) ?? "semua";
+      tabLex.innerHTML = [1, 2, 3, 4, 0, "semua"].map(t => { const n = isiLex(t).length;
+        return `<button type="button" class="lex${LEX[t] || (t === 0 ? "Belum" : "Semua")}" data-lex="${t}" aria-pressed="${t === kini}"${n ? "" : " disabled"}><b>${LEX[t] ? `Lex ${LEX[t]}` : t === 0 ? "Belum dinilai" : "Semua"}</b> ${angka(n)}</button>`; }).join("");
       const semua = [...isiLex(kini)];
       const cara = { tinggi: (a, b) => b[2] - a[2], rendah: (a, b) => a[2] - b[2], top: (a, b) => b[5] - a[5], artikel: (a, b) => b[1] - a[1],
         nama: (a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id") }[pilih.urutNilai];
-      semua.sort(cara);
+      // Yang belum dinilai selalu di akhir; di antara mereka, yang paling dekat ke syarat lebih dulu.
+      semua.sort((a, b) => ["tinggi", "rendah", "top"].includes(pilih.urutNilai) && !(a[6] && b[6]) ? !a[6] - !b[6] || b[1] - a[1] : cara(a, b));
       const awal = halaman(semua.length, pilih.hal.jurnal, ganti), tampil = semua.slice(awal, awal + PER);
       const baris = ([id, n, skor, lo, hi, top, t]) => { const jr = peta.get(id); return `<li><div><a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>
         <div class="fakta">${esc(lembaga(jr.penerbit) || "Penerbit tidak tercatat")}</div>
-        <div class="fakta">${angka(n)} artikel, ${Math.round(top)}% masuk 10% tersitasi teratas</div>${kini ? "" : `<div class="fakta">${lencana(t)} ${TINGKAT[t][0].toLowerCase()}</div>`}</div>
-        <span class="skor"><b>${kali(skor)}×</b> ${kali(lo)}–${kali(hi)}</span></li>`; };
-      el.innerHTML = `${kini ? `<p class="artiLex"><b>${TINGKAT[kini][0]}.</b> ${TINGKAT[kini][1]}</p>` : ""}<ul class="papan tanpa">${tampil.map(baris).join("")}</ul>`;
+        <div class="fakta">${t ? `${angka(n)} artikel, ${Math.round(top)}% masuk 10% tersitasi teratas` : `${angka(jr.sitasi)} sitasi`}</div>${kini === "semua" && t ? `<div class="fakta">${lencana(t)} ${TINGKAT[t][0].toLowerCase()}</div>` : ""}</div>
+        ${t ? `<span class="skor"><b>${kali(skor)}×</b> ${kali(lo)}–${kali(hi)}</span>` : `<span class="skor"><b>${angka(n)}</b> dari ${angka(papan.pengaruh_cfg.min_artikel)} artikel</span>`}</li>`; };
+      el.innerHTML = `${TINGKAT[kini] ? `<p class="artiLex"><b>${TINGKAT[kini][0]}.</b> ${TINGKAT[kini][1]}</p>` : kini === 0 ? `<p class="artiLex"><b>Artikelnya belum cukup.</b> Jurnal dinilai setelah memiliki ${papan.pengaruh_cfg.min_artikel} artikel terbitan ${J} di OpenAlex. Ini bukan tanda mutu rendah.</p>` : ""}<ul class="papan tanpa">${tampil.map(baris).join("")}</ul>`;
       return;
     }
     const semua = seluruh.filter(masuk);
@@ -371,7 +375,7 @@ function halPeringkat(jenis, kel = "") {
   document.getElementById("tabLex").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
-    pilih.lex = +b.dataset.lex;
+    pilih.lex = b.dataset.lex === "semua" ? "semua" : +b.dataset.lex;
     pilih.hal.jurnal = 1;
     gambar();
     document.querySelector(`#tabLex [data-lex="${pilih.lex}"]`).focus({ preventScroll: true }); // tab digambar ulang

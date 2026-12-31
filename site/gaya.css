@@ -191,3 +191,7 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .tabLex:not([hidden])+.awalDaftar>.papan{border-top:0;margin-top:0}
 .artiLex{margin:.9rem 0 0;color:var(--redup)}.artiLex b{color:var(--tinta)}
 @media(min-width:48rem){.tabLex button{flex-direction:row;gap:.5rem;flex:0 1 9rem;min-height:3rem}}
+.tabLex [data-lex="0"]{flex-grow:1.2}
+.tabLex .lexBelum[aria-pressed=true]{background:#5a6172}
+@media(max-width:47.99rem){.tabLex{gap:.2rem}.tabLex button{font-size:clamp(.74rem,3.5vw,1rem);justify-content:space-between;padding-inline:.1rem}.tabLex b{white-space:normal;line-height:1.15}}
+@media(min-width:48rem){.tabLex [data-lex="0"]{flex:0 1 12rem}}
