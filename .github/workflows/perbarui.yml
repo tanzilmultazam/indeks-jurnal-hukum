@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/bangun_*.py", "config.json", "data/kurasi.csv", ".github/workflows/perbarui.yml"]
+    paths: ["scripts/bangun_indeks.py", "config.json", "data/kurasi.csv", ".github/workflows/perbarui.yml"]
 
 concurrency:
   group: perbarui
@@ -30,11 +30,6 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/bangun_indeks.py
-      - name: Hitung peringkat sitasi
-        continue-on-error: true # bila gagal, peringkat lama tetap dipakai
-        env:
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-        run: python scripts/bangun_peringkat.py
       - name: Lacak alamat dari artikel terbaru
         continue-on-error: true
         env:
@@ -47,6 +42,11 @@ jobs:
         run: python scripts/lacak_penerbit.py
       - name: Pasang nama penerbit
         run: python scripts/perbarui_penerbit.py
+      - name: Hitung peringkat sitasi
+        continue-on-error: true # bila gagal, peringkat lama tetap dipakai
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/bangun_peringkat.py
       - name: Kelompokkan jenis penerbit
         run: python scripts/jenis_penerbit.py
       - name: Simpan perubahan
