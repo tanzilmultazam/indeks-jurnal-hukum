@@ -171,7 +171,7 @@ def identitas(korpus, ids):
 
 
 def main():
-    print("::notice::Kunci OpenAlex " + ("terpasang" if os.environ.get("OPENALEX_API_KEY", "").strip() else "BELUM terpasang"))
+    print("::notice::Kunci OpenAlex " + ("terpasang" if os.environ.get("OPENALEX_API_KEY", "").strip() else "BELUM terpasang (secret OPENALEX_API_KEY kosong)"))
     d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
     jendela = d["jendela"]
     jurnal = [j for j in d["jurnal"] if j["terindeks"]]
