@@ -70,6 +70,13 @@ def test_paging_melewati_batas_10000(monkeypatch):
     assert len(b.ambil_kandidat(CFG)) == 12345
 
 
+def test_salah_negara_tanpa_malaysia_dan_tanpa_issn(monkeypatch):
+    isi = [{"id": "A", "issn": ["1"], "country_code": "ES"}, {"id": "B", "issn": ["2"], "country_code": "MY"},
+           {"id": "C", "issn": None, "country_code": None}, {"id": "D", "issn": ["3"], "country_code": None}]
+    monkeypatch.setattr(b, "ambil", lambda jalur, **p: {"results": isi})
+    assert [s["id"] for s in b.ambil_salah_negara(CFG)] == ["A", "D"]
+
+
 def test_metadata_menjadi_persen(monkeypatch):
     def palsu(jalur, **p):
         n = 25 if "has_orcid" in p["filter"] else 50

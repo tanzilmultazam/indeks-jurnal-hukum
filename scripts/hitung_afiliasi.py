@@ -19,7 +19,7 @@ from kelompok_penerbit import domain, nama_indonesia  # noqa: E402
 
 LUARAN = AKAR / "site/data/afiliasi.json"
 JENIS = {"ptn", "pts", "negara"}  # asosiasi, yayasan, dan perusahaan bukan tempat dosen berafiliasi
-KUOTA_MINIMAL = 0.35
+KUOTA_MINIMAL = 0.2
 
 
 def baku(s):

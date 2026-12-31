@@ -102,6 +102,25 @@ def ambil_kandidat(cfg):
         atas = terendah
 
 
+def ambil_salah_negara(cfg):
+    """Jurnal Indonesia yang negaranya kosong atau keliru di OpenAlex (contoh: Jurnal Media Hukum UMY tercatat Spanyol).
+
+    Dikenali dari akreditasi SINTA atau kata 'hukum' di namanya. Porsi topik hukumnya tetap diuji seperti jurnal lain.
+    """
+    luar = f"country_code:!{cfg['negara']},type:journal,topics.subfield.id:{cfg['subbidang_hukum']},works_count:>{cfg['min_karya'] - 1}"
+    hasil = {}
+    for ciri in ("listed_in:" + "|".join(f"sinta-s{i}" for i in range(1, 7)), "display_name.search:hukum"):
+        for hal in range(1, 101):
+            d = ambil("sources", filter=f"{luar},{ciri}", per_page=100, page=hal, select=KOLOM + ",country_code")
+            for s in d["results"]:
+                if s.get("issn") and s.get("country_code") not in {"MY", "BN", "SG"}:
+                    hasil[s["id"]] = s
+            if len(d["results"]) < 100:
+                break
+    print(f"Negara keliru atau kosong: {len(hasil)}")
+    return list(hasil.values())
+
+
 def porsi_hukum(sumber, cfg):
     topik = sumber.get("topics") or []
     total = sum(t["count"] for t in topik)
@@ -249,7 +268,7 @@ def main():
     kurasi = baca_kurasi(AKAR / "data/kurasi.csv")
 
     jurnal, audit, topik = [], [], {}
-    for s in ambil_kandidat(cfg):
+    for s in {s["id"]: s for s in ambil_kandidat(cfg) + ambil_salah_negara(cfg)}.values():
         sid = s["id"].rsplit("/", 1)[-1]
         porsi = porsi_hukum(s, cfg)
         kategori = klasifikasi(s["display_name"], porsi, cfg)
