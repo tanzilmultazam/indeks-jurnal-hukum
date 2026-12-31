@@ -192,7 +192,11 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .tabLex~.hitung{margin-top:.6rem}
 .uji{margin-top:1.25rem}
 .nilai+.fakta{margin-top:-.4rem}
-@media(min-width:48rem){.filter>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:48rem){.filter>div{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:47.99rem){.filter>div>label:last-child{grid-column:1/-1}}
+.volume b{color:var(--tinta,inherit)}
+.tahun .lonjak{font-weight:700}
+.tahun .lonjak i{background:var(--merah)}
 .asal,.judulKolom{display:none}
 .asalPonsel{color:var(--tinta)}
 @media(min-width:48rem){
