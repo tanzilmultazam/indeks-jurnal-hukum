@@ -276,8 +276,9 @@ function halAsal() {
     else if (pilih.asal === "sama") h.sort((a, b) => porsiSama(A[b[0]]) - porsiSama(A[a[0]]));
     else if (pilih.asal === "nama") h.sort((a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id"));
     else h.sort((a, b) => b[2] - a[2]);
-    const awal = halaman(h.length, pilih.hal.asal, n => { pilih.hal.asal = n; gambar(); });
-    document.getElementById("papan").innerHTML = h.slice(awal, awal + PER).map(b => {
+    const hasil = h.filter(pencocok("asal", b => peta.get(b[0])._cari));
+    const awal = halaman(hasil.length, pilih.hal.asal, n => { pilih.hal.asal = n; gambar(); });
+    document.getElementById("papan").innerHTML = !hasil.length ? `<li>${KOSONG}</li>` : hasil.slice(awal, awal + PER).map(b => {
       const a = A[b[0]], t2 = a.tanpa2;
       return `<li><div><a class="nama" href="#/jurnal/${b[0]}">${esc(peta.get(b[0]).nama)}</a>
       ${a.atas.slice(0, 2).map(([s, n]) => `<div class="fakta">${tautJurnal(s)}, ${angka(n)} sitasi</div>`).join("") || `<div class="fakta">Belum ada penyitasi dari jurnal terindeks</div>`}
@@ -287,6 +288,7 @@ function halAsal() {
       <span class="skor">${pilih.asal === "sama" ? `<b>${persen(a.sama, a.total)}</b> penerbit sama` : `<b>${persen(porsiDua(a), 1)}</b> dari dua jurnal`}</span></li>`;
     }).join("");
   };
+  document.getElementById("cariPapan").addEventListener("input", e => { pilih.q.asal = e.target.value; pilih.hal.asal = 1; gambar(); });
   document.getElementById("urutAsal").addEventListener("change", e => { pilih.asal = e.target.value; pilih.hal.asal = 1; gambar(); });
   gambar();
 }
@@ -300,6 +302,7 @@ const KELOMPOK = {
   swasta: ["Penerbit swasta", "PT, CV, dan penerbit komersial"],
   belum: ["Belum dikelompokkan", "data yang tersedia belum cukup untuk menentukan jenisnya", "Belum jelas"]
 };
+const KOSONG = "<p>Tidak ada jurnal yang cocok. Kurangi kata kunci, atau pilih semua jenis penerbit.</p>";
 const jenisDari = x => x?.jenis || "belum";
 
 // Alasan identitas sebuah profil penulis perlu dicek; kosong bila tidak ada tanda.
@@ -387,15 +390,16 @@ function halPeringkat(jenis, kel = "") {
     // Jurnal terindeks yang belum dinilai ikut ditampilkan dengan kelas 0 dan tanpa nilai.
     const belum = ukuran === "pengaruh" ? data.jurnal.filter(j => j.terindeks && !papan._nilai.has(j.id)).map(j => [j.id, j.n, null, null, null, null, 0]) : [];
     const seluruh = (ukuran === "pengaruh" ? papan.pengaruh : papan[jenis][ukuran]).filter(b => penulis || peta.has(b[0])).concat(belum);
-    const jumlah = {};
-    seluruh.forEach(b => { const k = milik(b[0]); jumlah[k] = (jumlah[k] || 0) + 1; });
+    const cocokCari = pencocok(jenis, b => { if (!penulis) return peta.get(b[0])._cari; const o = papan.orang[b[0]]; return lipat(`${o.nama} ${o.afiliasi || ""} ${lembaga(o.afiliasi) || ""}`); });
+    const ketemu = seluruh.filter(cocokCari), jumlah = {};
+    ketemu.forEach(b => { const k = milik(b[0]); jumlah[k] = (jumlah[k] || 0) + 1; });
     document.getElementById("kelompok").innerHTML = [["", ["Semua"]], ...Object.entries(KELOMPOK)].filter(([k]) => !k || jumlah[k] || k === kel)
-      .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : seluruh.length)})</option>`).join("");
+      .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : ketemu.length)})</option>`).join("");
     document.getElementById("ringkas").textContent = ringkas(ukuran, seluruh.filter(b => masuk(b) && (ukuran !== "pengaruh" || b[6])));
     const tabLex = document.getElementById("tabLex");
     tabLex.hidden = ukuran !== "pengaruh";
     if (ukuran === "pengaruh") {
-      const sekelompok = seluruh.filter(masuk), isiLex = t => t === "semua" ? sekelompok : sekelompok.filter(b => b[6] === t);
+      const sekelompok = ketemu.filter(masuk), isiLex = t => t === "semua" ? sekelompok : sekelompok.filter(b => b[6] === t);
       // Kelas yang dipilih bisa kosong di kelompok ini: tampilkan kelas berisi yang teratas, tanpa mengubah pilihan.
       const kini = isiLex(pilih.lex).length ? pilih.lex : [1, 2, 3, 4, 0].find(t => isiLex(t).length) ?? "semua";
       tabLex.innerHTML = [1, 2, 3, 4, 0, "semua"].map(t => { const n = isiLex(t).length;
@@ -405,6 +409,7 @@ function halPeringkat(jenis, kel = "") {
         nama: (a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id") }[pilih.urutNilai];
       // Yang belum dinilai selalu di akhir; di antara mereka, yang paling dekat ke syarat lebih dulu.
       semua.sort((a, b) => ["tinggi", "rendah", "top"].includes(pilih.urutNilai) && !(a[6] && b[6]) ? !a[6] - !b[6] || b[1] - a[1] : cara(a, b));
+      if (!semua.length) { halaman(0, 1, ganti); el.innerHTML = KOSONG; return; }
       const awal = halaman(semua.length, pilih.hal.jurnal, ganti), tampil = semua.slice(awal, awal + PER);
       const baris = ([id, n, skor, lo, hi, top, t]) => { const jr = peta.get(id); return `<li><div><a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>
         <div class="fakta">${esc(lembaga(jr.penerbit) || "Penerbit tidak tercatat")}</div>
@@ -427,6 +432,15 @@ function halPeringkat(jenis, kel = "") {
       <span class="skor">${berbagi ? `<b>${kali(b[2])}</b> ${kali(b[3])}–${kali(b[4])}` : `<b>${angka(b[4])}</b> sitasi`}</span></li>`;
     }).join("")}</ol>`;
   };
+  document.getElementById("cariPapan").addEventListener("input", e => {
+    const ada = pilih.q[jenis].trim(), kini = e.target.value.trim();
+    // Mulai mencari: buka semua kelas agar hasilnya tidak tersembunyi di tab lain. Selesai: kembali ke kelas semula.
+    if (!penulis && !ada && kini) { pilih.lexSemula = pilih.lex; pilih.lex = "semua"; }
+    if (!penulis && ada && !kini && pilih.lexSemula !== undefined) pilih.lex = pilih.lexSemula;
+    pilih.q[jenis] = e.target.value;
+    pilih.hal[jenis] = 1;
+    gambar();
+  });
   document.getElementById("tabLex").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
