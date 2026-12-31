@@ -67,3 +67,7 @@ button:hover{background:var(--tinta);color:#fff}
 .no{font-weight:700;color:var(--merah);font-size:1.0625rem}
 .skor{text-align:right;font-size:.8rem;color:var(--redup)}
 .skor b{display:block;font-size:1.35rem;line-height:1.2;color:var(--tinta)}
+.papan.tanpa li{grid-template-columns:minmax(0,1fr) auto}
+.jml{font-weight:400;font-size:.95rem;color:var(--redup)}
+#papan h2+p{margin:-.4rem 0 .75rem}
+h3{font-size:1.1rem;margin:1.75rem 0 .5rem}

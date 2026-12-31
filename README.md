@@ -13,7 +13,7 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `data/audit_klasifikasi.csv` | Hasil klasifikasi seluruh kandidat, termasuk yang ditolak |
 | `data/topik.csv` | Topik OpenAlex pada jurnal yang masuk |
 | `scripts/bangun_indeks.py` | Pengambilan dan pengolahan data (Python 3.12, tanpa dependensi) |
-| `scripts/bangun_peringkat.py` | Peringkat sitasi jurnal dan penulis tanpa sitasi sendiri |
+| `scripts/bangun_peringkat.py` | Pengaruh sitasi per artikel (ternormalisasi per tahun, dengan rentang bootstrap) serta total sitasi jurnal dan penulis, tanpa sitasi sendiri |
 | `site/` | Situs statis; data di `site/data/jurnal.json` dan `jurnal.csv` |
 
 ## Pembaruan
