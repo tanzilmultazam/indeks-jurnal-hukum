@@ -85,7 +85,7 @@ function halJurnal(id) {
   <div class="dua"><section><h2>Identitas</h2><dl class="isian">
     <dt>ISSN</dt><dd>${esc(j.issn.join(", ") || "Tidak tercatat")}</dd>
     <dt>Situs</dt><dd>${web(j.situs) ? `<a href="${esc(j.situs)}" rel="noopener nofollow">${esc(j.situs.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a>` : "Tidak tercatat"}</dd>
-    <dt>SINTA</dt><dd>${j.sinta ? `Peringkat ${j.sinta}` : "Tidak tercatat"}</dd>
+    <dt>SINTA</dt><dd>${j.sinta ? `Peringkat ${j.sinta}` : `Tidak tercatat di OpenAlex, <a href="https://sinta.kemdiktisaintek.go.id/journals">periksa di SINTA</a>`}</dd>
     <dt>DOAJ</dt><dd>${j.doaj ? "Terdaftar" : "Tidak terdaftar"}</dd>
     <dt>Biaya terbit</dt><dd>${j.apc ? `${esc(j.apc[1])} ${angka(j.apc[0])}` : "Tidak tercatat"}</dd>
     <dt>Karya tercatat</dt><dd>${angka(j.karya)} (${j.awal ?? "?"}–${j.terakhir ?? "?"})</dd>
@@ -155,7 +155,7 @@ function halMetode() {
   <h2>Keterbatasan data</h2>
   <ul><li>Jurnal yang belum masuk OpenAlex, atau tidak tercatat berasal dari Indonesia, tidak muncul di sini.</li>
   <li>Metadata yang kosong dapat berarti jurnal belum mengirimkannya ke Crossref, atau OpenAlex belum memprosesnya.</li>
-  <li>Data SINTA adalah salinan OpenAlex${data.versi_sinta ? ` edisi ${tgl(data.versi_sinta)}` : ""}. Untuk keperluan resmi, periksa <a href="https://sinta.kemdiktisaintek.go.id/journals">situs SINTA</a>.</li>
+  <li>Data SINTA adalah salinan OpenAlex${data.versi_sinta ? ` edisi ${tgl(data.versi_sinta)}` : ""}. Jurnal yang di sini tertulis “Tidak tercatat” bisa saja terakreditasi, misalnya karena ISSN-nya tidak cocok atau masa akreditasinya sedang diperbarui. Untuk keperluan resmi, periksa <a href="https://sinta.kemdiktisaintek.go.id/journals">situs SINTA</a>.</li>
   <li>Jumlah sitasi mengikuti cakupan OpenAlex dan berbeda dari Scopus atau Google Scholar.</li></ul>
   <h2>Koreksi</h2>
   <p>Keputusan otomatis dapat diubah lewat kurasi manual yang mencantumkan alasan. <a href="${REPO}/issues/new">Ajukan koreksi</a> atau <a href="${REPO}">lihat kode dan catatan kurasinya</a>.</p>`;
