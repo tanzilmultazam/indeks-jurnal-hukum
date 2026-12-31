@@ -38,7 +38,7 @@ def dari_nama(nama):
     k = n.lower()
     if not n:
         return ""
-    if re.search(r"\b(kementerian|mahkamah|komisi yudisial|puslitbang|badan (strategi kebijakan|pembinaan|pemeriksa|riset)|dewan perwakilan|direktorat jenderal"
+    if re.search(r"\b(kementerian|mahkamah|komisi yudisial|puslitbang|badan (strategi kebijakan|pembinaan|pemeriksa|riset)|dewan perwakilan|direktorat jenderal|^bank indonesia$"
                  r"|constitutional court|audit board|ministry of)\b", k):
         return "negara"
     if re.search(r"\b(universitas|institut|sekolah tinggi|politeknik)\b.*\bnegeri\b|^(stain|iain|uin)\b|\(uin\)|\bstate\b.*\b(university|institute|college)\b"
