@@ -198,3 +198,10 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .cariPapan{max-width:none;margin:1.25rem 0 0}
 .cariPapan input{display:block;width:100%;max-width:37rem}
 .cariPapan+.pilihan,.cariPapan+.periode{margin-top:.75rem}
+.cap{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.35rem}
+.cap span{padding:.08rem .5rem;border:1.5px solid;border-radius:999px;font-size:.8rem;font-weight:650;line-height:1.45;white-space:nowrap}
+.capApjhi{color:var(--merah);background:#fff}
+.cap .capScopus{color:#1d5b3a;background:#e8f3ec;border-color:#1d5b3a}
+.kepala .cap{margin-top:.75rem}
+@media(max-width:47.99rem){.pilihan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pilihan .periode{max-width:none}}
+@media(min-width:48rem){.pilihan .periode{flex:1 1 12rem}}
