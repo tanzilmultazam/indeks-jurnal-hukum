@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from hitung_afiliasi import hitung, inti_lembaga, peta_rumah  # noqa: E402
+from hitung_afiliasi import hitung, hitung_negara, inti_lembaga, peta_rumah  # noqa: E402
 
 L = [{"id": "https://openalex.org/I1", "display_name": "Muhammadiyah University of Sidoarjo", "homepage_url": "https://umsida.ac.id/"},
      {"id": "https://openalex.org/I2", "display_name": "Airlangga University", "homepage_url": "http://www.unair.ac.id"}]
@@ -30,3 +30,10 @@ def test_hitung():
     w = [{"primary_location": {"source": {"id": "https://openalex.org/A"}},
           "authorships": [a(["I1"]), a(["I2"]), a(teks=["Fakultas Hukum, Universitas Muhammadiyah Sidoarjo, Indonesia"]), a()]}]
     assert hitung(w, {"A": ({"I1"}, {"universitas muhammadiyah sidoarjo"})})["A"] == [2, 3, 4]
+
+
+def test_hitung_negara():
+    w = [{"primary_location": {"source": {"id": "https://openalex.org/A"}},
+          "authorships": [{"countries": ["ID"]}, {"countries": ["ID", "MY"]}, {"countries": ["MY"]}, {"countries": []}]}]
+    x = hitung_negara(w)["A"]
+    assert x[:3] == [3, 1, 4] and dict(x[3]) == {"ID": 2, "MY": 2}

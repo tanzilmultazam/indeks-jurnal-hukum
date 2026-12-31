@@ -148,6 +148,18 @@ const asalSitasi = j => {
 const MIN_AFIL = 30, BATAS_AFIL = .5;
 const porsiSendiri = a => a && a[1] >= MIN_AFIL && a[1] >= BATAS_AFIL * a[2] ? a[0] / a[1] : null;
 const sendiriDari = j => porsiSendiri(afil?.jurnal[j.id]);
+// Asal negara penulis: [negara tercatat, tanpa afiliasi Indonesia, semua penulis, [[kode, jumlah], …]].
+const NAMA_NEGARA = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["id"], { type: "region" }) : null;
+const namaNegara = k => { try { return NAMA_NEGARA?.of(k) || k; } catch { return k; } };
+function asalNegara(j) {
+  const x = afil?.negara?.[j.id];
+  if (!x || x[0] < MIN_AFIL || x[0] < BATAS_AFIL * x[2]) return "";
+  const [n, luar, , daftar] = x, maks = daftar[0][1];
+  const baris = daftar.map(([k, m]) => `<li><span>${esc(namaNegara(k))}</span><b>${persen(m, n)}</b><span class="rel"><i style="width:${Math.max(.5, 100 * m / maks)}%"></i></span><span class="fakta">${angka(m)} penulis</span></li>`);
+  return `<h2>Asal negara penulis</h2>
+  <p class="redup">${luar ? `${persen(luar, n)} penulisnya, atau ${angka(luar)} dari ${angka(n)}, berafiliasi di luar Indonesia.` : `Semua ${angka(n)} penulis yang negaranya tercatat berafiliasi di Indonesia.`} Artikel terbitan ${afil.jendela.join("–")}. <a href="#/metode/negara">Cara hitung</a></p>
+  <ul class="ukur negara">${baris.slice(0, 8).join("")}</ul>${baris.length > 8 ? `<details class="legenda"><summary>${angka(baris.length - 8)} negara lainnya</summary><ul class="ukur negara">${baris.slice(8).join("")}</ul></details>` : ""}`;
+}
 const barisSendiri = j => {
   const x = sendiriDari(j);
   return x === null ? "" : `<div class="fakta">${persen(x, 1)} penulis dari penerbit sendiri</div>`;
@@ -301,6 +313,7 @@ function halJurnal(id) {
     <p class="aksi">${j.terindeks ? `<button type="button" class="penuh" id="keBadge">Ambil badge</button>` : ""}<a class="tombol" href="https://openalex.org/${j.id}">Lihat di OpenAlex</a><a class="tombol" href="${esc(koreksi)}">Laporkan data keliru</a></p></section>
   <section><h2>Kelengkapan metadata</h2>
     ${j.meta ? `<p class="redup">${angka(j.n)} artikel, ${data.jendela.join("–")}</p><ul class="ukur">${INDIKATOR.map(([k, n, d]) => `<li><span>${n}</span><b>${j.meta[k]}%</b><span class="rel"><i style="width:${j.meta[k]}%"></i></span><span class="fakta">${d}</span></li>`).join("")}</ul>` : "<p>Belum ada artikel tercatat pada periode ini.</p>"}</section></div>
+  ${asalNegara(j)}
   <h2>Karya per tahun</h2>
   ${volume(j).lonjak.length ? `<p><b>Volume melonjak.</b> ${volume(j).lonjak.map(teksLonjak).join("; ")}. Ini catatan jumlah, bukan penilaian. <a href="#/metode/volume">Cara menentukannya</a></p>` : ""}
   <ol class="tahun">${j.tahunan.map(([t, k]) => `<li${volume(j).lonjak.some(l => l[0] === t) ? ` class="lonjak"` : ""}>${angka(k)}<i style="height:${Math.round(100 * k / maks)}px"></i><span>${t}</span></li>`).join("")}</ol>
@@ -590,7 +603,7 @@ function halMetode() {
   const kurasi = data.jurnal.filter(j => j.terindeks && j.kurasi?.keputusan === "inti").sort((x, y) => x.nama.localeCompare(y.nama, "id"));
   const J = data.jendela.join("–");
   const bagian = [["masuk", "Cara jurnal masuk indeks"], ["metadata", "Kelengkapan metadata"], ...(papan ? [["lex", "Nilai dan kelas Lex"], ["asal", "Asal sitasi"], ["penulis", "Peringkat penulis"]] : []),
-    ["sinta", "Peringkat SINTA"], ["scopus", "Scopus dan keanggotaan APJHI"], ["volume", "Volume terbit"], ...(afil ? [["sendiri", "Penulis dari penerbit sendiri"]] : []), ["penerbit", "Halaman penerbit"], ["kelompok", "Jenis penerbit"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]];
+    ["sinta", "Peringkat SINTA"], ["scopus", "Scopus dan keanggotaan APJHI"], ["volume", "Volume terbit"], ...(afil ? [["sendiri", "Penulis dari penerbit sendiri"]] : []), ...(afil?.negara ? [["negara", "Asal negara penulis"]] : []), ["penerbit", "Halaman penerbit"], ["kelompok", "Jenis penerbit"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]];
   const h2 = k => `<h2 id="metode-${k}">${bagian.find(b => b[0] === k)[1]}</h2>`;
   isi.innerHTML = `<h1>Metode</h1>
   <p>NusaLex mengukur pengaruh sitasi dan kelengkapan metadata jurnal hukum Indonesia dari data terbuka OpenAlex. Hasilnya bukan akreditasi dan bukan penilaian mutu.</p>
@@ -684,6 +697,12 @@ function halMetode() {
   <li>Penulis dari fakultas mana pun di kampus penerbit dihitung sebagai penulis dari penerbit sendiri. Mahasiswa dan dosen tidak dibedakan.</li>
   <li>Porsi yang tinggi bukan bukti pelanggaran dan tidak mengubah nilai atau kelas Lex. Angka ini menunjukkan seberapa terbuka jurnal bagi penulis dari luar.</li>
   <li>Lembaga dikenali otomatis dari nama dan domainnya. Kampus yang berganti nama atau afiliasi yang keliru di OpenAlex bisa membuat angkanya meleset.</li></ul>` : ""}
+  ${afil?.negara ? `${h2("negara")}
+  <ul><li>Negara diambil dari afiliasi penulis di OpenAlex, bukan dari kewarganegaraannya. Dosen Indonesia yang berafiliasi di kampus Malaysia dihitung sebagai Malaysia.</li>
+  <li>Penulis dihitung per artikel, untuk artikel terbitan ${afil.jendela.join("–")}. Penulis dengan afiliasi di dua negara dihitung di keduanya, sehingga jumlah persentasenya bisa melebihi 100%.</li>
+  <li>Penulis luar negeri adalah yang tidak punya satu pun afiliasi di Indonesia.</li>
+  <li>Ditampilkan bila negara minimal ${MIN_AFIL} penulis tercatat dan mencakup sedikitnya ${p(BATAS_AFIL)} dari semua penulis jurnal itu.</li>
+  <li>OpenAlex kadang salah mengenali kampus yang namanya mirip, sehingga negara yang hanya muncul satu atau dua kali sebaiknya diperiksa di artikelnya.</li></ul>` : ""}
   ${h2("penerbit")}
   <ul><li>Jurnal disatukan bila nama penerbitnya sama, atau situsnya berada di domain kampus atau pemerintah yang sama. Nama lama, percetakan kampus, dan unit di bawahnya ikut ke lembaga induknya.</li>
   <li>Nilai gabungan adalah rata-rata nilai jurnalnya yang sudah dinilai, dibobot jumlah artikel. Penerbit tidak diberi kelas Lex.</li>
