@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bangun_indeks import AKAR, NAMA_HUKUM_ISLAM, ambil  # noqa: E402
+from bangun_indeks import AKAR, NAMA_HUKUM_ISLAM, ambil, tulis_csv_jurnal  # noqa: E402
 
 PERIODE = ("semua", "jendela")
 JUMLAH_PENULIS = 100
@@ -326,6 +326,7 @@ def main():
     }
     (AKAR / "site/data/peringkat.json").write_text(
         json.dumps(hasil, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tulis_csv_jurnal(d, hasil)
     print(f"::notice::Peringkat selesai, {len(ingat)} penulis diperiksa")
 
 

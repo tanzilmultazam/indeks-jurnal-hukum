@@ -217,6 +217,27 @@ def tulis_csv(berkas, kepala, baris):
         w.writerows(baris)
 
 
+LEX = {1: "A", 2: "B", 3: "C", 4: "D"}
+
+
+def tulis_csv_jurnal(isi, peringkat):
+    """CSV publik: identitas, status, kelas Lex, dan kelengkapan metadata."""
+    dari, sampai = isi["jendela"]
+    nilai = {b[0]: b for b in peringkat.get("pengaruh", [])}
+    baris = []
+    for j in isi["jurnal"]:
+        b = nilai.get(j["id"])
+        baris.append([j["id"], j["nama"], ";".join(j["issn"]), j["penerbit"], j["kategori"],
+                      "ya" if j["terindeks"] else "tidak", "; ".join(j["catatan"]), j["porsi"],
+                      LEX[b[6]] if b else "", b[2] if b else "", b[3] if b else "", b[4] if b else "",
+                      "ya" if j["doaj"] else "tidak", j["karya"], j["sitasi"], j["h"], j["n"],
+                      *[(j["meta"] or {}).get(k) for k in INDIKATOR], j["situs"]])
+    tulis_csv(AKAR / "site/data/jurnal.csv",
+              ["openalex_id", "nama", "issn", "penerbit", "kategori", "terindeks", "catatan", "porsi_hukum",
+               "kelas_lex", "nilai_pengaruh", "rentang_bawah", "rentang_atas", "doaj", "karya", "sitasi",
+               "h_index", f"artikel_{dari}_{sampai}", *[f"pct_{k}" for k in INDIKATOR], "situs"], baris)
+
+
 def main():
     cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))
     hari = dt.datetime.now(dt.timezone.utc).date()
@@ -265,14 +286,8 @@ def main():
     (AKAR / "site/data").mkdir(parents=True, exist_ok=True)
     (AKAR / "site/data/jurnal.json").write_text(
         json.dumps(isi, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    tulis_csv(AKAR / "site/data/jurnal.csv",
-              ["openalex_id", "nama", "issn", "penerbit", "kategori", "terindeks", "catatan", "porsi_hukum",
-               "sinta", "doaj", "karya", "sitasi", "h_index", f"artikel_{dari}_{sampai}",
-               *[f"pct_{k}" for k in INDIKATOR], "situs"],
-              [[j["id"], j["nama"], ";".join(j["issn"]), j["penerbit"], j["kategori"],
-                "ya" if j["terindeks"] else "tidak", "; ".join(j["catatan"]), j["porsi"], j["sinta"],
-                "ya" if j["doaj"] else "tidak", j["karya"], j["sitasi"], j["h"], j["n"],
-                *[(j["meta"] or {}).get(k) for k in INDIKATOR], j["situs"]] for j in jurnal])
+    berkas = AKAR / "site/data/peringkat.json"
+    tulis_csv_jurnal(isi, json.loads(berkas.read_text(encoding="utf-8")) if berkas.exists() else {})
     tulis_csv(AKAR / "data/audit_klasifikasi.csv",
               ["openalex_id", "nama", "porsi_hukum", "kategori", "sumber_keputusan", "karya"], audit)
     tulis_csv(AKAR / "data/topik.csv", ["topik_id", "topik", "subbidang", "jumlah"],

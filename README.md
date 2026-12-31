@@ -1,6 +1,6 @@
 # Indeks Jurnal Hukum Indonesia
 
-Direktori jurnal hukum Indonesia yang disusun otomatis dari [OpenAlex](https://openalex.org). Tiap jurnal ditampilkan bersama status SINTA dan DOAJ serta kelengkapan metadatanya (DOI, abstrak, referensi, ORCID, afiliasi, lisensi).
+Direktori jurnal hukum Indonesia yang disusun otomatis dari [OpenAlex](https://openalex.org). Tiap jurnal ditampilkan bersama kelas pengaruh sitasi (Lex A sampai D), status DOAJ, dan kelengkapan metadatanya (DOI, abstrak, referensi, ORCID, afiliasi, lisensi).
 
 Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 
@@ -44,4 +44,4 @@ Pengujian: `pip install pytest && pytest`.
 
 ## Sumber data
 
-Data OpenAlex berlisensi CC0. Peringkat SINTA berasal dari salinan yang dimuat OpenAlex.
+Data OpenAlex berlisensi CC0. Kelas Lex adalah istilah indeks ini, bukan akreditasi pemerintah.
