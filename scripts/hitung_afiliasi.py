@@ -19,6 +19,8 @@ from kelompok_penerbit import domain, nama_indonesia  # noqa: E402
 from susun_penerbit import PADANAN  # noqa: E402
 
 LUARAN = AKAR / "site/data/afiliasi.json"
+LUARAN_LEMBAGA = AKAR / "site/data/afiliasi_penulis.json"  # dimuat hanya di profil jurnal
+JUMLAH_LEMBAGA = 20
 JENIS = {"ptn", "pts", "negara"}  # asosiasi, yayasan, dan perusahaan bukan tempat dosen berafiliasi
 KUOTA_MINIMAL = 0.2
 
@@ -111,6 +113,28 @@ def hitung_negara(karya):
     return h
 
 
+def hitung_lembaga(karya):
+    """Per jurnal: [penulis yang lembaganya dikenali, semua penulis, {lembaga: penulis}]; dua lembaga dihitung di keduanya."""
+    h = defaultdict(lambda: [0, 0, Counter()])
+    for w in karya:
+        x = h[pendek(w["primary_location"]["source"]["id"])]
+        for a in w.get("authorships") or []:
+            n = {i["display_name"] for i in a.get("institutions") or [] if i.get("display_name")}
+            x[0] += bool(n)
+            x[1] += 1
+            x[2].update(n)
+    return h
+
+
+def ringkas_lembaga(hitungan):
+    """Nama lembaga ditulis sekali lalu dirujuk dengan nomor, agar berkasnya kecil."""
+    nama, isi = {}, {}
+    for i, (n, semua, c) in sorted(hitungan.items()):
+        teratas = sorted(c.items(), key=lambda x: (-x[1], x[0]))[:JUMLAH_LEMBAGA]
+        isi[i] = [n, semua, len(c), [[nama.setdefault(k, len(nama)), m] for k, m in teratas]]
+    return {"nama": list(nama), "jurnal": isi}
+
+
 def main():
     d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
     if os.environ.get("OPENALEX_API_KEY", "").strip():
@@ -134,18 +158,21 @@ def main():
         saring = (f"primary_location.source.id:{'|'.join(ids)},type:article|review,is_retracted:false,is_paratext:false,"
                   f"publication_year:{dari}-{sampai}")
         karya = list(semua_karya(saring, "id,authorships,primary_location"))
-        return dict(hitung(karya, {i: rumah[i] for i in ids if i in rumah})), dict(hitung_negara(karya))
+        return dict(hitung(karya, {i: rumah[i] for i in ids if i in rumah})), dict(hitung_negara(karya)), dict(hitung_lembaga(karya))
 
-    hasil, negara = {}, {}
+    hasil, negara, asal = {}, {}, {}
     with ThreadPoolExecutor(4) as ex:
-        for h, n in ex.map(satu, list(kelompok_jurnal(semua))):
+        for h, n, k in ex.map(satu, list(kelompok_jurnal(semua))):
             hasil.update(h)
+            asal.update(k)
             negara.update({i: [*x[:3], x[3].most_common()] for i, x in n.items()})
     # Nol penulis dari lembaga yang tidak dikenali OpenAlex lebih mungkin gagal cocok daripada benar-benar nol.
     hasil = {i: h for i, h in hasil.items() if h[0] or rumah[i][0]}
     LUARAN.write_text(json.dumps({"diperbarui": d["diperbarui"], "jendela": [dari, sampai], "jurnal": dict(sorted(hasil.items())),
-                                  "negara": dict(sorted(negara.items()))},
+                                  "negara": dict(sorted(negara.items())), "lembaga": True},
                                  separators=(",", ":")), encoding="utf-8")
+    LUARAN_LEMBAGA.write_text(json.dumps({"jendela": [dari, sampai], **ringkas_lembaga(asal)}, ensure_ascii=False,
+                                         separators=(",", ":")), encoding="utf-8")
     tanpa = [j["nama"] + " | " + (j["penerbit"] or "-") for j in jurnal if not rumah[j["id"]][0]]
     print(f"::notice::Afiliasi: {len(hasil)} jurnal, {len(lembaga)} lembaga; tanpa ID lembaga {len(tanpa)}")
     total = Counter()

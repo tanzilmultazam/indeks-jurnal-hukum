@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from hitung_afiliasi import hitung, hitung_negara, inti_lembaga, peta_rumah  # noqa: E402
+from hitung_afiliasi import hitung, hitung_lembaga, hitung_negara, inti_lembaga, peta_rumah, ringkas_lembaga  # noqa: E402
 
 L = [{"id": "https://openalex.org/I1", "display_name": "Muhammadiyah University of Sidoarjo", "homepage_url": "https://umsida.ac.id/"},
      {"id": "https://openalex.org/I2", "display_name": "Airlangga University", "homepage_url": "http://www.unair.ac.id"}]
@@ -37,3 +37,10 @@ def test_hitung_negara():
           "authorships": [{"countries": ["ID"]}, {"countries": ["ID", "MY"]}, {"countries": ["MY"]}, {"countries": []}]}]
     x = hitung_negara(w)["A"]
     assert x[:3] == [3, 1, 4] and dict(x[3]) == {"ID": 2, "MY": 2}
+
+
+def test_lembaga_penulis():
+    def a(*n):
+        return {"institutions": [{"display_name": x} for x in n]}
+    x = hitung_lembaga([{"primary_location": {"source": {"id": "https://openalex.org/A"}}, "authorships": [a("U"), a("U", "V"), a()]}])
+    assert ringkas_lembaga(x) == {"nama": ["U", "V"], "jurnal": {"A": [2, 3, 2, [[0, 2], [1, 1]]]}}
