@@ -165,3 +165,5 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
  .filter summary{display:none}
  .filter>div{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:0}
 }
+.jurnalKata{display:none}
+@media(min-width:48rem){.jurnalKata{display:inline}}
