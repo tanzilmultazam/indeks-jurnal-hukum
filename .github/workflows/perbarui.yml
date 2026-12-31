@@ -59,6 +59,11 @@ jobs:
         run: python scripts/pasang_sinta.py
       - name: Kelompokkan jenis penerbit
         run: python scripts/jenis_penerbit.py
+      - name: Hitung porsi penulis dari penerbit sendiri
+        continue-on-error: true # bila gagal, angka lama tetap dipakai
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/hitung_afiliasi.py
       - name: Simpan perubahan
         env:
           GH_TOKEN: ${{ github.token }}

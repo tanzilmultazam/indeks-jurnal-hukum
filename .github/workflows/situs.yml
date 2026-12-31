@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["data/koreksi_situs.csv", "scripts/perbarui_situs.py", "scripts/lacak_situs.py", "scripts/jenis_penerbit.py", "data/jenis_penerbit.csv", "data/apjhi.csv", "scripts/pasang_apjhi.py", "data/sinta.csv", "scripts/pasang_sinta.py", "scripts/perbarui_penerbit.py", "data/koreksi_penerbit.csv", ".github/workflows/situs.yml"]
+    paths: ["data/koreksi_situs.csv", "scripts/perbarui_situs.py", "scripts/lacak_situs.py", "scripts/jenis_penerbit.py", "data/jenis_penerbit.csv", "data/apjhi.csv", "data/scopus.csv", "scripts/pasang_apjhi.py", "data/sinta.csv", "scripts/pasang_sinta.py", "scripts/perbarui_penerbit.py", "data/koreksi_penerbit.csv", ".github/workflows/situs.yml"]
 
 concurrency:
   group: perbarui

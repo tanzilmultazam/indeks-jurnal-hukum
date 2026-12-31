@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Porsi penulis yang berafiliasi dengan lembaga penerbit jurnalnya sendiri.
+
+Lembaga penerbit dikenali dari domain situs (.ac.id/.go.id) dan nama penerbit, lalu dicocokkan dengan
+data lembaga OpenAlex. Penulis dihitung per artikel: orang yang menulis tiga artikel dihitung tiga kali.
+"""
+import json
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bangun_indeks import AKAR, KuotaHabis, ambil  # noqa: E402
+from bangun_peringkat import kelompok_jurnal, pendek, semua_karya  # noqa: E402
+from kelompok_penerbit import domain, nama_indonesia  # noqa: E402
+
+LUARAN = AKAR / "site/data/afiliasi.json"
+JENIS = {"ptn", "pts", "negara"}  # asosiasi, yayasan, dan perusahaan bukan tempat dosen berafiliasi
+KUOTA_MINIMAL = 0.35
+
+
+def baku(s):
+    """Bentuk baku nama lembaga: huruf kecil, singkatan umum dipanjangkan, tanpa tanda baca."""
+    s = re.sub(r"[^a-z0-9]+", " ", (s or "").lower().replace("k.h.", "kh")).strip()
+    for a, b in (("uin", "universitas islam negeri"), ("iain", "institut agama islam negeri"),
+                 ("stain", "sekolah tinggi agama islam negeri"), ("stih", "sekolah tinggi ilmu hukum"), ("univ", "universitas")):
+        s = re.sub(rf"\b{a}\b", b, s)
+    return s
+
+
+def inti_lembaga(nama):
+    """Membuang bagian unit: 'Fakultas Hukum Universitas X' menjadi 'universitas x'."""
+    s = baku(nama)
+    m = re.search(r"\b(universitas|institut|sekolah tinggi|politeknik|akademi|mahkamah|kementerian|badan|komisi) .+", s)
+    return m[0] if m else s
+
+
+def peta_rumah(jurnal, lembaga):
+    """ID jurnal ke (himpunan ID lembaga OpenAlex, nama baku penerbit)."""
+    per_domain, per_nama = defaultdict(set), defaultdict(set)
+    nama = nama_indonesia(sorted({x["display_name"] for x in lembaga} | {j["penerbit"] for j in jurnal if j["penerbit"]}))
+    for x in lembaga:
+        i = pendek(x["id"])
+        if domain(x.get("homepage_url")):
+            per_domain[domain(x["homepage_url"])].add(i)
+        for n in {x["display_name"], nama[x["display_name"]], *(x.get("display_name_alternatives") or [])}:
+            if len(baku(n)) > 8:
+                per_nama[baku(n)].add(i)
+    rumah = {}
+    for j in jurnal:
+        d, n = domain(j["situs"]), inti_lembaga(nama.get(j["penerbit"], "")) if j["penerbit"] else ""
+        ids = set(per_nama.get(n, ())) | set(per_nama.get(baku(j["penerbit"]), ()))
+        if not ids and d and d.endswith((".ac.id", ".go.id")):
+            ids = set(per_domain.get(d, ()))
+        rumah[j["id"]] = (ids, n if len(n.split()) > 1 else "")
+    return rumah
+
+
+def hitung(karya, rumah):
+    """Per jurnal: [penulis dari penerbit sendiri, penulis yang afiliasinya tercatat, semua penulis]."""
+    h = defaultdict(lambda: [0, 0, 0])
+    for w in karya:
+        j = pendek(w["primary_location"]["source"]["id"])
+        if j not in rumah:
+            continue
+        ids, nama = rumah[j]
+        for a in w.get("authorships") or []:
+            inst = {pendek(x["id"]) for x in a.get("institutions") or [] if x.get("id")}
+            teks = [baku(t) for t in a.get("raw_affiliation_strings") or [] if t]
+            h[j][2] += 1
+            if not inst and not teks:
+                continue
+            h[j][1] += 1
+            h[j][0] += bool(inst & ids or (nama and any(re.search(rf"\b{re.escape(nama)}\b", t) for t in teks)))
+    return h
+
+
+def main():
+    d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
+    if os.environ.get("OPENALEX_API_KEY", "").strip():
+        r = ambil("rate-limit").get("rate_limit") or {}
+        sisa = r.get("daily_remaining_usd")
+        print(f"::notice::Sisa kuota harian OpenAlex: {sisa} dolar, prabayar {r.get('prepaid_remaining_usd')}")
+        if isinstance(sisa, (int, float)) and sisa < KUOTA_MINIMAL:
+            raise KuotaHabis("Sisa kuota gratis hari ini tidak cukup; hitungan afiliasi ditunda.")
+    dari, sampai = d["jendela"]
+    jurnal = [j for j in d["jurnal"] if j["terindeks"] and j.get("jenis") in JENIS]
+    lembaga, cursor = [], "*"
+    while cursor:
+        r = ambil("institutions", filter="country_code:id", per_page=100, cursor=cursor,
+                  select="id,display_name,display_name_alternatives,homepage_url")
+        lembaga += r["results"]
+        cursor = r["meta"].get("next_cursor") if r["results"] else None
+    rumah = peta_rumah(jurnal, lembaga)
+
+    def satu(ids):
+        saring = (f"primary_location.source.id:{'|'.join(ids)},type:article|review,is_retracted:false,is_paratext:false,"
+                  f"publication_year:{dari}-{sampai}")
+        return dict(hitung(semua_karya(saring, "id,authorships,primary_location"), {i: rumah[i] for i in ids}))
+
+    hasil = {}
+    with ThreadPoolExecutor(4) as ex:
+        for h in ex.map(satu, list(kelompok_jurnal(jurnal))):
+            hasil.update(h)
+    LUARAN.write_text(json.dumps({"diperbarui": d["diperbarui"], "jendela": [dari, sampai], "jurnal": dict(sorted(hasil.items()))},
+                                 separators=(",", ":")), encoding="utf-8")
+    tanpa = [j["nama"] + " | " + (j["penerbit"] or "-") for j in jurnal if not rumah[j["id"]][0]]
+    print(f"::notice::Afiliasi: {len(hasil)} jurnal, {len(lembaga)} lembaga; tanpa ID lembaga {len(tanpa)}")
+    print("Tanpa ID lembaga:\n" + "\n".join(tanpa))
+    nol = [j["nama"] + " | " + (j["penerbit"] or "-") + f" {hasil[j['id']]}" for j in jurnal if j["id"] in hasil and hasil[j["id"]][1] >= 50 and not hasil[j["id"]][0]]
+    print("Nol penulis sendiri:\n" + "\n".join(nol))
+    print(Counter(min(9, int(10 * a / b)) for a, b, _ in hasil.values() if b >= 30))
+
+
+if __name__ == "__main__":
+    main()
