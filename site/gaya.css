@@ -167,3 +167,6 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 }
 .jurnalKata{display:none}
 @media(min-width:48rem){.jurnalKata{display:inline}}
+.spandukIsi{grid-template-columns:minmax(0,1fr)}
+@media(min-width:48rem){.spandukIsi{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:22rem){.merek img{height:3.25rem}.nl{font-size:1.75rem}.oleh{font-size:.95rem}.utama{gap:.35rem}.utama a{padding-inline:.4rem}}
