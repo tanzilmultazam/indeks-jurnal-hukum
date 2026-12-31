@@ -195,3 +195,6 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .tabLex .lexBelum[aria-pressed=true]{background:#5a6172}
 @media(max-width:47.99rem){.tabLex{gap:.2rem}.tabLex button{font-size:clamp(.74rem,3.5vw,1rem);justify-content:space-between;padding-inline:.1rem}.tabLex b{white-space:normal;line-height:1.15}}
 @media(min-width:48rem){.tabLex [data-lex="0"]{flex:0 1 12rem}}
+.cariPapan{max-width:none;margin:1.25rem 0 0}
+.cariPapan input{display:block;width:100%;max-width:37rem}
+.cariPapan+.pilihan,.cariPapan+.periode{margin-top:.75rem}

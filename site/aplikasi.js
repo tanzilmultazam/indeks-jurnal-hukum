@@ -39,7 +39,7 @@ const web = u => /^https?:\/\//i.test(u || "") ? u : null;
 const tgl = s => new Date(s + "T00:00:00Z").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const lipat = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 let data, peta, papan = null;
-const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tinggi", lex: 1, kel: { penulis: "", jurnal: "" }, hal: { penulis: 1, jurnal: 1, asal: 1 } };
+const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tinggi", lex: 1, kel: { penulis: "", jurnal: "" }, q: { penulis: "", jurnal: "", asal: "" }, hal: { penulis: 1, jurnal: 1, asal: 1 } };
 const LEX = { 1: "A", 2: "B", 3: "C", 4: "D" };
 const lencana = t => `<span class="lex lex${LEX[t]}">Lex ${LEX[t]}</span>`;
 const TINGKAT = {
@@ -254,6 +254,12 @@ async function artikel(id, q, urut) {
 }
 
 const tab = kini => `<nav class="tab" aria-label="Jenis peringkat">${[["jurnal", "Jurnal"], ["penulis", "Penulis"], ["asal", "Asal sitasi"]].map(([k, t]) => `<a href="#/peringkat/${k}"${k === kini ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+// Pencarian di halaman peringkat. Nomor urut tetap nomor aslinya, bukan nomor di antara hasil pencarian.
+const kotakCari = (k, label, contoh) => `<label class="periode cariPapan">${label}<input type="search" id="cariPapan" value="${esc(pilih.q[k])}" placeholder="${contoh}" autocomplete="off"></label>`;
+const pencocok = (k, teks) => {
+  const kata = lipat(pilih.q[k]).split(/\s+/).filter(Boolean);
+  return b => { const t = kata.length ? teks(b) : ""; return kata.every(x => t.includes(x)); };
+};
 const porsiDua = a => a.total ? a.atas.slice(0, 2).reduce((n, x) => n + x[1], 0) / a.total : 0;
 const persen = (n, t) => { const x = t ? 100 * n / t : 0; return x > 0 && x < 1 ? "<1%" : `${Math.round(x)}%`; };
 const tautJurnal = id => peta.has(id) ? `<a href="#/jurnal/${id}">${esc(peta.get(id).nama)}</a>` : "Jurnal lain";
@@ -266,6 +272,7 @@ function halAsal() {
   isi.innerHTML = `<h1>Dari jurnal mana sitasi berasal</h1>${tab("asal")}
   <p>Halaman ini menunjukkan berapa bagian sitasi sebuah jurnal yang datang dari dua jurnal penyitasi terbesarnya, dan nilai pengaruhnya bila sitasi dari keduanya dikeluarkan. Terbitan ${papan.jendela.join("–")}, tanpa sitasi sendiri.</p>
   <p>Porsi yang tinggi bukan bukti pelanggaran. Sebabnya bisa wajar, misalnya bidang yang sempit, penerbit yang sama, atau edisi khusus. <a href="#/metode">Baca cara hitungnya</a></p>
+  ${kotakCari("asal", "Cari jurnal", "Nama, penerbit, atau ISSN")}
   <label class="periode">Urutkan<select id="urutAsal">${op("pengaruh", "Pengaruh sitasi")}${op("porsi", "Porsi dua penyitasi terbesar (min. 100 sitasi)")}${op("nama", "Nama")}</select></label>
   <ul class="papan tanpa awalDaftar" id="papan" tabindex="-1"></ul>${NAV}`;
   const gambar = () => {
@@ -273,8 +280,9 @@ function halAsal() {
     if (pilih.asal === "porsi") h.sort((a, b) => porsiDua(A[b[0]]) - porsiDua(A[a[0]]));
     else if (pilih.asal === "nama") h.sort((a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id"));
     else h.sort((a, b) => b[2] - a[2]);
-    const awal = halaman(h.length, pilih.hal.asal, n => { pilih.hal.asal = n; gambar(); });
-    document.getElementById("papan").innerHTML = h.slice(awal, awal + PER).map(b => {
+    const hasil = h.filter(pencocok("asal", b => peta.get(b[0])._cari));
+    const awal = halaman(hasil.length, pilih.hal.asal, n => { pilih.hal.asal = n; gambar(); });
+    document.getElementById("papan").innerHTML = !hasil.length ? `<li>${KOSONG}</li>` : hasil.slice(awal, awal + PER).map(b => {
       const a = A[b[0]], t2 = a.tanpa2;
       return `<li><div><a class="nama" href="#/jurnal/${b[0]}">${esc(peta.get(b[0]).nama)}</a>
       ${a.atas.slice(0, 2).map(([s, n]) => `<div class="fakta">${tautJurnal(s)}, ${angka(n)} sitasi</div>`).join("") || `<div class="fakta">Belum ada penyitasi dari jurnal terindeks</div>`}
@@ -282,6 +290,7 @@ function halAsal() {
       <span class="skor"><b>${persen(porsiDua(a), 1)}</b> dari dua jurnal</span></li>`;
     }).join("");
   };
+  document.getElementById("cariPapan").addEventListener("input", e => { pilih.q.asal = e.target.value; pilih.hal.asal = 1; gambar(); });
   document.getElementById("urutAsal").addEventListener("change", e => { pilih.asal = e.target.value; pilih.hal.asal = 1; gambar(); });
   gambar();
 }
@@ -295,6 +304,7 @@ const KELOMPOK = {
   swasta: ["Penerbit swasta", "PT, CV, dan penerbit komersial"],
   belum: ["Belum dikelompokkan", "data yang tersedia belum cukup untuk menentukan jenisnya", "Belum jelas"]
 };
+const KOSONG = "<p>Tidak ada jurnal yang cocok. Kurangi kata kunci, atau pilih semua jenis penerbit.</p>";
 const jenisDari = x => x?.jenis || "belum";
 
 function halPeringkat(jenis, kel = "") {
@@ -309,6 +319,7 @@ function halPeringkat(jenis, kel = "") {
   isi.innerHTML = `<h1>${penulis ? "Penulis paling banyak disitasi, tanpa sitasi sendiri" : "Pengaruh sitasi jurnal hukum, tanpa sitasi sendiri"}</h1>
   ${tab(jenis)}
   <p><span id="uraian"></span> Angka ini bukan ukuran mutu. <a href="#/metode">Baca cara hitungnya</a></p>
+  ${kotakCari(jenis, penulis ? "Cari penulis" : "Cari jurnal", penulis ? "Nama atau afiliasi" : "Nama, penerbit, atau ISSN")}
   <div class="pilihan"><label class="periode">${penulis ? "Jenis afiliasi" : "Jenis penerbit"}<select id="kelompok"></select></label><label class="periode">Ukuran<select id="periode">${[...(penulis ? [] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
   ${penulis ? "" : `<label class="periode" id="wadahUrut">Urutkan<select id="urutNilai">${[["tinggi", "Nilai tertinggi"], ["rendah", "Nilai terendah"], ["top", "Porsi artikel di 10% teratas"], ["artikel", "Jumlah artikel"], ["nama", "Nama"]].map(([v, t]) => `<option value="${v}"${pilih.urutNilai === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`}</div>
   <p class="fakta" id="ringkas"></p>
@@ -332,15 +343,16 @@ function halPeringkat(jenis, kel = "") {
     // Jurnal terindeks yang belum dinilai ikut ditampilkan dengan kelas 0 dan tanpa nilai.
     const belum = ukuran === "pengaruh" ? data.jurnal.filter(j => j.terindeks && !papan._nilai.has(j.id)).map(j => [j.id, j.n, null, null, null, null, 0]) : [];
     const seluruh = (ukuran === "pengaruh" ? papan.pengaruh : papan[jenis][ukuran]).filter(b => penulis || peta.has(b[0])).concat(belum);
-    const jumlah = {};
-    seluruh.forEach(b => { const k = milik(b[0]); jumlah[k] = (jumlah[k] || 0) + 1; });
+    const cocokCari = pencocok(jenis, b => { if (!penulis) return peta.get(b[0])._cari; const o = papan.orang[b[0]]; return lipat(`${o.nama} ${o.afiliasi || ""} ${lembaga(o.afiliasi) || ""}`); });
+    const ketemu = seluruh.filter(cocokCari), jumlah = {};
+    ketemu.forEach(b => { const k = milik(b[0]); jumlah[k] = (jumlah[k] || 0) + 1; });
     document.getElementById("kelompok").innerHTML = [["", ["Semua"]], ...Object.entries(KELOMPOK)].filter(([k]) => !k || jumlah[k] || k === kel)
-      .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : seluruh.length)})</option>`).join("");
+      .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : ketemu.length)})</option>`).join("");
     document.getElementById("ringkas").textContent = ringkas(ukuran, seluruh.filter(b => masuk(b) && (ukuran !== "pengaruh" || b[6])));
     const tabLex = document.getElementById("tabLex");
     tabLex.hidden = ukuran !== "pengaruh";
     if (ukuran === "pengaruh") {
-      const sekelompok = seluruh.filter(masuk), isiLex = t => t === "semua" ? sekelompok : sekelompok.filter(b => b[6] === t);
+      const sekelompok = ketemu.filter(masuk), isiLex = t => t === "semua" ? sekelompok : sekelompok.filter(b => b[6] === t);
       // Kelas yang dipilih bisa kosong di kelompok ini: tampilkan kelas berisi yang teratas, tanpa mengubah pilihan.
       const kini = isiLex(pilih.lex).length ? pilih.lex : [1, 2, 3, 4, 0].find(t => isiLex(t).length) ?? "semua";
       tabLex.innerHTML = [1, 2, 3, 4, 0, "semua"].map(t => { const n = isiLex(t).length;
@@ -350,6 +362,7 @@ function halPeringkat(jenis, kel = "") {
         nama: (a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id") }[pilih.urutNilai];
       // Yang belum dinilai selalu di akhir; di antara mereka, yang paling dekat ke syarat lebih dulu.
       semua.sort((a, b) => ["tinggi", "rendah", "top"].includes(pilih.urutNilai) && !(a[6] && b[6]) ? !a[6] - !b[6] || b[1] - a[1] : cara(a, b));
+      if (!semua.length) { halaman(0, 1, ganti); el.innerHTML = KOSONG; return; }
       const awal = halaman(semua.length, pilih.hal.jurnal, ganti), tampil = semua.slice(awal, awal + PER);
       const baris = ([id, n, skor, lo, hi, top, t]) => { const jr = peta.get(id); return `<li><div><a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>
         <div class="fakta">${esc(lembaga(jr.penerbit) || "Penerbit tidak tercatat")}</div>
@@ -360,8 +373,9 @@ function halPeringkat(jenis, kel = "") {
     }
     const semua = seluruh.filter(masuk);
     let no = 0, lalu = null;
-    const baris = semua.map((b, i) => { if (b[4] !== lalu) { no = i + 1; lalu = b[4]; } return [no, b]; });
-    const awal = halaman(semua.length, pilih.hal[jenis], ganti);
+    const baris = semua.map((b, i) => { if (b[4] !== lalu) { no = i + 1; lalu = b[4]; } return [no, b]; }).filter(([, b]) => cocokCari(b));
+    const awal = halaman(baris.length, pilih.hal[jenis], ganti);
+    if (!baris.length) { el.innerHTML = penulis ? `<p>Tidak ada yang cocok di antara ${angka(seluruh.length)} penulis teratas. Coba nama lain, atau ubah jenis afiliasi dan ukurannya.</p>` : KOSONG; return; }
     el.innerHTML = `<ol class="papan">${baris.slice(awal, awal + PER).map(([no, [id, n, total, sendiri, bersih]]) => {
       const o = penulis ? papan.orang[id] : null, jr = penulis ? null : peta.get(id);
       const nama = penulis ? `<a class="nama" href="https://openalex.org/${id}" rel="noopener">${esc(o.nama)}</a>` : `<a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>`;
@@ -372,6 +386,15 @@ function halPeringkat(jenis, kel = "") {
       <span class="skor"><b>${angka(bersih)}</b> sitasi</span></li>`;
     }).join("")}</ol>`;
   };
+  document.getElementById("cariPapan").addEventListener("input", e => {
+    const ada = pilih.q[jenis].trim(), kini = e.target.value.trim();
+    // Mulai mencari: buka semua kelas agar hasilnya tidak tersembunyi di tab lain. Selesai: kembali ke kelas semula.
+    if (!penulis && !ada && kini) { pilih.lexSemula = pilih.lex; pilih.lex = "semua"; }
+    if (!penulis && ada && !kini && pilih.lexSemula !== undefined) pilih.lex = pilih.lexSemula;
+    pilih.q[jenis] = e.target.value;
+    pilih.hal[jenis] = 1;
+    gambar();
+  });
   document.getElementById("tabLex").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
