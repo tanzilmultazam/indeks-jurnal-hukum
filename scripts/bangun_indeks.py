@@ -230,11 +230,12 @@ def tulis_csv_jurnal(isi, peringkat):
         baris.append([j["id"], j["nama"], ";".join(j["issn"]), j["penerbit"], j.get("jenis", ""), j["kategori"],
                       "ya" if j["terindeks"] else "tidak", "; ".join(j["catatan"]), j["porsi"],
                       LEX[b[6]] if b else "", b[2] if b else "", b[3] if b else "", b[4] if b else "",
-                      "ya" if j["doaj"] else "tidak", j["karya"], j["sitasi"], j["h"], j["n"],
+                      "ya" if j["doaj"] else "tidak", "ya" if j.get("apjhi") else "",
+                      *(j.get("scopus") or ["", ""]), j["karya"], j["sitasi"], j["h"], j["n"],
                       *[(j["meta"] or {}).get(k) for k in INDIKATOR], j["situs"]])
     tulis_csv(AKAR / "site/data/jurnal.csv",
               ["openalex_id", "nama", "issn", "penerbit", "jenis_penerbit", "kategori", "terindeks", "catatan", "porsi_hukum",
-               "kelas_lex", "nilai_pengaruh", "rentang_bawah", "rentang_atas", "doaj", "karya", "sitasi",
+               "kelas_lex", "nilai_pengaruh", "rentang_bawah", "rentang_atas", "doaj", "anggota_apjhi", "scopus_sourceid", "sjr", "karya", "sitasi",
                "h_index", f"artikel_{dari}_{sampai}", *[f"pct_{k}" for k in INDIKATOR], "situs"], baris)
 
 

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["data/koreksi_situs.csv", "scripts/perbarui_situs.py", "scripts/lacak_situs.py", "scripts/jenis_penerbit.py", "data/jenis_penerbit.csv", "scripts/perbarui_penerbit.py", "data/koreksi_penerbit.csv", ".github/workflows/situs.yml"]
+    paths: ["data/koreksi_situs.csv", "scripts/perbarui_situs.py", "scripts/lacak_situs.py", "scripts/jenis_penerbit.py", "data/jenis_penerbit.csv", "data/apjhi.csv", "scripts/pasang_apjhi.py", "scripts/perbarui_penerbit.py", "data/koreksi_penerbit.csv", ".github/workflows/situs.yml"]
 
 concurrency:
   group: perbarui
@@ -31,6 +31,8 @@ jobs:
       - run: python scripts/perbarui_situs.py
       - name: Pasang nama penerbit
         run: python scripts/perbarui_penerbit.py
+      - name: Pasang data APJHI
+        run: python scripts/pasang_apjhi.py
       - name: Kelompokkan jenis penerbit
         run: python scripts/jenis_penerbit.py
       - env:
