@@ -152,7 +152,8 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 }
 .spandukIsi{grid-template-columns:minmax(0,1fr)}
 @media(min-width:48rem){.spandukIsi{grid-template-columns:minmax(0,1fr) auto}}
-@media(max-width:22rem){.merek img{height:3.25rem}.nl{font-size:1.75rem}.oleh{font-size:.95rem}.utama{gap:.35rem}.utama a{padding-inline:.4rem}}
+@media(max-width:22rem){.merek img{height:3.25rem}.nl{font-size:1.75rem}.oleh{font-size:.95rem}.utama{gap:.3rem}.utama a{padding-inline:.2rem;font-size:.92rem}}
+@media(min-width:22.01rem) and (max-width:47.99rem){.utama a{padding-inline:.4rem}}
 @media(max-width:22rem){.tahun{gap:2px}.tahun li{font-size:.62rem}}
 #ringkas{max-width:44rem}
 #ringkas:empty{display:none}

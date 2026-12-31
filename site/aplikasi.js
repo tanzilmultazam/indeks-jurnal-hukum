@@ -583,6 +583,32 @@ function halMetode() {
   <p>Keputusan otomatis dapat diubah lewat kurasi manual yang mencantumkan alasan. <a href="${REPO}/issues/new">Ajukan koreksi</a> atau <a href="${REPO}">lihat kode dan catatan kurasinya</a>.</p>`;
 }
 
+// Sumber data, dipakai untuk apa. Lisensi hanya disebut bila dinyatakan penyedianya.
+const SUMBER = [
+  ["OpenAlex", "https://openalex.org", "Daftar jurnal, artikel, penulis, sitasi, topik, metadata, dan sebagian besar peringkat SINTA. Berlisensi CC0."],
+  ["SINTA", "https://sinta.kemdiktisaintek.go.id/journals", "Peringkat dan tahun akreditasi jurnal yang tidak ada di daftar OpenAlex, diperiksa 1 Januari 2027."],
+  ["DOAJ", "https://doaj.org", "Alamat situs jurnal yang terdaftar di sana. Metadata jurnalnya berlisensi CC BY-SA 4.0."],
+  ["APJHI", "https://www.apjhi.org/", "Data anggota, ID Scopus, dan kuartil SJR jurnal anggota per Desember 2026."],
+  ["Crossref", "https://www.crossref.org", "Nama penerbit yang kosong di OpenAlex."],
+  ["Situs jurnal", "", "Nama penerbit dan alamat terbaru, dari halaman jurnal masing-masing."]
+];
+function halTentang() {
+  document.title = `Tentang | ${NAMA}`;
+  isi.innerHTML = `<h1>Tentang NusaLex</h1>
+  <p>NusaLex adalah indeks jurnal hukum Indonesia. Isinya pengaruh sitasi, kelengkapan metadata, dan peringkat penulis, yang dihitung dari data terbuka.</p>
+  <h2>Pembuat</h2>
+  <p><b>Mochammad Tanzil Multazam</b><br>Universitas Muhammadiyah Sidoarjo<br><a href="https://orcid.org/0000-0002-6373-1199" rel="noopener">ORCID 0000-0002-6373-1199</a></p>
+  <p>NusaLex dibuat untuk <a href="https://www.apjhi.org/" rel="noopener">Asosiasi Pengelola Jurnal Hukum Indonesia (APJHI)</a>.</p>
+  <h2>Hak cipta</h2>
+  <p>© 2026 Mochammad Tanzil Multazam. Hak cipta ini mencakup rancangan, kode program, dan teks situs NusaLex.</p>
+  <p>Data dari pihak lain tetap mengikuti ketentuan sumbernya. Logo dan nama APJHI adalah milik APJHI. Badge jurnal boleh dipasang di situs jurnal yang bersangkutan.</p>
+  <h2>Sumber data</h2>
+  <dl class="isian sumber">${SUMBER.map(([n, u, t]) => `<dt>${u ? `<a href="${u}" rel="noopener">${n}</a>` : n}</dt><dd>${t}</dd>`).join("")}</dl>
+  <p>Cara data ini diolah dijelaskan di halaman <a href="#/metode">Metode</a>. Data OpenAlex diperbarui tiap bulan, terakhir ${tgl(data.diperbarui)}.</p>
+  <h2>Koreksi</h2>
+  <p>Menemukan data yang keliru? <a href="${REPO}/issues/new" rel="noopener">Ajukan koreksi</a> dengan menyertakan tautan buktinya.</p>`;
+}
+
 const JENIS = "ptn|pts|negara|nonpemerintah|swasta|belum";
 // Alamat lama (sebelum daftar dan peringkat jurnal digabung) tetap berfungsi.
 const alamatBaru = h => {
@@ -596,13 +622,14 @@ function rute(awal) {
   if (h === "#/asal") { h = "#/"; Object.assign(saring, { urut: "dua", lex: "", hal: 1 }); } // dulu halaman tersendiri
   if (h !== location.hash) history.replaceState(null, "", h);
   urutan++;
-  const bagian = /^#\/penulis/.test(h) ? "penulis" : /^#\/metode/.test(h) ? "metode" : "jurnal";
+  const bagian = /^#\/penulis/.test(h) ? "penulis" : /^#\/metode/.test(h) ? "metode" : h === "#/tentang" ? "tentang" : "jurnal";
   document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === bagian ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const [, hal, isiHal] = h.match(/^#\/(\w+)(?:\/(\w+))?$/) || [], jenis = new RegExp(`^(${JENIS})$`).test(isiHal) ? isiHal : "";
   if (hal === "jurnal" && /^S\d+$/.test(isiHal)) halJurnal(isiHal);
   else if (hal === "penulis" && /^A\d+$/.test(isiHal)) halPenulis(isiHal);
   else if (hal === "penulis") halDaftarPenulis(jenis);
   else if (hal === "metode") halMetode();
+  else if (hal === "tentang") halTentang();
   else halDaftar(hal === "jenis" ? jenis : "");
   if (awal !== true) { scrollTo(0, 0); isi.focus({ preventScroll: true }); }
   if (hal === "metode" && isiHal) document.getElementById(`metode-${isiHal}`)?.scrollIntoView();

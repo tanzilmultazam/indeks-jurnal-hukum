@@ -56,3 +56,7 @@ Pengujian: `pip install pytest && pytest`.
 ## Sumber data
 
 Data OpenAlex berlisensi CC0. Kelas Lex adalah istilah indeks ini, bukan akreditasi pemerintah.
+
+## Hak cipta
+
+© 2026 Mochammad Tanzil Multazam ([ORCID](https://orcid.org/0000-0002-6373-1199)). Dibuat untuk Asosiasi Pengelola Jurnal Hukum Indonesia (APJHI). Hak cipta mencakup rancangan, kode program, dan teks. Data mengikuti ketentuan sumbernya, dan logo serta nama APJHI milik APJHI.
