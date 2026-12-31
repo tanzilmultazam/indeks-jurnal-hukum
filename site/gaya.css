@@ -71,3 +71,5 @@ button:hover{background:var(--tinta);color:#fff}
 .jml{font-weight:400;font-size:.95rem;color:var(--redup)}
 #papan h2+p{margin:-.4rem 0 .75rem}
 h3{font-size:1.1rem;margin:1.75rem 0 .5rem}
+.tab{flex-wrap:wrap}
+.skor{max-width:6.5rem}

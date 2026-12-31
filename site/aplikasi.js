@@ -16,7 +16,7 @@ const web = u => /^https?:\/\//i.test(u || "") ? u : null;
 const tgl = s => new Date(s + "T00:00:00Z").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const lipat = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 let data, peta, papan = null;
-const pilih = { penulis: "semua", jurnal: "pengaruh", tampil: PER };
+const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", tampil: PER };
 const TINGKAT = {
   1: ["Jauh di atas rata-rata", "Sedikitnya dua kali rata-rata, bahkan pada batas bawah rentangnya."],
   2: ["Di atas rata-rata", "Seluruh rentangnya di atas rata-rata."],
@@ -84,6 +84,7 @@ function halJurnal(id) {
   if (!j) { isi.innerHTML = `<h1>Jurnal tidak ditemukan</h1><p>Jurnal ini tidak ada dalam indeks saat ini. <a href="#/">Kembali ke daftar</a></p>`; return; }
   document.title = `${j.nama} | ${data.ambang.nama}`;
   const pg = papan?.pengaruh?.find(b => b[0] === id);
+  const asal = papan?.asal?.[id];
   const maks = Math.max(1, ...j.tahunan.map(t => t[1]));
   const alasan = [...(j.kategori === "terkait" ? ["Hukum bukan bidang utama menurut topik artikelnya"] : []), ...j.catatan];
   const koreksi = `${REPO}/issues/new?title=${encodeURIComponent(`Koreksi: ${j.nama}`)}&body=${encodeURIComponent(`ID OpenAlex: ${j.id}\n\nYang perlu dikoreksi:\n\nBukti (tautan):\n`)}`;
@@ -107,6 +108,9 @@ function halJurnal(id) {
     ${j.meta ? `<p class="redup">${angka(j.n)} artikel, ${data.jendela.join("–")}</p><ul class="ukur">${INDIKATOR.map(([k, n, d]) => `<li><span>${n}</span><b>${j.meta[k]}%</b><span class="rel"><i style="width:${j.meta[k]}%"></i></span><span class="fakta">${d}</span></li>`).join("")}</ul>` : "<p>Belum ada artikel tercatat pada periode ini.</p>"}</section></div>
   <h2>Karya per tahun</h2>
   <ol class="tahun">${j.tahunan.map(([t, k]) => `<li>${angka(k)}<i style="height:${Math.round(100 * k / maks)}px"></i><span>${t}</span></li>`).join("")}</ol>
+  ${asal && asal.atas.length ? `<h2>Jurnal yang paling banyak menyitasi</h2>
+  <p class="redup">Sitasi ke artikel terbitan ${papan.jendela.join("–")}, tanpa sitasi sendiri. ${persen(asal.indeks, asal.total)} dari ${angka(asal.total)} sitasi berasal dari ${angka(asal.jumlah)} jurnal di indeks ini. Sisanya dari luar indeks.</p>
+  <ul class="papan tanpa">${asal.atas.map(([s, n]) => `<li><div>${tautJurnal(s)}</div><span class="skor"><b>${angka(n)}</b> ${persen(n, asal.total)}</span></li>`).join("")}</ul>` : ""}
   <h2>Artikel</h2>
   <form class="baris" id="cariArtikel"><label>Kata dalam judul atau abstrak<input type="search" name="q"></label>
   <label>Urutkan<select name="s"><option value="publication_date:desc">Terbaru</option><option value="cited_by_count:desc">Sitasi terbanyak</option></select></label><button>Cari artikel</button></form>
@@ -146,13 +150,48 @@ async function artikel(id, q, urut) {
   }
 }
 
+const tab = kini => `<nav class="tab" aria-label="Jenis peringkat">${[["penulis", "Penulis"], ["jurnal", "Jurnal"], ["asal", "Asal sitasi"]].map(([k, t]) => `<a href="#/peringkat/${k}"${k === kini ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+const porsiDua = a => a.total ? a.atas.slice(0, 2).reduce((n, x) => n + x[1], 0) / a.total : 0;
+const persen = (n, t) => { const x = t ? 100 * n / t : 0; return x > 0 && x < 1 ? "<1%" : `${Math.round(x)}%`; };
+const tautJurnal = id => peta.has(id) ? `<a href="#/jurnal/${id}">${esc(peta.get(id).nama)}</a>` : "Jurnal lain";
+
+function halAsal() {
+  if (!papan || !papan.asal) return halPeringkat("jurnal");
+  document.title = `Asal sitasi | ${data.ambang.nama}`;
+  pilih.tampil = PER;
+  const seluruh = papan.pengaruh.filter(b => peta.has(b[0]) && papan.asal[b[0]]);
+  const op = (v, t) => `<option value="${v}"${pilih.asal === v ? " selected" : ""}>${t}</option>`;
+  isi.innerHTML = `<h1>Dari jurnal mana sitasi berasal</h1>${tab("asal")}
+  <p>Halaman ini menunjukkan berapa bagian sitasi sebuah jurnal yang datang dari dua jurnal penyitasi terbesarnya, dan nilai pengaruhnya bila sitasi dari keduanya dikeluarkan. Terbitan ${papan.jendela.join("–")}, tanpa sitasi sendiri.</p>
+  <p>Porsi yang tinggi bukan bukti pelanggaran. Sebabnya bisa wajar, misalnya bidang yang sempit, penerbit yang sama, atau edisi khusus. <a href="#/metode">Baca cara hitungnya</a></p>
+  <label class="periode">Urutkan<select id="urutAsal">${op("pengaruh", "Pengaruh sitasi")}${op("porsi", "Porsi dua penyitasi terbesar (min. 100 sitasi)")}${op("nama", "Nama")}</select></label>
+  <ul class="papan tanpa" id="papan"></ul><button class="lagi" id="lagi" type="button">Tampilkan ${PER} lagi</button>`;
+  const gambar = () => {
+    const A = papan.asal, h = seluruh.filter(b => pilih.asal !== "porsi" || A[b[0]].total >= 100);
+    if (pilih.asal === "porsi") h.sort((a, b) => porsiDua(A[b[0]]) - porsiDua(A[a[0]]));
+    else if (pilih.asal === "nama") h.sort((a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id"));
+    else h.sort((a, b) => b[2] - a[2]);
+    document.getElementById("papan").innerHTML = h.slice(0, pilih.tampil).map(b => {
+      const a = A[b[0]], t2 = a.tanpa2;
+      return `<li><div><a class="nama" href="#/jurnal/${b[0]}">${esc(peta.get(b[0]).nama)}</a>
+      <div class="fakta">${a.atas.slice(0, 2).map(([s, n]) => `${tautJurnal(s)} (${angka(n)})`).join(", ") || "Belum ada penyitasi dari jurnal terindeks"}</div>
+      <div class="fakta">${angka(a.total)} sitasi. Pengaruh ${kali(b[2])}×, tanpa keduanya ${kali(t2[0])}×${t2[3] !== b[6] ? ` <span class="tanda">(menjadi ${TINGKAT[t2[3]][0].toLowerCase()})</span>` : ""}</div></div>
+      <span class="skor"><b>${persen(porsiDua(a), 1)}</b> dari dua jurnal</span></li>`;
+    }).join("");
+    document.getElementById("lagi").hidden = h.length <= pilih.tampil;
+  };
+  document.getElementById("urutAsal").addEventListener("change", e => { pilih.asal = e.target.value; pilih.tampil = PER; gambar(); });
+  document.getElementById("lagi").addEventListener("click", () => { pilih.tampil += PER; gambar(); });
+  gambar();
+}
+
 function halPeringkat(jenis) {
   if (!papan) { isi.innerHTML = `<h1>Peringkat belum tersedia</h1><p>Perhitungannya belum selesai. <a href="#/">Kembali ke daftar jurnal</a></p>`; return; }
   const penulis = jenis === "penulis", J = papan.jendela.join("–");
   document.title = `Peringkat ${jenis} | ${data.ambang.nama}`;
   pilih.tampil = PER;
   isi.innerHTML = `<h1>${penulis ? "Penulis paling banyak disitasi, tanpa sitasi sendiri" : "Pengaruh sitasi jurnal hukum, tanpa sitasi sendiri"}</h1>
-  <nav class="tab" aria-label="Jenis peringkat"><a href="#/peringkat/penulis"${penulis ? ' aria-current="page"' : ""}>Penulis</a><a href="#/peringkat/jurnal"${penulis ? "" : ' aria-current="page"'}>Jurnal</a></nav>
+  ${tab(jenis)}
   <p><span id="uraian"></span> Angka ini bukan ukuran mutu. <a href="#/metode">Baca cara hitungnya</a></p>
   <label class="periode">Ukuran<select id="periode">${[...(penulis ? [] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
   <div id="papan"></div>
@@ -219,6 +258,11 @@ function halMetode() {
   <li>Kebiasaan menyitasi berbeda antarcabang hukum. Perbedaan itu belum dikoreksi, sehingga cabang yang lebih banyak menyitasi cenderung lebih tinggi.</li>
   <li>Sitasi dalam putusan, peraturan, buku, dan artikel tanpa daftar referensi di OpenAlex tidak terlihat.</li></ul>
   <p>Rancangan ini merujuk pada <a href="https://arxiv.org/abs/2502.18427">Thelwall dan Jiang (2025)</a> tentang kelayakan OpenAlex untuk analisis sitasi, serta <a href="https://econpapers.repec.org/paper/ucaucaiel/12.htm">Eisenberg dan Wells (2014)</a> tentang pengelompokan jurnal hukum.</p>
+  ${papan.asal ? `<h3>Asal sitasi</h3>
+  <ul><li>Bagian ini terpisah dan tidak mengubah peringkat utama.</li>
+  <li>Porsi dihitung terhadap seluruh sitasi jurnal di OpenAlex, tanpa sitasi sendiri.</li>
+  <li>Hanya penyitasi yang ada di indeks ini yang dapat disebut namanya, yaitu sekitar ${persen(Object.values(papan.asal).reduce((n, a) => n + a.indeks, 0), Object.values(papan.asal).reduce((n, a) => n + a.total, 0))} dari seluruh sitasi. Konsentrasi dari jurnal di luar indeks tidak terlihat.</li>
+  <li>Untuk nilai “tanpa keduanya”, dua penyitasi terbesar setiap jurnal dikeluarkan, lalu rata-ratanya dihitung ulang. Karena itu nilainya dapat sedikit naik.</li></ul>` : ""}
   <h3>Peringkat penulis dan total sitasi</h3>
   <ul>
   <li>Penulis: hanya artikel di jurnal terindeks yang dihitung. Sitasi dari karya apa pun yang juga ditulis penulis itu dikurangkan. Sitasi dari rekan penulisnya tetap dihitung.</li>
@@ -238,8 +282,8 @@ function halMetode() {
 function rute(awal) {
   const m = location.hash.match(/^#\/jurnal\/(S\d+)$/);
   urutan++;
-  const pr = location.hash.match(/^#\/peringkat\/(penulis|jurnal)$/);
-  if (m) halJurnal(m[1]); else if (pr) halPeringkat(pr[1]); else if (location.hash === "#/metode") halMetode(); else halDaftar();
+  const pr = location.hash.match(/^#\/peringkat\/(penulis|jurnal|asal)$/);
+  if (m) halJurnal(m[1]); else if (pr) pr[1] === "asal" ? halAsal() : halPeringkat(pr[1]); else if (location.hash === "#/metode") halMetode(); else halDaftar();
   if (awal !== true) { scrollTo(0, 0); isi.focus({ preventScroll: true }); }
 }
 
