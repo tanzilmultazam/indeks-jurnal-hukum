@@ -315,8 +315,8 @@ function rute(awal) {
 }
 
 Promise.all([
-  fetch("data/jurnal.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-  fetch("data/peringkat.json").then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch("data/jurnal.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch("data/peringkat.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([d, p]) => {
   data = d; papan = p && p.pengaruh ? p : null;
   if (papan) papan._nilai = new Map(papan.pengaruh.map(b => [b[0], b]));

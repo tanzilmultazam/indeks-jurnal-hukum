@@ -24,6 +24,10 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - name: Beri nomor versi pada berkas agar browser tidak memakai cache lama
+        run: |
+          sed -i "s/aplikasi\.js\"/aplikasi.js?v=${GITHUB_SHA::8}\"/; s/gaya\.css\"/gaya.css?v=${GITHUB_SHA::8}\"/" site/index.html
+          grep -c "?v=${GITHUB_SHA::8}" site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
