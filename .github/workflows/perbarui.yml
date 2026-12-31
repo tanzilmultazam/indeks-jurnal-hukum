@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/**", "config.json", "data/kurasi.csv", ".github/workflows/perbarui.yml"]
+    paths: ["scripts/bangun_*.py", "config.json", "data/kurasi.csv", ".github/workflows/perbarui.yml"]
 
 concurrency:
   group: perbarui
