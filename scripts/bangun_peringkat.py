@@ -16,11 +16,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bangun_indeks import AKAR, NAMA_HUKUM_ISLAM, ambil, tulis_csv_jurnal  # noqa: E402
+from bangun_indeks import AKAR, NAMA_HUKUM_ISLAM, KuotaHabis, ambil, tulis_csv_jurnal  # noqa: E402
 from kelompok_penerbit import kelompokkan  # noqa: E402
 
 PERIODE = ("semua", "jendela")
 JUMLAH_PENULIS = 200
+KUOTA_MINIMAL = 0.6  # dolar; korpus sekitar 0,18, pemeriksaan penyitasi penulis sekitar 0,3
 
 
 def pendek(u):
@@ -391,6 +392,9 @@ def periksa_kuota():
         return
     angka = {k: v for k, v in r.items() if isinstance(v, (int, float)) and ("remaining" in k or "budget" in k or "used" in k)}
     print(f"::notice::Kuota OpenAlex: {angka}")
+    sisa = r.get("daily_remaining_usd")
+    if isinstance(sisa, (int, float)) and sisa + (r.get("prepaid_remaining_usd") or 0) < KUOTA_MINIMAL:
+        raise RuntimeError(f"Sisa kuota {sisa} dolar tidak cukup; peringkat lama dipertahankan.")
 
 
 def main():
@@ -415,7 +419,16 @@ def main():
     islam = {j["id"] for j in jurnal if NAMA_HUKUM_ISLAM.search(j["nama"])}
     lapor_kelompok(korpus, jendela, islam)
     hj = hitung_jurnal(korpus, jendela)
-    penulis, orang, rinci, periksa = peringkat_semua_penulis(korpus, jendela, cfg_penulis, lambda ids: sendiri_karya(ids, korpus))
+    berkas = AKAR / "site/data/peringkat.json"
+    try:
+        penulis, orang, rinci, periksa = peringkat_semua_penulis(korpus, jendela, cfg_penulis, lambda ids: sendiri_karya(ids, korpus))
+    except KuotaHabis as e:
+        # Bagian jurnal sudah lengkap: simpan itu dan pertahankan data penulis yang lama.
+        lama = json.loads(berkas.read_text(encoding="utf-8"))
+        if "bagi" not in lama["penulis"]:
+            raise
+        print(f"::warning::Data penulis lama dipertahankan: {str(e)[:200]}")
+        penulis, orang, rinci, periksa = lama["penulis"], lama["orang"], None, 0
     hasil = {
         "diperbarui": d["diperbarui"], "jendela": jendela, "artikel": len(korpus),
         "pengaruh": pengaruh, "pengaruh_cfg": cfg, "asal": asal,
@@ -426,10 +439,11 @@ def main():
         # semua dan jendela: kolom yang sama dengan jurnal
         "penulis": penulis, "penulis_cfg": cfg_penulis, "orang": orang,
     }
-    (AKAR / "site/data/peringkat.json").write_text(
+    berkas.write_text(
         json.dumps(hasil, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (AKAR / "site/data/penulis.json").write_text(
-        json.dumps(rinci, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if rinci is not None:
+        (AKAR / "site/data/penulis.json").write_text(
+            json.dumps(rinci, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     tulis_csv_jurnal(d, hasil)
     print(f"::notice::Peringkat selesai, {len(orang)} penulis ditampilkan, {periksa} artikel diperiksa")
 
