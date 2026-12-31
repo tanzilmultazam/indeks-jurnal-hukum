@@ -1,0 +1,58 @@
+import collections
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import bangun_peringkat as p  # noqa: E402
+
+J = [2021, 2025]
+
+
+def karya(i, jurnal, tahun, sitasi, penulis, rujukan=()):
+    return {"id": i, "jurnal": jurnal, "tahun": tahun, "sitasi": sitasi,
+            "penulis": {a: (a, None, None) for a in penulis}, "rujukan": set(rujukan)}
+
+
+KORPUS = {w["id"]: w for w in [
+    karya("W1", "S1", 2019, 10, ["A1", "A2"]),
+    karya("W2", "S1", 2022, 5, ["A1"], ["W1"]),
+    karya("W3", "S2", 2023, 0, ["A3"], ["W1", "W2"]),
+    karya("W4", "S1", 2026, 0, ["A3"], ["W2", "W99"]),
+]}
+
+
+def test_jurnal_mengurangi_sitasi_dari_jurnal_sendiri():
+    h = p.hitung_jurnal(KORPUS, J)
+    assert h["semua"]["S1"] == [3, 15, 2]    # W2->W1 dan W4->W2
+    assert h["jendela"]["S1"] == [1, 5, 1]   # hanya W2 terbit dalam jendela
+    assert h["semua"]["S2"] == [1, 0, 0]
+
+
+def test_penulis_mengurangi_karya_sendiri_termasuk_di_luar_korpus(monkeypatch):
+    def w(i, a, r):
+        return {"id": f"https://openalex.org/{i}", "referenced_works": [f"https://openalex.org/{x}" for x in r],
+                "authorships": [{"author": {"id": f"https://openalex.org/{x}"}} for x in a]}
+    data = [w("W2", ["A1"], ["W1"]), w("W50", ["A1", "A9"], ["W1", "W2"]), w("W51", ["A2"], ["W2"])]
+    monkeypatch.setattr(p, "semua_karya", lambda *a: iter(data))
+    s = p.sendiri_penulis(["A1", "A2"], KORPUS, J)
+    assert s["semua", "A1"] == 3 and s["jendela", "A1"] == 1
+    assert s["semua", "A2"] == 0             # W51 merujuk W2, yang bukan tulisan A2
+
+
+def test_peringkat_penulis_tidak_melewatkan_kandidat():
+    kotor = {"A": [1, 100], "B": [1, 90], "C": [1, 80], "D": [1, 5]}
+    sendiri = collections.Counter({"A": 95, "B": 50})
+    diminta = []
+
+    def f(ids):
+        diminta.extend(ids)
+        return {a: sendiri[a] for a in ids}
+    hasil = p.peringkat_penulis(kotor, f, n=2, langkah=1)
+    assert [a for a, _ in hasil] == ["C", "B"]
+    assert "D" not in diminta
+
+
+def test_kelompok_jurnal_menghormati_batas():
+    j = [{"id": f"S{i}", "karya": 300} for i in range(250)]
+    k = list(p.kelompok_jurnal(j))
+    assert sum(map(len, k)) == 250 and max(map(len, k)) <= 26

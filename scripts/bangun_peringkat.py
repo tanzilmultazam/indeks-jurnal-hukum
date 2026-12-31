@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Peringkat sitasi jurnal dan penulis tanpa sitasi sendiri.
+
+Jurnal : sitasi ke artikel jurnal, dikurangi sitasi dari artikel di jurnal yang sama.
+Penulis: sitasi ke artikelnya di jurnal terindeks, dikurangi sitasi dari karya mana pun
+         di OpenAlex yang juga ia tulis.
+"""
+import collections
+import json
+import os
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bangun_indeks import AKAR, ambil  # noqa: E402
+
+PERIODE = ("semua", "jendela")
+JUMLAH_PENULIS = 100
+
+
+def pendek(u):
+    return u.rsplit("/", 1)[-1]
+
+
+def semua_karya(saring, select):
+    """Semua hasil untuk satu saringan: cursor bila ada kunci, paging biasa bila tidak."""
+    if os.environ.get("OPENALEX_API_KEY", "").strip():
+        cursor = "*"
+        while cursor:
+            d = ambil("works", filter=saring, select=select, per_page=100, cursor=cursor)
+            yield from d["results"]
+            cursor = d["meta"].get("next_cursor") if d["results"] else None
+        return
+    hal = 1
+    while True:
+        d = ambil("works", filter=saring, select=select, per_page=100, page=hal, sort="publication_date")
+        if d["meta"]["count"] > 10000:
+            raise RuntimeError("Hasil melebihi 10.000; diperlukan OPENALEX_API_KEY.")
+        yield from d["results"]
+        if hal * 100 >= d["meta"]["count"]:
+            return
+        hal += 1
+
+
+def kelompok_jurnal(jurnal, maks=8000):
+    """Kelompok jurnal dengan total karya di bawah batas paging dan maksimal 100 ID."""
+    isi, total = [], 0
+    for j in sorted(jurnal, key=lambda j: -j["karya"]):
+        if isi and (total + j["karya"] > maks or len(isi) == 100):
+            yield isi
+            isi, total = [], 0
+        isi.append(j["id"])
+        total += j["karya"]
+    if isi:
+        yield isi
+
+
+def ambil_korpus(jurnal):
+    kolom = "id,publication_year,cited_by_count,authorships,referenced_works,primary_location"
+
+    def satu(ids):
+        keluar = []
+        for w in semua_karya(f"primary_location.source.id:{'|'.join(ids)},type:article|review,"
+                             "is_retracted:false,is_paratext:false", kolom):
+            penulis = {}
+            for a in w.get("authorships") or []:
+                if (a.get("author") or {}).get("id"):
+                    inst = a.get("institutions") or []
+                    penulis[pendek(a["author"]["id"])] = (
+                        a["author"].get("display_name"), a["author"].get("orcid"),
+                        inst[0]["display_name"] if inst else None)
+            keluar.append({"id": pendek(w["id"]), "tahun": w.get("publication_year") or 0,
+                           "sitasi": w["cited_by_count"],
+                           "jurnal": pendek(w["primary_location"]["source"]["id"]),
+                           "penulis": penulis,
+                           "rujukan": {pendek(r) for r in w.get("referenced_works") or []}})
+        return keluar
+
+    with ThreadPoolExecutor(4) as ex:
+        korpus = {w["id"]: w for bagian in ex.map(satu, list(kelompok_jurnal(jurnal))) for w in bagian}
+    return korpus
+
+
+def periode_dari(tahun, jendela):
+    return PERIODE if jendela[0] <= tahun <= jendela[1] else PERIODE[:1]
+
+
+def hitung_jurnal(korpus, jendela):
+    h = {p: collections.defaultdict(lambda: [0, 0, 0]) for p in PERIODE}  # artikel, sitasi, sendiri
+    for w in korpus.values():
+        for p in periode_dari(w["tahun"], jendela):
+            h[p][w["jurnal"]][0] += 1
+            h[p][w["jurnal"]][1] += w["sitasi"]
+        for r in w["rujukan"]:
+            t = korpus.get(r)
+            if t and t["jurnal"] == w["jurnal"] and r != w["id"]:
+                for p in periode_dari(t["tahun"], jendela):
+                    h[p][t["jurnal"]][2] += 1
+    return h
+
+
+def kotor_penulis(korpus, jendela):
+    h = {p: collections.defaultdict(lambda: [0, 0]) for p in PERIODE}
+    for w in korpus.values():
+        for a in w["penulis"]:
+            for p in periode_dari(w["tahun"], jendela):
+                h[p][a][0] += 1
+                h[p][a][1] += w["sitasi"]
+    return h
+
+
+def sendiri_penulis(ids, korpus, jendela):
+    """Sitasi sendiri tiap penulis, dihitung dari seluruh karyanya di OpenAlex."""
+    ids = list(ids)
+
+    def satu(bagian):
+        cari, h, lihat = set(bagian), collections.Counter(), set()
+        for w in semua_karya(f"authorships.author.id:{'|'.join(bagian)},has_references:true",
+                             "id,authorships,referenced_works"):
+            if w["id"] in lihat:
+                continue
+            lihat.add(w["id"])
+            punya = cari & {pendek(a["author"]["id"]) for a in w.get("authorships") or []
+                            if (a.get("author") or {}).get("id")}
+            for r in {pendek(r) for r in w.get("referenced_works") or []} - {pendek(w["id"])}:
+                t = korpus.get(r)
+                if t:
+                    for a in punya & t["penulis"].keys():
+                        for p in periode_dari(t["tahun"], jendela):
+                            h[p, a] += 1
+        return h
+
+    total = collections.Counter()
+    with ThreadPoolExecutor(4) as ex:
+        for h in ex.map(satu, [ids[i:i + 20] for i in range(0, len(ids), 20)]):
+            total.update(h)
+    return total
+
+
+def peringkat_penulis(kotor, ambil_sendiri, n=JUMLAH_PENULIS, langkah=150):
+    """N teratas yang pasti benar.
+
+    Sitasi bersih tidak pernah melebihi sitasi kotor, jadi pencarian berhenti ketika
+    kandidat berikutnya tidak mungkin lagi menyusul urutan ke-N.
+    """
+    urut = sorted(kotor, key=lambda a: (-kotor[a][1], a))
+    bersih, i = {}, 0
+    while i < len(urut):
+        bagian = urut[i:i + langkah]
+        s = ambil_sendiri(bagian)
+        for a in bagian:
+            bersih[a] = (max(0, kotor[a][1] - s[a]), s[a])
+        i += langkah
+        batas = sorted((b[0] for b in bersih.values()), reverse=True)
+        if i >= len(urut) or (len(batas) >= n and batas[n - 1] >= kotor[urut[i]][1]):
+            break
+    return sorted(bersih.items(), key=lambda x: (-x[1][0], x[0]))[:n]
+
+
+def identitas(korpus, ids):
+    nama, inst = {}, collections.defaultdict(collections.Counter)
+    for w in korpus.values():
+        for a, (n, o, i) in w["penulis"].items():
+            if a in ids:
+                nama[a] = (n, o or nama.get(a, (None, None))[1])
+                if i:
+                    inst[a][i] += 1
+    return {a: {"nama": nama[a][0], "orcid": nama[a][1],
+                "afiliasi": inst[a].most_common(1)[0][0] if inst[a] else None} for a in nama}
+
+
+def main():
+    print("::notice::Kunci OpenAlex " + ("terpasang" if os.environ.get("OPENALEX_API_KEY", "").strip() else "BELUM terpasang"))
+    d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
+    jendela = d["jendela"]
+    jurnal = [j for j in d["jurnal"] if j["terindeks"]]
+    korpus = ambil_korpus(jurnal)
+    harap = sum(j["karya"] for j in jurnal)
+    print(f"::notice::Korpus {len(korpus)} artikel dari {harap} karya tercatat")
+    if len(korpus) < 0.7 * harap:
+        raise RuntimeError("Korpus tidak lengkap; peringkat lama dipertahankan.")
+
+    hj = hitung_jurnal(korpus, jendela)
+    kotor = kotor_penulis(korpus, jendela)
+    ingat = {}
+
+    def pembuat(p):
+        def f(ids):
+            baru = [a for a in ids if a not in ingat]
+            s = sendiri_penulis(baru, korpus, jendela)
+            for a in baru:
+                ingat[a] = {q: s[q, a] for q in PERIODE}
+            return {a: ingat[a][p] for a in ids}
+        return f
+
+    atas = {p: peringkat_penulis(kotor[p], pembuat(p)) for p in PERIODE}
+    orang = identitas(korpus, {a for p in PERIODE for a, _ in atas[p]})
+    hasil = {
+        "diperbarui": d["diperbarui"], "jendela": jendela, "artikel": len(korpus),
+        # Kolom: id, artikel, sitasi total, sitasi sendiri, sitasi bersih
+        "jurnal": {p: sorted(([k, n, s, x, max(0, s - x)] for k, (n, s, x) in hj[p].items() if n),
+                             key=lambda b: (-b[4], b[0])) for p in PERIODE},
+        "penulis": {p: [[a, *kotor[p][a], x, b] for a, (b, x) in atas[p]] for p in PERIODE},
+        "orang": orang,
+    }
+    (AKAR / "site/data/peringkat.json").write_text(
+        json.dumps(hasil, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"::notice::Peringkat selesai, {len(ingat)} penulis diperiksa")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:  # tampil sebagai anotasi, lalu gagal
+        print(f"::error::{type(e).__name__}: {str(e)[:300]}")
+        raise
