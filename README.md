@@ -10,6 +10,7 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 |---|---|
 | `config.json` | Semua ambang klasifikasi dan syarat dasar |
 | `data/kurasi.csv` | Keputusan manual yang mengalahkan hasil otomatis |
+| `data/koreksi_situs.csv` | Alamat situs jurnal yang dikoreksi manual |
 | `data/audit_klasifikasi.csv` | Hasil klasifikasi seluruh kandidat, termasuk yang ditolak |
 | `data/topik.csv` | Topik OpenAlex pada jurnal yang masuk |
 | `scripts/bangun_indeks.py` | Pengambilan dan pengolahan data (Python 3.12, tanpa dependensi) |
