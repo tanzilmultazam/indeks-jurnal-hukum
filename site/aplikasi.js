@@ -160,15 +160,54 @@ function asalNegara(j) {
   <p class="redup">${luar ? `${persen(luar, n)} penulisnya, atau ${angka(luar)} dari ${angka(n)}, berafiliasi di luar Indonesia.` : `Semua ${angka(n)} penulis yang negaranya tercatat berafiliasi di Indonesia.`} Artikel terbitan ${afil.jendela.join("–")}. <a href="#/metode/negara">Cara hitung</a></p>
   <ul class="ukur negara">${baris.slice(0, 8).join("")}</ul>${baris.length > 8 ? `<details class="legenda"><summary>${angka(baris.length - 8)} negara lainnya</summary><ul class="ukur negara">${baris.slice(8).join("")}</ul></details>` : ""}`;
 }
+// Keberagaman penulis per edisi, tiga tahun terbit terakhir (scripts/edisi.py). Artikelnya diambil langsung dari OpenAlex saat edisi dibuka.
+const ASEAN = new Set(["BN", "KH", "LA", "MY", "MM", "PH", "SG", "TH", "TL", "VN"]);
+let dataEdisi = null;
+const namaEdisi = ([v, n, t]) => `${[v && `Vol. ${esc(v)}`, n && `No. ${esc(n)}`].filter(Boolean).join(" ") || "Tanpa nomor edisi"} (${t})`;
+function ubinEdisi([, , tercatat, internal, luar, beda, prov, neg]) {
+  const asean = neg.filter(c => ASEAN.has(c)).length, jauh = neg.filter(c => c !== "ID" && !ASEAN.has(c)).length;
+  const kotak = (b, t, k) => `<div><dt>${t}</dt><dd><b>${b}</b>${k ? `<span class="fakta">${k}</span>` : ""}</dd></div>`;
+  return `<dl class="ubin">${internal < 0 || !tercatat ? "" : kotak(persen(internal, tercatat), "Penulis internal")}
+    ${kotak(angka(luar), internal < 0 ? "Lembaga asal" : "Lembaga luar penerbit", beda < 0 ? "" : `${angka(beda)} dari provinsi lain`)}
+    ${kotak(angka(prov.length), "Provinsi")}
+    ${kotak(angka(neg.length), "Negara", [asean && `${asean} Asia Tenggara`, jauh && `${jauh} kawasan lain`].filter(Boolean).join(", ") || (neg.length ? "hanya Indonesia" : ""))}</dl>`;
+}
+function muatEdisi(j) {
+  if (!afil?.edisi) return;
+  dataEdisi ??= fetch("data/edisi.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  dataEdisi.then(d => {
+    const el = document.getElementById("edisi"), x = d.jurnal[j.id];
+    if (!el || el.dataset.id !== j.id || !x?.e.length) return;
+    const tahun = x.e.map(b => b[2]), t1 = Math.max(...tahun), t0 = Math.max(t1 - 2, Math.min(...tahun)), rentang = t0 === t1 ? t1 : `${t0}–${t1}`;
+    const daftar = (b, i) => `<p class="judulEdisi"><b>${namaEdisi(b)}</b> <span class="fakta">${angka(b[3])} artikel, ${angka(b[4])} penulis</span></p>${ubinEdisi(b.slice(3))}
+      <details class="edisi" data-i="${i}"><summary>Lihat artikel dan asal penulisnya</summary>
+      ${b[9].length ? `<p class="fakta">Provinsi: ${b[9].map(p => esc(d.provinsi[p])).sort().join(", ")}</p>` : ""}${b[10].length > 1 ? `<p class="fakta">Negara: ${b[10].map(c => esc(namaNegara(c))).join(", ")}</p>` : ""}
+      <ol class="daftar artikel"><li>Memuat artikel…</li></ol></details>`;
+    const baris = x.e.map((b, i) => `<li>${daftar(b, i)}</li>`);
+    el.innerHTML = `<h2>Edisi tiga tahun terakhir</h2>
+    <p class="redup">Keberagaman penulis di ${angka(x.e.length)} edisi terbitan ${rentang}.${x.p >= 0 ? ` Penerbitnya berada di ${esc(d.provinsi[x.p])}.` : ""} <a href="#/metode/edisi">Cara hitung</a></p>
+    <div class="totalEdisi"><p><b>Seluruh ${rentang}</b> <span class="fakta">${angka(x.t[0])} artikel, ${angka(x.t[1])} penulis</span></p>${ubinEdisi(x.t)}</div>
+    <ul class="daftarEdisi">${baris.slice(0, 6).join("")}</ul>${baris.length > 6 ? `<details class="legenda"><summary>${angka(baris.length - 6)} edisi sebelumnya</summary><ul class="daftarEdisi">${baris.slice(6).join("")}</ul></details>` : ""}`;
+    el.querySelectorAll("details.edisi").forEach(k => k.addEventListener("toggle", () => {
+      if (!k.open || k.dataset.muat) return;
+      k.dataset.muat = "1";
+      const [v, n, t] = x.e[+k.dataset.i], isiEdisi = k.querySelector("ol");
+      const saringan = [`primary_location.source.id:${j.id}`, `publication_year:${v || n ? `${t - 1}-${t + 1}` : t}`, `biblio.volume:${v || "null"}`, `biblio.issue:${n || "null"}`, "type:article|review", "is_retracted:false", "is_paratext:false"].join(",");
+      ambilArtikel({ filter: saringan, sort: "publication_date:desc", per_page: 100 })
+        .then(h => { isiEdisi.innerHTML = h.results.map(barisArtikel).join("") || "<li>Artikelnya tidak ditemukan di OpenAlex.</li>"; })
+        .catch(e => { delete k.dataset.muat; isiEdisi.innerHTML = `<li>${galatArtikel(e)} Tutup lalu buka lagi edisi ini untuk mencoba ulang.</li>`; });
+    }));
+  }).catch(() => { dataEdisi = null; });
+}
+
 // Lembaga asal penulis, berkas tersendiri yang baru dimuat saat sebuah profil jurnal dibuka.
 let lembagaPenulis = null;
 function muatLembaga(j) {
   if (!afil?.lembaga) return;
-  const nomor = urutan;
   lembagaPenulis ??= fetch("data/afiliasi_penulis.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   lembagaPenulis.then(d => {
     const el = document.getElementById("lembagaPenulis"), x = d.jurnal[j.id];
-    if (!el || nomor !== urutan || !x || x[0] < MIN_AFIL || x[0] < BATAS_AFIL * x[1] || !x[3].length) return;
+    if (!el || el.dataset.id !== j.id || !x || x[0] < MIN_AFIL || x[0] < BATAS_AFIL * x[1] || !x[3].length) return;
     const [n, , jumlah, daftar] = x, maks = daftar[0][1], kode = new Map(Object.entries(data.penerbit).map(([k, nama]) => [nama, k]));
     const baris = daftar.map(([i, m]) => {
       const nama = lembaga(d.nama[i]), k = kode.get(nama);
@@ -332,7 +371,8 @@ function halJurnal(id) {
     <p class="aksi">${j.terindeks ? `<button type="button" class="penuh" id="keBadge">Ambil badge</button>` : ""}<a class="tombol" href="https://openalex.org/${j.id}">Lihat di OpenAlex</a><a class="tombol" href="${esc(koreksi)}">Laporkan data keliru</a></p></section>
   <section><h2>Kelengkapan metadata</h2>
     ${j.meta ? `<p class="redup">${angka(j.n)} artikel, ${data.jendela.join("–")}</p><ul class="ukur">${INDIKATOR.map(([k, n, d]) => `<li><span>${n}</span><b>${j.meta[k]}%</b><span class="rel"><i style="width:${j.meta[k]}%"></i></span><span class="fakta">${d}</span></li>`).join("")}</ul>` : "<p>Belum ada artikel tercatat pada periode ini.</p>"}</section></div>
-  <div id="lembagaPenulis"></div>
+  <div id="edisi" data-id="${j.id}"></div>
+  <div id="lembagaPenulis" data-id="${j.id}"></div>
   ${asalNegara(j)}
   <h2>Karya per tahun</h2>
   ${volume(j).lonjak.length ? `<p><b>Volume melonjak.</b> ${volume(j).lonjak.map(teksLonjak).join("; ")}. Ini catatan jumlah, bukan penilaian. <a href="#/metode/volume">Cara menentukannya</a></p>` : ""}
@@ -376,20 +416,29 @@ function halJurnal(id) {
   f.s.addEventListener("change", jalan);
   jalan();
   muatLembaga(j);
+  muatEdisi(j);
 }
 
 let urutan = 0;
+async function ambilArtikel(param) {
+  const r = await fetch(`https://api.openalex.org/works?${new URLSearchParams({ ...param, select: "id,doi,display_name,publication_year,authorships,cited_by_count,biblio,primary_location" })}`);
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+const galatArtikel = e => e.message === "429" ? "Kuota harian OpenAlex untuk jaringan Anda sudah habis." : "Artikel tidak dapat dimuat dari OpenAlex.";
+function barisArtikel(w) {
+  const t = web(w.doi) || web(w.primary_location?.landing_page_url) || w.id;
+  const nm = (w.authorships || []).map(a => a.author.display_name);
+  const b = w.biblio || {};
+  return `<li><a class="nama" href="${esc(t)}" rel="noopener">${esc(w.display_name || "Tanpa judul")}</a>
+      <p class="fakta">${esc(nm.slice(0, 5).join(", ") + (nm.length > 5 ? ", dkk." : ""))}</p>
+      <p class="fakta">${w.publication_year ?? ""}${b.volume ? `, vol. ${esc(b.volume)}` : ""}${b.issue ? ` no. ${esc(b.issue)}` : ""}, ${angka(w.cited_by_count)} sitasi</p></li>`;
+}
 async function artikel(id, q, urut) {
   const el = document.getElementById("artikel"), ini = ++urutan;
   el.innerHTML = "<li>Memuat artikel…</li>";
-  const p = new URLSearchParams({
-    filter: `primary_location.source.id:${id}` + (q ? `,title_and_abstract.search:${q.replace(/[,|:!]/g, " ")}` : ""),
-    sort: urut, per_page: 20, select: "id,doi,display_name,publication_year,authorships,cited_by_count,biblio,primary_location"
-  });
   try {
-    const r = await fetch(`https://api.openalex.org/works?${p}`);
-    if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
+    const d = await ambilArtikel({ filter: `primary_location.source.id:${id}` + (q ? `,title_and_abstract.search:${q.replace(/[,|:!]/g, " ")}` : ""), sort: urut, per_page: 20 });
     if (ini !== urutan) return;
     el.innerHTML = d.results.map(w => {
       const t = web(w.doi) || web(w.primary_location?.landing_page_url) || w.id;
@@ -402,7 +451,7 @@ async function artikel(id, q, urut) {
       || "<li>Tidak ada artikel yang cocok. Coba kata lain.</li>";
   } catch (e) {
     if (ini !== urutan) return;
-    el.innerHTML = `<li>${e.message === "429" ? "Kuota harian OpenAlex untuk jaringan Anda sudah habis." : "Artikel tidak dapat dimuat dari OpenAlex."} <a href="https://openalex.org/works?filter=primary_location.source.id:${id}">Buka daftar artikel di OpenAlex</a></li>`;
+    el.innerHTML = `<li>${galatArtikel(e)} <a href="https://openalex.org/works?filter=primary_location.source.id:${id}">Buka daftar artikel di OpenAlex</a></li>`;
   }
 }
 
@@ -624,7 +673,7 @@ function halMetode() {
   const kurasi = data.jurnal.filter(j => j.terindeks && j.kurasi?.keputusan === "inti").sort((x, y) => x.nama.localeCompare(y.nama, "id"));
   const J = data.jendela.join("–");
   const bagian = [["masuk", "Cara jurnal masuk indeks"], ["metadata", "Kelengkapan metadata"], ...(papan ? [["lex", "Nilai dan kelas Lex"], ["asal", "Asal sitasi"], ["penulis", "Peringkat penulis"]] : []),
-    ["sinta", "Peringkat SINTA"], ["scopus", "Scopus dan keanggotaan APJHI"], ["volume", "Volume terbit"], ...(afil ? [["sendiri", "Penulis dari penerbit sendiri"]] : []), ...(afil?.negara ? [...(afil.lembaga ? [["afiliasi", "Afiliasi penulis"]] : []), ["negara", "Asal negara penulis"]] : []), ["penerbit", "Halaman penerbit"], ["kelompok", "Jenis penerbit"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]];
+    ["sinta", "Peringkat SINTA"], ["scopus", "Scopus dan keanggotaan APJHI"], ["volume", "Volume terbit"], ...(afil ? [["sendiri", "Penulis dari penerbit sendiri"]] : []), ...(afil?.negara ? [...(afil.edisi ? [["edisi", "Keberagaman penulis per edisi"]] : []), ...(afil.lembaga ? [["afiliasi", "Afiliasi penulis"]] : []), ["negara", "Asal negara penulis"]] : []), ["penerbit", "Halaman penerbit"], ["kelompok", "Jenis penerbit"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]];
   const h2 = k => `<h2 id="metode-${k}">${bagian.find(b => b[0] === k)[1]}</h2>`;
   isi.innerHTML = `<h1>Metode</h1>
   <p>NusaLex mengukur pengaruh sitasi dan kelengkapan metadata jurnal hukum Indonesia dari data terbuka OpenAlex. Hasilnya bukan akreditasi dan bukan penilaian mutu.</p>
@@ -718,6 +767,16 @@ function halMetode() {
   <li>Penulis dari fakultas mana pun di kampus penerbit dihitung sebagai penulis dari penerbit sendiri. Mahasiswa dan dosen tidak dibedakan.</li>
   <li>Porsi yang tinggi bukan bukti pelanggaran dan tidak mengubah nilai atau kelas Lex. Angka ini menunjukkan seberapa terbuka jurnal bagi penulis dari luar.</li>
   <li>Lembaga dikenali otomatis dari nama dan domainnya. Kampus yang berganti nama atau afiliasi yang keliru di OpenAlex bisa membuat angkanya meleset.</li></ul>` : ""}
+  ${afil?.edisi ? `${h2("edisi")}
+  <p>Profil jurnal mengelompokkan artikel menurut volume dan nomor, untuk tiga tahun terbit terakhir jurnal itu. Tiap edisi memuat:</p>
+  <ul><li>Penulis internal: persentase penulis yang berafiliasi di lembaga penerbit, dari penulis yang afiliasinya tercatat. Kosong untuk asosiasi, yayasan, dan penerbit swasta.</li>
+  <li>Lembaga luar penerbit: jumlah lembaga berbeda di luar penerbit, bukan jumlah penulis. Lembaga luar negeri ikut dihitung.</li>
+  <li>Dari provinsi lain: lembaga di Indonesia yang provinsinya berbeda dari penerbit. Provinsi diambil dari lokasi lembaga di OpenAlex, dengan koreksi untuk Banten dan provinsi pemekaran. Lembaga negara tingkat pusat dianggap berada di DKI Jakarta.</li>
+  <li>Provinsi: jumlah provinsi asal penulis, termasuk provinsi penerbit.</li>
+  <li>Negara: jumlah negara asal penulis, termasuk Indonesia. Negara lain dipisah menjadi Asia Tenggara dan kawasan lain.</li>
+  <li>Lembaga yang tidak dikenali OpenAlex tidak ikut dihitung, sehingga angkanya bisa lebih rendah dari kenyataan. Kampus dengan banyak lokasi hanya dicatat di satu provinsi.</li>
+  <li>Edisi mengikuti volume dan nomor yang dikirim jurnal ke Crossref. Artikel tanpa keduanya masuk "Tanpa nomor edisi".</li>
+  <li>Angka ini membantu melihat keberagaman penulis, tetapi bukan penilaian akreditasi dan tidak mengubah kelas Lex.</li></ul>` : ""}
   ${afil?.lembaga ? `${h2("afiliasi")}
   <ul><li>Profil jurnal menampilkan paling banyak 20 lembaga asal penulis yang terbanyak, untuk artikel terbitan ${afil.jendela.join("–")}.</li>
   <li>Penulis dihitung per artikel. Pembaginya hanya penulis yang lembaganya dikenali OpenAlex. Penulis dengan dua afiliasi dihitung di keduanya.</li>

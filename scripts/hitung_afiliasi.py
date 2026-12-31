@@ -166,6 +166,7 @@ def main():
     rumah = peta_rumah(jurnal, lembaga)
     provinsi, edisi = peta_provinsi(lembaga), {}
     nama_provinsi = {p: i for i, p in enumerate(sorted({p for p in provinsi.values() if p}))}
+    pusat = {j["id"] for j in jurnal if j["jenis"] == "negara" and not re.search(r"kantor wilayah|daerah|pengadilan", (j["penerbit"] or "").lower())}
     contoh = set(filter(None, os.environ.get("CONTOH", "").split(",")))  # uji coba pada beberapa jurnal, tanpa menyimpan
     if contoh:
         semua = [j for j in semua if j["id"] in contoh]
@@ -176,7 +177,7 @@ def main():
         karya = list(semua_karya(saring, "id,authorships,primary_location,publication_year,biblio"))
         milik = {i: rumah[i] for i in ids if i in rumah}
         baru = hitung_edisi(karya, {i: (r[0], bool(r[0])) for i, r in milik.items()}, penguji(milik), provinsi,
-                            nama_provinsi.get, kini)
+                            nama_provinsi.get, kini, pusat)
         karya = [w for w in karya if w["publication_year"] <= sampai]
         return baru, dict(hitung(karya, milik)), dict(hitung_negara(karya)), dict(hitung_lembaga(karya))
 
@@ -197,7 +198,7 @@ def main():
     LUARAN_EDISI.write_text(json.dumps({"provinsi": list(nama_provinsi), "jurnal": dict(sorted(edisi.items()))}, ensure_ascii=False,
                                        separators=(",", ":")), encoding="utf-8")
     LUARAN.write_text(json.dumps({"diperbarui": d["diperbarui"], "jendela": [dari, sampai], "jurnal": dict(sorted(hasil.items())),
-                                  "negara": dict(sorted(negara.items())), "lembaga": True},
+                                  "negara": dict(sorted(negara.items())), "lembaga": True, "edisi": True},
                                  separators=(",", ":")), encoding="utf-8")
     LUARAN_LEMBAGA.write_text(json.dumps({"jendela": [dari, sampai], **ringkas_lembaga(asal)}, ensure_ascii=False,
                                          separators=(",", ":")), encoding="utf-8")

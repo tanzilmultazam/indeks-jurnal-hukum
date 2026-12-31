@@ -7,7 +7,7 @@ JUMLAH_TAHUN = 3
 PROVINSI = {
     "aceh": "Aceh", "north sumatra": "Sumatera Utara", "west sumatra": "Sumatera Barat", "riau": "Riau", "riau islands": "Kepulauan Riau",
     "jambi": "Jambi", "south sumatra": "Sumatera Selatan", "bangka belitung islands": "Kepulauan Bangka Belitung", "bangka belitung": "Kepulauan Bangka Belitung",
-    "bengkulu": "Bengkulu", "lampung": "Lampung", "banten": "Banten", "jakarta": "DKI Jakarta", "west java": "Jawa Barat", "central java": "Jawa Tengah",
+    "bangka–belitung islands": "Kepulauan Bangka Belitung", "bengkulu": "Bengkulu", "lampung": "Lampung", "banten": "Banten", "jakarta": "DKI Jakarta", "west java": "Jawa Barat", "central java": "Jawa Tengah",
     "yogyakarta": "DI Yogyakarta", "special region of yogyakarta": "DI Yogyakarta", "east java": "Jawa Timur", "bali": "Bali",
     "west nusa tenggara": "Nusa Tenggara Barat", "east nusa tenggara": "Nusa Tenggara Timur", "west kalimantan": "Kalimantan Barat",
     "central kalimantan": "Kalimantan Tengah", "south kalimantan": "Kalimantan Selatan", "east kalimantan": "Kalimantan Timur",
@@ -51,8 +51,11 @@ class Hitungan:
                 sorted(nomor(p) for p in self.provinsi), sorted(self.negara, key=lambda c: (c != "ID", c not in ASIA_TENGGARA, c))]
 
 
-def hitung_edisi(karya, rumah, dari_sendiri, provinsi, nomor, tahun_kini):
-    """Per jurnal: {"p": provinsi penerbit, "t": total tiga tahun, "e": [[volume, nomor, tahun, *angka], …]} dari yang terbaru."""
+def hitung_edisi(karya, rumah, dari_sendiri, provinsi, nomor, tahun_kini, pusat=frozenset()):
+    """Per jurnal: {"p": provinsi penerbit, "t": total tiga tahun, "e": [[volume, nomor, tahun, *angka], …]} dari yang terbaru.
+
+    pusat: jurnal lembaga negara tingkat pusat, yang tidak ada di daftar lembaga OpenAlex tetapi berkedudukan di Jakarta.
+    """
     per = defaultdict(list)
     for w in karya:
         if w.get("publication_year") and w["publication_year"] <= tahun_kini:
@@ -61,7 +64,7 @@ def hitung_edisi(karya, rumah, dari_sendiri, provinsi, nomor, tahun_kini):
     for j, daftar in per.items():
         akhir = max(w["publication_year"] for w in daftar)
         ids, dikenal = rumah.get(j, (set(), False))
-        asal = provinsi_rumah(ids, provinsi)
+        asal = provinsi_rumah(ids, provinsi) or ("DKI Jakarta" if j in pusat else None)
         edisi, tahun, total = defaultdict(Hitungan), defaultdict(Counter), Hitungan()
         for w in daftar:
             if w["publication_year"] <= akhir - JUMLAH_TAHUN:
@@ -84,6 +87,7 @@ def hitung_edisi(karya, rumah, dari_sendiri, provinsi, nomor, tahun_kini):
                             h.luar.add(i)
                         if provinsi.get(i):
                             h.provinsi.add(provinsi[i])
+        dikenal = dikenal or total.internal > 0
         baris = [[v, n, tahun[k].most_common(1)[0][0], *edisi[k].baris(provinsi, asal, dikenal, nomor)] for k in edisi for v, n, _ in [k]]
         angka = lambda s: int(m[0]) if (m := re.search(r"\d+", s)) else 0  # noqa: E731
         baris.sort(key=lambda b: (-b[2], -angka(b[0]), -angka(b[1]), b[1]))
