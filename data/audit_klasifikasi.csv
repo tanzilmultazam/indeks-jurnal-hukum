@@ -1,17 +1,23 @@
 openalex_id,nama,porsi_hukum,kategori,sumber_keputusan,karya
 S4387279721,Verstek,0.994,inti,otomatis,427
 S4306518599,LEX CRIMEN,0.971,inti,otomatis,613
+S4210198421,Al-Jinayah Jurnal Hukum Pidana Islam,0.967,inti,otomatis,196
 S4210240656,Acta Comitas,0.967,inti,otomatis,341
+S5407050726,ISLAMIC LAW AND LOCAL WISDOM,0.967,inti,otomatis,10
 S4210202819,Badamai Law Journal,0.966,inti,otomatis,130
 S4210187159,Jurnal Hukum dan Peradilan,0.963,inti,otomatis,365
+S4210207218,Journal of Indonesian Comparative of Syari'ah Law,0.962,inti,otomatis,160
 S5407045530,Jurnal Hukum dan Keadilan,0.96,inti,otomatis,113
+S4210182616,Legalite: Jurnal Perundang Undangan dan Hukum Pidana Islam,0.959,inti,otomatis,150
 S7407078416,Kertha Desa: Journal Ilmu Hukum,0.958,inti,otomatis,57
 S4210234679,Widya Yuridika,0.957,inti,otomatis,351
 S4210185233,Jurnal Hukum to-ra: Hukum Untuk Mengatur dan Melindungi Masyarakat,0.956,inti,otomatis,281
 S4387997920,Lexstricta: Jurnal Ilmu Hukum,0.956,inti,otomatis,171
 S4210178387,Widya Pranata Hukum: Jurnal Kajian dan Penelitian Hukum,0.954,inti,otomatis,128
+S4394736303,El 'Aailah: Jurnal Kajian Hukum Keluarga,0.954,inti,otomatis,51
 S4210205291,SPEKTRUM HUKUM,0.953,inti,otomatis,195
 S4210216764,Jurnal Hukum Adigama,0.953,inti,otomatis,319
+S4210190611,Jurisprudentie: Jurusan Ilmu Hukum Fakultas Syariah dan Hukum,0.952,inti,otomatis,241
 S4210207797,Lex journal: kajian hukum dan keadilan,0.951,inti,otomatis,685
 S4404676738,Court Review,0.951,inti,otomatis,302
 S4387281131,The Juris,0.95,inti,otomatis,417
@@ -37,6 +43,7 @@ S4210194461,NOTARIIL Jurnal Kenotariatan,0.942,inti,otomatis,98
 S4210208849,Legal Spirit,0.942,inti,otomatis,298
 S4210232170,Jurnal Hukum dan Kenotariatan,0.942,inti,otomatis,176
 S4404664768,Ipso Jure,0.942,inti,otomatis,133
+S4210179401,Al-Risalah Jurnal Ilmu Syariah dan Hukum,0.941,inti,otomatis,488
 S4210203203,Lex Scientia Law Review,0.941,inti,otomatis,199
 S4220650878,Ilmu Hukum Prima (IHP),0.941,inti,otomatis,254
 S4404677323,Judex Laguens,0.941,inti,otomatis,100
@@ -53,8 +60,11 @@ S4210197229,Jurnal Preferensi Hukum,0.939,inti,otomatis,332
 S4387288994,Lex LATA,0.939,inti,otomatis,169
 S4387290434,Jurnal Dunia Ilmu Hukum (JURDIKUM),0.939,inti,otomatis,95
 S4387290613,Jurnal Magister Ilmu Hukum,0.939,inti,otomatis,36
+S4390296698,Mawaddah: Jurnal Hukum Keluarga Islam,0.939,inti,otomatis,11
 S5406994454,JURNAL HUKUM STAATRECHTS,0.939,inti,otomatis,76
 S5407044667,Journal Customary Law,0.939,inti,otomatis,141
+S7407064491,Usriyyat: Indonesian Journal of Islamic Family Law,0.939,inti,otomatis,11
+S7407078719,Journal of Law and Islamic Law,0.939,inti,otomatis,41
 S2737093457,Yuridika,0.938,inti,otomatis,444
 S4210205598,Jurnal Penegakan Hukum Indonesia,0.938,inti,otomatis,95
 S4210224583,PAMPAS: Journal of Criminal Law,0.938,inti,otomatis,202
@@ -91,11 +101,13 @@ S4393919567,Jurnal Independent,0.933,inti,otomatis,241
 S7407063171,Lex Favor Reo,0.933,inti,otomatis,15
 S2764659378,Lex Administratum: Jurnal Elektronik Bagian Hukum Administrasi Negara Fakultas Hukum Unsrat,0.932,inti,otomatis,474
 S4210185966,JURNAL MERCATORIA,0.932,inti,otomatis,250
+S4210210601,AL-MANHAJ: Jurnal Hukum dan Pranata Sosial Islam,0.932,inti,otomatis,475
 S4387280526,Iuris Studia: Jurnal Kajian Hukum,0.932,inti,otomatis,119
 S4387284910,Amanna Gappa,0.932,inti,otomatis,91
 S4210178260,Dialogia Iuridica,0.931,inti,otomatis,167
 S4210178865,Reformasi Hukum,0.931,inti,otomatis,123
 S4210213881,Negara Hukum: Membangun Hukum untuk Keadilan dan Kesejahteraan,0.931,inti,otomatis,176
+S4387291430,IJoMaFiM: Indonesian Journal of Maqasid and Fiqh Muqaran,0.931,inti,otomatis,29
 S4210184453,Ius Poenale,0.929,inti,otomatis,79
 S4210199898,Kosmik Hukum,0.929,inti,otomatis,276
 S4210207803,"Law, Development and Justice Review",0.929,inti,otomatis,157
@@ -110,6 +122,7 @@ S4210186408,DiH: Jurnal Ilmu Hukum,0.928,inti,otomatis,291
 S4210199580,Jurnal Hukum Magnum Opus,0.928,inti,otomatis,177
 S4210218376,Veteran Law Review,0.928,inti,otomatis,130
 S4210238531,Notarius,0.928,inti,otomatis,793
+S4210207606,Jurnal Riset Hukum Keluarga Islam,0.927,inti,otomatis,113
 S4387283702,Judge: Jurnal Hukum,0.927,inti,otomatis,654
 S4387286793,JURNAL PEMULIAAN HUKUM,0.927,inti,otomatis,102
 S5407047033,International Journal of Synergy in Law Criminal and Justice,0.927,inti,otomatis,126
@@ -117,7 +130,9 @@ S7407078367,Pledoi Law Jurnal,0.927,inti,otomatis,41
 S4210169313,Jurnal Cakrawala Hukum,0.926,inti,otomatis,405
 S4210175402,Jurnal Analisis Hukum,0.926,inti,otomatis,153
 S4210179508,Sapientia Et Virtus,0.926,inti,otomatis,103
+S4387283796,El-Ahli: Jurnal Hukum Keluarga Islam,0.926,inti,otomatis,79
 S4394736146,Jurnal Hukum Indonesia,0.926,inti,otomatis,161
+S4210179589,MAQASIDI: Jurnal Syariah dan Hukum,0.925,inti,otomatis,123
 S4210183901,Law Review,0.925,inti,otomatis,121
 S4210196664,JURNAL USM LAW REVIEW,0.925,inti,otomatis,750
 S4210220914,Esensi Hukum,0.925,inti,otomatis,110
@@ -135,6 +150,7 @@ S4210188989,Jurnal Penelitian Hukum De Jure,0.922,inti,otomatis,351
 S4210204401,JIHK,0.922,inti,otomatis,373
 S4210204924,Jurnal Paradigma Hukum Pembangunan,0.922,inti,otomatis,143
 S4210204962,Journal Presumption of Law,0.922,inti,otomatis,103
+S4210211042,Jurnal Al-Qadau: Peradilan dan Hukum Keluarga Islam,0.922,inti,otomatis,153
 S4210227789,Jurnal IUS Kajian Hukum dan Keadilan,0.922,inti,otomatis,490
 S4210237233,RIO LAW JURNAL,0.922,inti,otomatis,266
 S4387283645,Honeste Vivere,0.922,inti,otomatis,76
@@ -142,6 +158,7 @@ S4387290591,MATAKAO Corruption Law Review,0.922,inti,otomatis,31
 S2764420098,USU Law Journal (e-journal),0.921,inti,otomatis,197
 S4210223267,De Juncto Delicti: Journal of Law,0.921,inti,otomatis,60
 S4387283533,Protection: Journal Of Land And Environmental Law,0.921,inti,otomatis,81
+S4389158062,Al-Inṣāf - Journal Program Studi Ahwal Al Syakhshiyyah,0.921,inti,otomatis,21
 S7407081106,GRISSEE COURT,0.921,inti,otomatis,21
 S4210204524,Otentik's: Jurnal Hukum Kenotariatan,0.92,inti,otomatis,70
 S4210228802,Mimbar Keadilan,0.92,inti,otomatis,248
@@ -158,6 +175,7 @@ S4387285711,Padjadjaran Law Review,0.919,inti,otomatis,149
 S4387286014,Jurnal Akta Notaris,0.919,inti,otomatis,80
 S5407002453,Problematika Hukum,0.919,inti,otomatis,112
 S5407020331,Indonesian Notary,0.919,inti,otomatis,82
+S7407078438,SAKINAH: Jurnal Hukum Keluarga Islam,0.919,inti,otomatis,45
 S4210171371,Lentera Hukum,0.918,inti,otomatis,237
 S4210224921,Jurnal Daulat Hukum,0.918,inti,otomatis,558
 S4210227018,DE LEGA LATA: Jurnal Ilmu Hukum,0.918,inti,otomatis,296
@@ -165,7 +183,9 @@ S4387289356,"Journal of Law, Politic and Humanities",0.918,inti,otomatis,1354
 S4393917916,Jurnal Hukum Khaira Ummah,0.918,inti,otomatis,369
 S4404662480,Rechtjiva,0.918,inti,otomatis,90
 S4404669224,Journal Of Adat Recht,0.918,inti,otomatis,61
+S4210171206,Petita: Jurnal Kajian Ilmu Hukum dan Syariah,0.917,inti,otomatis,309
 S4210171453,Jurnal Ilmiah Hukum dan Hak Asasi Manusia,0.917,inti,otomatis,92
+S4210179609,Istinbath | Jurnal Penelitian Hukum Islam,0.917,inti,otomatis,28
 S4210181216,Rechtidee,0.917,inti,otomatis,212
 S4387278349,IJCLS (Indonesian Journal of Criminal Law Studies),0.917,inti,otomatis,178
 S4387283325,Journal Of Law Theory And Law Enforcement,0.917,inti,otomatis,126
@@ -175,6 +195,7 @@ S5407055389,"Journal of Law, Human Rights, Immigration, and Corrections",0.917,i
 S7407056005,COMPENDIUM OF JUDGE MADE LAW,0.917,inti,otomatis,20
 S7407079461,SIMILIA SIMILIBUS: JURNAL HUKUM DAN PERADILAN,0.917,inti,otomatis,28
 S4210172966,Binamulia Hukum,0.916,inti,otomatis,273
+S5407056424,El-Sirry: Jurnal Hukum Islam dan Sosial,0.916,inti,otomatis,56
 S4210186900,Refleksi Hukum: Jurnal Ilmu Hukum,0.915,inti,otomatis,184
 S4210213590,Jurnal Idea Hukum,0.915,inti,otomatis,212
 S4210226077,Syiah Kuala Law Journal,0.915,inti,otomatis,286
@@ -189,9 +210,13 @@ S4387283269,Jurnal Smart Hukum (JSH),0.914,inti,otomatis,112
 S4387292012,Sinergi International Journal of Law,0.914,inti,otomatis,77
 S4404662075,Majelis: Jurnal Hukum Indonesia,0.914,inti,otomatis,165
 S4404676551,Savana: Indonesian Journal of Natural Resources and Environmental Law,0.914,inti,otomatis,35
+S5407009359,Journal of Islamic Business Law,0.914,inti,otomatis,425
 S4210189923,Fiat Iustitia: Jurnal Hukum,0.913,inti,otomatis,179
 S4210192248,Jurnal Pro Hukum: Jurnal Penelitian Bidang Hukum Universitas Gresik,0.913,inti,otomatis,333
 S4210219493,QISTIE,0.913,inti,otomatis,266
+S4387281745,Jurnal Hukum Keluarga Islam El-Qisth,0.913,inti,otomatis,23
+S4387292488,Jurnal Tahqiqa: Jurnal Ilmiah Pemikiran Hukum Islam,0.913,inti,otomatis,166
+S4404669695,Abdurrauf Law and Sharia,0.913,inti,otomatis,39
 S5407053293,PATTIMURA Law Study Review,0.913,inti,otomatis,313
 S7407076987,JURNAL ILMU HUKUM TOPOSANTARO,0.913,inti,otomatis,79
 S4210207993,Jurnal Konstruksi Hukum,0.912,inti,otomatis,358
@@ -212,7 +237,10 @@ S4404669059,"International Journal of Law, Crime and Justice",0.91,inti,otomatis
 S5407044300,JURNAL MAHASISWA YUSTISI,0.91,inti,otomatis,60
 S5407045660,Ekasakti Legal Science Journal,0.91,inti,otomatis,118
 S4210202175,International Journal of Law Reconstruction,0.909,inti,otomatis,171
+S4210224513,Mahakim: Journal of Islamic Family Law,0.909,inti,otomatis,75
+S4387286586,MASADIR: Jurnal Hukum Islam,0.909,inti,otomatis,81
 S4404664019,International Journal of Law Analytics,0.909,inti,otomatis,80
+S7407076162,JAS MERAH: Jurnal Hukum dan Ahwal al-Syakhsiyyah,0.909,inti,otomatis,98
 S7407077210,International Journal of Law and Constitution Study,0.909,inti,otomatis,102
 S4210172814,Jurnal Hukum PATIK,0.908,inti,otomatis,73
 S4210181628,JCH (Jurnal Cendekia Hukum),0.908,inti,otomatis,182
@@ -243,10 +271,13 @@ S4394736187,Legalpreneur Journal,0.906,inti,otomatis,81
 S4394736412,Siber International Journal of Advanced Law (SIJAL),0.906,inti,otomatis,120
 S4404662579,Tribuere,0.906,inti,otomatis,51
 S7407066860,Jurnal Litigasi Amsir,0.906,inti,otomatis,266
+S4210177166,Diktum: Jurnal Syariah dan Hukum,0.905,inti,otomatis,322
 S4210177410,Jurnal Yuridis,0.905,inti,otomatis,191
 S4210182527,Amnesti: Jurnal Hukum,0.905,inti,otomatis,137
 S4210190483,Jurnal MINUTA,0.905,inti,otomatis,35
+S4210226078,Al-Qadha: Jurnal Hukum Islam dan Perundang-Undangan,0.905,inti,otomatis,166
 S4210233123,Legalitas: Jurnal Hukum,0.905,inti,otomatis,333
+S4210235891,Jurnal Mahkamah: Kajian Ilmu Hukum Dan Hukum Islam,0.905,inti,otomatis,209
 S4387281401,Commerce Law,0.905,inti,otomatis,230
 S4387284773,Notary Law Research,0.905,inti,otomatis,82
 S4404669412,Verdict: Journal of Law Science,0.905,inti,otomatis,106
@@ -254,6 +285,7 @@ S7407079535,JURNAL SUMBER HUKUM,0.905,inti,otomatis,29
 S4210180887,Jurnal Hukum IUS QUIA IUSTUM,0.904,inti,otomatis,950
 S4210182154,Legal Standing: Jurnal Ilmu Hukum,0.904,inti,otomatis,344
 S4210183047,Transparansi Hukum,0.904,inti,otomatis,242
+S4210187802,Al-Qanun: Jurnal Pemikiran dan Pembaharuan Hukum Islam,0.904,inti,otomatis,137
 S4210213059,CREPIDO,0.904,inti,otomatis,60
 S4387284454,The Digest: Journal of Jurisprudence and Legisprudence,0.904,inti,otomatis,60
 S4210220419,HUKMY: Jurnal Hukum,0.903,inti,otomatis,111
@@ -263,6 +295,7 @@ S4387289801,POSTULAT,0.903,inti,otomatis,102
 S4210180993,Yustisia Jurnal Hukum,0.902,inti,otomatis,453
 S4210225718,Indonesian Journal of Criminal Law and Criminology (IJCLC),0.902,inti,otomatis,89
 S4210227984,Al-Adl: Jurnal Hukum,0.902,inti,otomatis,288
+S4210231635,Jurnal Al-Ahkam: Jurnal Hukum Pidana Islam,0.902,inti,otomatis,108
 S4210224061,Jurnal Privat Law,0.901,inti,otomatis,290
 S4387291469,HUMANIORUM,0.901,inti,otomatis,146
 S4390296671,LAWYER: Jurnal Hukum,0.901,inti,otomatis,51
@@ -273,9 +306,11 @@ S4210182230,Brawijaya Law Journal,0.9,inti,otomatis,202
 S4210201193,Journal of Lex Philosophy (JLP),0.9,inti,otomatis,229
 S4210223974,Substantive Justice International Journal of Law,0.9,inti,otomatis,100
 S4210230117,JURNAL ILMIAH MAHASISWA FAKULTAS HUKUM UNIVERSITAS MALIKUSSALEH,0.9,inti,otomatis,502
+S4210234366,Al-Mashlahah Jurnal Hukum Islam dan Pranata Sosial,0.9,inti,otomatis,316
 S4210234599,Jurnal Hukum Positum,0.9,inti,otomatis,143
 S4220651927,JURNAL LEGALITAS,0.9,inti,otomatis,156
 S4404571749,Academos Jurnal Hukum dan Tatanan Sosial,0.9,inti,otomatis,51
+S5406965277,MADDIKA: Journal of Islamic Family Law,0.9,inti,otomatis,63
 S4210170611,Jurnal Pembaharuan Hukum,0.899,inti,otomatis,480
 S4210208818,Jurnal Ilmiah Penegakan Hukum,0.899,inti,otomatis,168
 S4210218004,PALAR | PAKUAN LAW REVIEW,0.899,inti,otomatis,146
@@ -285,7 +320,9 @@ S5407052122,CORPUS JURIS: JURNAL ILMU HUKUM,0.899,inti,otomatis,61
 S7407075808,WASAKA HUKUM,0.899,inti,otomatis,137
 S7407076008,Law Sinergy Conference,0.899,keluar,otomatis,117
 S4210174750,Progressive Law Review,0.898,inti,otomatis,166
+S4210175366,Al-Azhar Islamic Law Review,0.898,inti,otomatis,68
 S4210184803,Jurnal Akta Yudisia,0.898,inti,otomatis,117
+S4210191565,Jurnal Al-Wasith: Jurnal Studi Hukum Islam,0.898,inti,otomatis,104
 S4210214050,Journal of Law and Legal Reform,0.898,inti,otomatis,335
 S4210223283,Jurnal Lex Renaissance,0.898,inti,otomatis,343
 S4210239359,MLJ Merdeka Law Journal,0.898,inti,otomatis,66
@@ -299,8 +336,11 @@ S4210183467,Acta Diurnal Jurnal Ilmu Hukum Kenotariatan dan ke-PPAT-an,0.897,int
 S4210187857,Jurnal Nuansa Kenotariatan,0.897,inti,otomatis,39
 S4210188570,LAW REFORM,0.897,inti,otomatis,363
 S4210190332,Batulis Civil Law Review,0.897,inti,otomatis,115
+S4210211375,Mizan: Journal of Islamic Law,0.897,inti,otomatis,271
 S4210213796,UNTAG Law Review,0.897,inti,otomatis,161
 S4210215444,Indonesian Journal of Legality of Law,0.897,inti,otomatis,312
+S4387291809,DELICTUM: Jurnal Hukum Pidana Islam,0.897,inti,otomatis,40
+S4404660897,Al-Qanun: Jurnal Kajian Sosial dan Hukum Islam,0.897,inti,otomatis,75
 S7407082104,Jurnal Hukum Pidana dan Kriminologi,0.897,inti,otomatis,13
 S4210170777,Jurnal Ilmiah Dunia Hukum,0.896,inti,otomatis,115
 S4210184332,Jurnal Hukum Sasana,0.896,inti,otomatis,218
@@ -312,12 +352,15 @@ S4404676504,Soedirman Law Review,0.896,inti,otomatis,76
 S4404676677,Journal of Law Justice,0.896,inti,otomatis,76
 S5407055295,Proceeding of International Conference on The Law Development For Public Welfare,0.896,keluar,otomatis,294
 S7407065311,Tarumanagara Law Review,0.896,inti,otomatis,82
+S4210209255,JISH: Jurnal Ilmu Syariah dan Hukum,0.895,inti,otomatis,61
 S4210226779,Jurnal Pembangunan Hukum Indonesia,0.895,inti,otomatis,227
 S4387280988,Awang Long Law Review,0.895,inti,otomatis,445
 S4390296877,Journal of Contemporary Law Studies,0.895,inti,otomatis,123
 S4210170704,Notary Journal,0.894,inti,otomatis,56
 S4210171011,Melayunesia Law,0.894,inti,otomatis,149
 S4210179582,Law Research Review Quarterly,0.894,inti,otomatis,354
+S4210190461,Al-IHKAM Jurnal Hukum Keluarga Jurusan Ahwal al-Syakhshiyyah Fakultas Syariah IAIN Mataram,0.894,inti,otomatis,219
+S4210195253,Al-Ahkam Jurnal Ilmu Syari’ah dan Hukum,0.894,inti,otomatis,132
 S4210197616,Solusi,0.894,inti,otomatis,180
 S4387283875,TATOHI: Jurnal Ilmu Hukum,0.894,inti,otomatis,534
 S4387284487,Jurnal JURISTIC,0.894,inti,otomatis,199
@@ -326,28 +369,38 @@ S4394736366,Rechtsnormen: Journal of Law,0.894,inti,otomatis,130
 S4394736478,Jaksa: Jurnal Kajian Ilmu Hukum dan Politik,0.894,inti,otomatis,172
 S7407077861,Constitutum: Jurnal Ilmiah Hukum,0.894,inti,otomatis,65
 S4210187870,TANJUNGPURA LAW JOURNAL,0.893,inti,otomatis,130
-S4210190611,Jurisprudentie: Jurusan Ilmu Hukum Fakultas Syariah dan Hukum,0.893,inti,otomatis,241
+S4210206227,Syaksia: Jurnal Hukum Perdata Islam,0.893,inti,otomatis,119
 S4387279912,Jurnal Kepastian Hukum dan Keadilan,0.893,inti,otomatis,90
 S4387286725,Jurnal Ilmu Kenotariatan,0.893,inti,otomatis,72
+S5407048448,An-Nisa: Journal of Islamic Family Law,0.893,inti,otomatis,56
 S4210195305,Veritas et Justitia,0.892,inti,otomatis,228
+S4210206181,Media of Law and Sharia,0.892,inti,otomatis,106
 S4210234419,SUPREMASI HUKUM,0.892,inti,otomatis,177
 S4389158228,LUTUR Law Journal,0.892,inti,otomatis,78
+S4390297222,Al-Mahkamah: Islamic Law Journal,0.892,inti,otomatis,42
 S4394906826,Jurnal Legisci,0.892,inti,otomatis,135
 S7407053679,Legal Note,0.892,inti,otomatis,31
 S4210181212,UIR Law Review,0.891,inti,otomatis,166
+S4210198980,Al-Ahwal Al-Syakhsiyyah: Jurnal Hukum Keluarga dan Peradilan Islam,0.891,inti,otomatis,108
+S4210203439,Tasyri': Journal of Islamic Law,0.891,inti,otomatis,131
 S4210216543,Hang Tuah Law Journal,0.891,inti,otomatis,166
 S4210234138,Jurnal Hukum Novelty,0.891,inti,otomatis,203
 S4387282855,Hukum Responsif,0.891,inti,otomatis,138
+S4387287948,Al-Hukmi: Jurnal Hukum Ekonomi Syariah dan Keluarga Islam,0.891,inti,otomatis,120
 S4394735999,Bhirawa Law Journal,0.891,inti,otomatis,91
 S4404675688,International Journal of Law and Society,0.891,inti,otomatis,192
 S5407050788,Jurnal BATAVIA,0.891,inti,otomatis,59
 S4210176771,SUPREMASI Jurnal Hukum,0.89,inti,otomatis,60
 S4210177587,Jurnal YUSTITIABELEN,0.89,inti,otomatis,112
 S4210186294,Jurnal Hukum Tri Pantang,0.89,inti,otomatis,56
+S4210204819,Al-Manahij: Jurnal Kajian Hukum Islam,0.89,inti,otomatis,415
 S4210212051,Indonesia Law Reform Journal,0.89,inti,otomatis,136
 S4210212941,Bengkoelen Justice: Jurnal Ilmu Hukum,0.89,inti,otomatis,149
+S4210217812,Syariah: Jurnal Hukum dan Pemikiran,0.89,inti,otomatis,228
+S4210227675,Al-Ahkam,0.89,inti,otomatis,104
 S5407050068,Journal of Law and Security Studies,0.89,inti,otomatis,55
 S2736897264,Unnes Law Journal,0.889,inti,otomatis,192
+S4210171528,"Dusturiyah: Jurnal Hukum Islam, Perundang-undangan dan Pranata Sosial",0.889,inti,otomatis,148
 S4210180933,Jurnal Aktual Justice,0.889,inti,otomatis,98
 S4210202951,JURNAL ILMIAH HUKUM DIRGANTARA,0.889,inti,otomatis,166
 S4210221226,The Southeast Asia Law Journal,0.889,inti,otomatis,15
@@ -358,6 +411,7 @@ S4404661003,Focus Hukum UPMI,0.889,inti,otomatis,12
 S7407058514,Smart: Journal of Criminal Law Review and Analysis,0.889,inti,otomatis,15
 S7407078167,Jurnal Penelitian Hukum Galunggung,0.889,inti,otomatis,53
 S7407078423,Vidhisastya: Journal for Legalscholars,0.889,inti,otomatis,40
+S4210186355,Jurnal Hukum Islam,0.888,inti,otomatis,286
 S4210194197,Journal de Facto,0.888,inti,otomatis,102
 S4210208219,Jurnal Restorative Justice,0.888,inti,otomatis,133
 S4210223801,MIMBAR YUSTITIA,0.888,inti,otomatis,119
@@ -368,6 +422,7 @@ S4210168698,Jurnal Panji Keadilan: Jurnal Ilmiah Nasional Mahasiswa Hukum,0.887,
 S4210183994,Tadulako Law Review,0.887,inti,otomatis,84
 S4210210604,Notaire,0.887,inti,otomatis,213
 S4210224247,Journal of Law Science,0.887,inti,otomatis,307
+S4210224872,BUSTANUL FUQAHA: Jurnal Bidang Hukum Islam,0.887,inti,otomatis,235
 S4210234420,Corruptio,0.887,inti,otomatis,75
 S4387287627,The Easta Journal Law and Human Rights,0.887,inti,otomatis,109
 S4387290138,Dinamika Hukum & Masyarakat,0.887,inti,otomatis,123
@@ -376,12 +431,15 @@ S4394736507,Warkat,0.887,inti,otomatis,61
 S7407066522,Proceeding International Conference Restructuring and Transforming Law,0.887,keluar,otomatis,381
 S7407066621,Prosiding Seminar Hukum Aktual Fakultas Hukum Universitas Islam Indonesia,0.887,keluar,otomatis,441
 S7407077653,Mustika Justice,0.887,inti,otomatis,64
+S4210176515,Yurispruden Jurnal Fakultas Hukum Universitas Islam Malang,0.886,inti,otomatis,144
 S4210185733,Kanun Jurnal Ilmu Hukum,0.886,inti,otomatis,256
 S4210191106,Ajudikasi: Jurnal Ilmu Hukum,0.886,inti,otomatis,136
 S4210192986,Era Hukum - Jurnal Ilmiah Ilmu Hukum,0.886,inti,otomatis,138
 S4210226447,HERMENEUTIKA: Jurnal Ilmu Hukum,0.886,inti,otomatis,243
+S4210226557,Mahkamah: Jurnal Kajian Hukum Islam,0.886,inti,otomatis,214
 S4210237298,Journal of Law and Policy Transformation,0.886,inti,otomatis,213
 S4387279317,JLR - Jurnal Legal Reasoning,0.886,inti,otomatis,76
+S4387287887,Usroh: Jurnal Hukum Keluarga Islam,0.886,inti,otomatis,69
 S4387288474,LEGAL BRIEF,0.886,inti,otomatis,904
 S5407052624,IURIS NOTITIA: JURNAL ILMU HUKUM,0.886,inti,otomatis,83
 S4210171004,Yuriska: Jurnal Ilmiah Hukum,0.885,inti,otomatis,208
@@ -393,6 +451,7 @@ S5407030007,Qawanin Jurnal Ilmu Hukum,0.885,inti,otomatis,221
 S4210188882,Constitutional Review,0.884,inti,otomatis,161
 S4210189046,Lex Librum: Jurnal Ilmu Hukum,0.884,inti,otomatis,230
 S4210211060,Jurnal Ius Constituendum,0.884,inti,otomatis,253
+S4387285513,Ma’mal: Jurnal Laboratorium Syariah dan Hukum,0.884,inti,otomatis,167
 S4387292767,JURNAL RETENTUM,0.884,inti,otomatis,126
 S4404670393,Leges Privatae,0.884,inti,otomatis,60
 S5407029388,Nomos: Jurnal Penelitian Ilmu Hukum,0.884,inti,otomatis,205
@@ -406,6 +465,8 @@ S4404660888,Adagium: Jurnal Ilmiah Hukum,0.883,inti,otomatis,235
 S4404677994,Rechtsvinding,0.883,inti,otomatis,253
 S7407080317,Desiderata Law Review,0.883,inti,otomatis,20
 S4210167845,Jambura Law Review,0.882,inti,otomatis,167
+S4210202689,AL-SYAKHSHIYYAH Jurnal Hukum Keluarga Islam dan Kemanusiaan,0.882,inti,otomatis,133
+S4210214689,Al Hurriyah: Jurnal Hukum Islam,0.882,inti,otomatis,106
 S4210225452,Jurnal Suara Hukum,0.882,inti,otomatis,120
 S4210238453,PETITUM,0.882,inti,otomatis,149
 S4387279213,Pagaruyuang Law Journal,0.882,inti,otomatis,188
@@ -414,14 +475,21 @@ S5407052444,JURNAL PANAH KEADILAN,0.882,inti,otomatis,73
 S4210211057,Sriwijaya Law Review,0.881,inti,otomatis,205
 S4210221371,JHR (Jurnal Hukum Replik),0.881,inti,otomatis,163
 S4210234340,Jurnal Hukum,0.881,inti,otomatis,250
+S4387279609,HAKAM: Jurnal Kajian Hukum Islam dan Hukum Ekonomi Islam,0.881,inti,otomatis,212
+S4387282422,Al Fuadiy Jurnal Hukum Keluarga Islam,0.881,inti,otomatis,96
 S4387283241,Journal Of Juridische Analyse,0.881,inti,otomatis,63
+S4387287756,TARUNALAW Journal of Law and Syariah,0.881,inti,otomatis,82
 S5407042022,Journal of Law and Social Politics,0.881,inti,otomatis,192
 S2736875622,Syiar Hukum: Jurnal Ilmu Hukum,0.88,inti,otomatis,150
 S4210189073,DOKTRINA: JOURNAL OF LAW,0.88,inti,otomatis,47
 S4210209507,Jurnal Surya Kencana Satu: Dinamika Masalah Hukum dan Keadilan,0.88,inti,otomatis,146
+S4306525096,Qiyas : Jurnal Hukum Islam dan Peradilan,0.88,inti,otomatis,274
 S4389158219,Maleo Law Journal,0.88,inti,otomatis,146
+S4404663763,Bulletin of Islamic Law,0.88,inti,otomatis,36
+S5407051913,MAQASHIDUNA: JURNAL HUKUM KELUARGA ISLAM,0.88,inti,otomatis,25
 S5407055104,Animha Law Journal,0.88,inti,otomatis,26
 S7407122312,Jurnal Hukum Petitum,0.88,inti,otomatis,81
+S4210210403,TAQNIN: Jurnal Syariah dan Hukum,0.879,inti,otomatis,89
 S4387287001,Sanskara Hukum dan HAM,0.879,inti,otomatis,84
 S4390297093,KANJOLI Business Law Review,0.879,inti,otomatis,23
 S4404675813,Journal Scientia Iustitiae,0.879,inti,otomatis,34
@@ -429,14 +497,21 @@ S7407081446,Indonesian Civil Law Review,0.879,inti,otomatis,20
 S2737383348,Indonesia Law Review,0.878,inti,otomatis,280
 S4210211268,Journal of Lex Theory (JLT),0.878,inti,otomatis,158
 S4387289304,JURNAL PENELITIAN SERAMBI HUKUM,0.878,inti,otomatis,253
+S4387290197,Al Mashalih - Journal of Islamic Law,0.878,inti,otomatis,61
+S4394736308,Syarah: Jurnal Hukum Islam & Ekonomi,0.878,inti,otomatis,109
 S4404664320,Journal Of Strafvordering Indonesian,0.878,inti,otomatis,65
 S7407077982,JURNAL ILMU HUKUM AKTUALITA,0.878,inti,otomatis,47
 S4210173019,Jurnal Poros Hukum Padjadjaran,0.877,inti,otomatis,139
 S4210176044,Nurani Hukum,0.877,inti,otomatis,133
+S4210214370,"Journal of Law, Society, and Islamic Civilization/Parental: Jurnal Hukum dan Budidaya",0.877,inti,otomatis,77
 S4210217227,Fairness and Justice: Jurnal Ilmiah Ilmu Hukum,0.877,inti,otomatis,28
+S4210236901,Bilancia: Jurnal Studi Ilmu Syariah dan Hukum,0.877,inti,otomatis,167
 S4387279643,Private Law,0.877,inti,otomatis,522
+S4387282673,El-Hadhanah: Indonesian Journal Of Family Law And Islamic Law,0.877,inti,otomatis,71
 S5407032998,Equality Before The Law,0.877,inti,otomatis,66
+S5407056441,Muwafaqat: Journal of Islamic Law,0.877,inti,otomatis,19
 S7407067438,JURNAL BEVINDING,0.877,inti,otomatis,146
+S4210168366,Ijtihad: Jurnal Hukum dan Ekonomi Islam,0.876,inti,otomatis,155
 S4210193802,Jurnal Hukum Saraswati (JHS),0.876,inti,otomatis,136
 S4210215681,JUSTICIA SAINS: Jurnal Ilmu Hukum,0.876,inti,otomatis,315
 S4210226565,DIVERSI: Jurnal Hukum,0.876,inti,otomatis,131
@@ -450,45 +525,62 @@ S4210175920,Jurnal Hukum Bisnis Bonum Commune,0.875,inti,otomatis,192
 S4210237214,Jurnal Hukum Samudra Keadilan,0.875,inti,otomatis,253
 S4306534052,Varia Hukum,0.875,inti,otomatis,171
 S4387281303,Simbur Cahaya,0.875,inti,otomatis,187
+S4387291539,Journal of Fiqh in Contemporary Financial Transactions,0.875,inti,otomatis,40
 S4210193372,Indonesian Journal of Advocacy and Legal Services,0.874,inti,otomatis,145
+S4210193471,Hukum Islam,0.874,inti,otomatis,207
+S4210207566,Tadayun: Jurnal Hukum Ekonomi Syariah,0.874,inti,otomatis,77
 S4210207644,Res Judicata,0.874,inti,otomatis,90
+S4387283366,el hisbah: Journal of Islamic Economic Law,0.874,inti,otomatis,105
 S4389158100,ANDREW Law Journal,0.874,inti,otomatis,166
 S4404676791,Pemuliaan Keadilan,0.874,inti,otomatis,85
+S5407056249,Jarima: Jurnal Ilmiah Mahasiswa Hukum Pidana Islam,0.874,inti,otomatis,29
 S2736998621,Perspektif Hukum,0.873,inti,otomatis,242
 S4210175406,Pamulang Law Review,0.873,inti,otomatis,137
 S4210176028,Nagari Law Review,0.873,inti,otomatis,240
 S4210179246,Jurnal Jurisprudence,0.873,inti,otomatis,201
+S4220651339,Journal of Islamic Law El Madani,0.873,inti,otomatis,49
 S4387280720,Zaaken: Journal of Civil and Business Law,0.873,inti,otomatis,200
 S4387285171,Jurnal Hukum Malahayati,0.873,inti,otomatis,118
+S4387289738,MILRev: Metro Islamic Law Review,0.873,inti,otomatis,170
 S4387289996,JURNAL HUKUM PELITA,0.873,inti,otomatis,167
 S4387291770,Estudiante Law Journal,0.873,inti,otomatis,377
 S4386622150,POLICY LAW NOTARY AND REGULATORY ISSUES (POLRI),0.872,inti,otomatis,263
+S4387284944,El-Aqwal: Journal of Sharia and Comparative Law,0.872,inti,otomatis,79
 S5407052427,Meukuta Alam: Jurnal Ilmiah Mahasiswa,0.872,inti,otomatis,48
 S4210176881,Jurnal Gagasan Hukum,0.871,inti,otomatis,101
 S4210188890,Jurnal Hukum Unsulbar,0.871,inti,otomatis,50
 S4210199579,Jurnal Meta-Yuridis,0.871,inti,otomatis,177
 S4210211447,Jurnal de Jure,0.871,inti,otomatis,106
+S4210220636,Al- `Adalah Jurnal Syariah dan Hukum Islam,0.871,inti,otomatis,214
+S4306514570,Isti`dal : Jurnal Studi Hukum Islam,0.871,inti,otomatis,155
+S4387279133,al-Rasῑkh: Jurnal Hukum Islam,0.871,inti,otomatis,116
 S5407029887,SANISA: Jurnal Kreativitas Mahasiswa Hukum,0.871,inti,otomatis,58
+S5407045631,Edulaw: Journal of Islamic Law and Jurisprudance,0.871,inti,otomatis,56
 S2736396028,Jurnal Ilmiah Hukum DE'JURE: Kajian Ilmiah Hukum,0.87,inti,otomatis,26
 S4210193838,Padjadjaran,0.87,inti,otomatis,366
 S4210227920,Wacana Paramarta: Jurnal Ilmu Hukum,0.87,inti,otomatis,37
 S5407039582,Jurnal Justice Aswaja,0.87,inti,otomatis,23
 S7407081108,CONTEMPORARY LAW JURNAL,0.87,inti,otomatis,18
+S4210198122,Tahkim (Jurnal Peradaban dan Hukum Islam),0.869,inti,otomatis,125
 S4210223025,Jurnal Ilmiah Galuh Justisi,0.869,inti,otomatis,240
 S4387997454,EQUALEGUM International Law Journal,0.869,inti,otomatis,60
 S7407066752,Jurnal Lex Suprema,0.869,inti,otomatis,40
 S4210177364,JURNAL HUKUM DAS SOLLEN,0.868,inti,otomatis,173
 S4210222691,Veteran Justice Journal,0.868,inti,otomatis,97
 S4387290724,Journal of Sustainable Development and Regulatory Issues (JSDERI),0.868,inti,otomatis,86
+S4387290983,Syakhshiyyah Jurnal Hukum Keluarga Islam,0.868,inti,otomatis,90
 S4394735941,Journal Equity of Law and Governance,0.868,inti,otomatis,71
 S4394736381,Deposisi: Jurnal Publikasi Ilmu Hukum,0.868,inti,otomatis,311
 S5407029033,LAJOUR (LAW JOURNAL),0.868,inti,otomatis,133
 S5407029369,BULETIN KONSTITUSI,0.868,inti,otomatis,59
+S5407044549,Komparatif: Jurnal Perbandingan Hukum dan Pemikiran Islam,0.868,inti,otomatis,60
 S4210170072,Jurnal Hukum Mimbar Justitia,0.867,inti,otomatis,180
 S4210177545,ADIL: Jurnal Hukum,0.867,inti,otomatis,206
 S4210182198,Undang: Jurnal Hukum,0.867,inti,otomatis,98
 S4210188333,Pena Justisia: Media Komunikasi dan Kajian Hukum,0.867,inti,otomatis,1542
+S4210195148,Asy-Syari’ah: Jurnal Hukum Islam,0.867,inti,otomatis,171
 S4210216806,The Indonesian Journal of International Clinical Legal Education,0.867,inti,otomatis,191
+S4387283153,Et-Tijarie: Jurnal Hukum dan Bisnis Syariah,0.867,inti,otomatis,80
 S4393918806,Rechtstaat nieuw/Rechstaat Nieuw,0.867,inti,otomatis,20
 S5407043777,Eksaminasi: Jurnal Hukum,0.867,inti,otomatis,20
 S5407044511,DE RECHT (Journal of Police and Law Enforcement),0.867,inti,otomatis,60
@@ -504,22 +596,27 @@ S4210210104,LEX ET SOCIETATIS,0.866,inti,otomatis,122
 S4387280853,Jurnal Risalah Kenotariatan,0.866,inti,otomatis,232
 S4387291908,Hukum dan Demokrasi (HD),0.866,inti,otomatis,111
 S7407075498,JOURNAL OF LAW AND NATION,0.866,inti,otomatis,294
-S4210176515,Yurispruden Jurnal Fakultas Hukum Universitas Islam Malang,0.865,inti,otomatis,144
 S4210176835,Indonesian Comparative Law Review,0.865,inti,otomatis,84
 S4210196310,Wacana Hukum,0.865,inti,otomatis,92
 S4210198010,Jurnal Ilmiah Hukum LEGALITY,0.865,inti,otomatis,276
+S4210202317,Legitima: Jurnal Hukum Keluarga Islam,0.865,inti,otomatis,113
 S4210202705,Soumatera Law Review,0.865,inti,otomatis,70
+S4210215249,Mutawasith: Jurnal Hukum Islam,0.865,inti,otomatis,110
 S4210239025,Activa Yuris: Jurnal Hukum,0.865,inti,otomatis,108
 S4387284998,Unizar Law Review,0.865,inti,otomatis,76
 S4404669713,Jurnal Reformasi Hukum : Cogito Ergo Sum,0.865,inti,otomatis,95
 S5407053398,Jurist Argumentum: Pemikiran Intelektual Hukum,0.865,inti,otomatis,36
 S4210188065,PRANATA HUKUM,0.864,inti,otomatis,284
+S4210232677,Ahkam: Jurnal Hukum Islam,0.864,inti,otomatis,136
 S4210176999,NOMOI Law Review,0.863,inti,otomatis,170
+S4210227802,YUDISIA: Jurnal Pemikiran Hukum dan Hukum Islam,0.863,inti,otomatis,265
 S4210236327,Journal of Private and Commercial Law,0.863,inti,otomatis,120
+S4210237264,SANGAJI: Jurnal Pemikiran Syariah dan Hukum,0.863,inti,otomatis,163
 S4387279875,LIGAHUKUM,0.863,inti,otomatis,51
 S4387284028,Bacarita Law Journal,0.863,inti,otomatis,104
-S4387291809,DELICTUM: Jurnal Hukum Pidana Islam,0.863,inti,otomatis,40
+S5407055235,Familierecht: Jurnal Hukum Keluarga dan Ilmu Syari'ah,0.863,inti,otomatis,17
 S4210176344,FUNDAMENTAL: Jurnal Ilmiah Hukum,0.862,inti,otomatis,138
+S4210205031,Al-Muamalat Jurnal Hukum dan Ekonomi Syariah,0.862,inti,otomatis,111
 S4210218981,"Jurnal Justisia: Jurnal Ilmu Hukum, Perundang-undangan dan Pranata Sosial",0.862,inti,otomatis,84
 S4210225869,MIZAN: Jurnal Ilmu Hukum,0.862,inti,otomatis,175
 S4210226399,Jurnal Hukum Kaidah: Media Komunikasi dan Informasi Hukum dan Masyarakat,0.862,inti,otomatis,196
@@ -527,26 +624,35 @@ S4387285069,Neoclassical Legal Review: Journal of Law and Contemporary Issues,0.
 S7407076033,"Prosiding Seminar Nasional Hukum, Kebijakan Publik, Hak Asasi Manusia dan Keadilan",0.862,keluar,otomatis,102
 S7407077791,Journal of Golden Generation Legal Science,0.862,inti,otomatis,58
 S4210175549,Mulawarman Law Review,0.861,inti,otomatis,83
-S4210182616,Legalite: Jurnal Perundang Undangan dan Hukum Pidana Islam,0.861,inti,otomatis,150
-S4210206181,Media of Law and Sharia,0.861,inti,otomatis,106
 S4210227543,Jurnal Surya Kencana Dua: Dinamika Masalah Hukum dan Keadilan,0.861,inti,otomatis,50
 S4387280645,Ius Civile: Refleksi Penegakan Hukum dan Keadilan,0.861,inti,otomatis,192
 S4387286179,Jurnal Normatif,0.861,inti,otomatis,53
+S4387289291,QONUN: Jurnal Hukum Islam dan Perundang-undangan,0.861,inti,otomatis,57
 S4394736485,Doktrin: Jurnal Dunia Ilmu Hukum dan Politik,0.861,inti,otomatis,242
 S4404664762,Jurnal Globalisasi Hukum,0.861,inti,otomatis,44
 S5407052164,ADVANCED PRIVATE LEGAL INSIGHTS,0.861,inti,otomatis,60
 S7407065840,LEX PRIVATUM,0.861,inti,otomatis,119
+S4210173067,Al-ISTINBATH: Jurnal Hukum Islam,0.86,inti,otomatis,251
 S4210182821,Banua Law Review,0.86,inti,otomatis,21
 S4210183390,Cepalo,0.86,inti,otomatis,115
 S4210194034,Jurnal Komunitas Yustisia,0.86,inti,otomatis,257
 S4210209982,Kertha Widya Jurnal Hukum,0.86,inti,otomatis,207
 S4210215685,University Of Bengkulu Law Journal,0.86,inti,otomatis,123
+S4387282640,Al-Iqtishadiah: Jurnal Hukum Ekonomi Syariah,0.86,inti,otomatis,92
+S4387284509,QISTHOSIA: Jurnal Syariah dan Hukum,0.86,inti,otomatis,91
+S4387289837,Berasan: Journal of Islamic Civil Law,0.86,inti,otomatis,36
 S5407041462,Realism: Law Review,0.86,inti,otomatis,83
 S7407057582,"RETORIKA: Journal of Law, Social, and Humanities",0.86,inti,otomatis,20
 S7407078811,SUA JOURNAL OF LAW,0.86,inti,otomatis,35
 S7407081725,Jurnal Legislasi dan Pembentukan Peraturan Perundang-undangan,0.86,inti,otomatis,19
+S4210175554,Istidlal: Jurnal Ekonomi dan Hukum Islam,0.859,inti,otomatis,93
+S4210176874,JOURNAL OF ISLAMIC AND LAW STUDIES,0.859,inti,otomatis,192
+S4210179221,SHAKHSIYAH BURHANIYAH: Jurnal Penelitian Hukum Islam,0.859,inti,otomatis,59
+S4210190895,El-Faqih: Jurnal Pemikiran dan Hukum Islam,0.859,inti,otomatis,179
+S4210208036,Usratuna: Jurnal Hukum Keluarga Islam,0.859,inti,otomatis,88
 S4210222225,Jurnal Yustika: Media Hukum dan Keadilan,0.859,inti,otomatis,64
 S4210226927,Jurnal Hukum dan Pembangunan Ekonomi,0.859,inti,otomatis,186
+S4387284423,Hakamain: Journal of Sharia and Law Studies,0.859,inti,otomatis,118
 S4387287938,"Proceedings of Malikussaleh International Conference on Law, Legal Studies and Social Science (MICoLLS)",0.859,keluar,otomatis,165
 S4387291531,Jurnal Pro Justitia (JPJ),0.859,inti,otomatis,80
 S4404675269,Jurnal Ruang Hukum,0.859,inti,otomatis,33
@@ -556,11 +662,19 @@ S4210170605,Jurnal Hukum Volkgeist,0.858,inti,otomatis,206
 S4210184000,Sociological Jurisprudence Journal,0.858,inti,otomatis,164
 S4210198799,Ganesha Law Review,0.858,inti,otomatis,71
 S4210220082,Jurnal Rechts Vinding: Media Pembinaan Hukum Nasional,0.858,inti,otomatis,385
+S4210220406,El-Iqthisadi Jurnal Hukum Ekonomi Syariah Fakultas Syariah dan Hukum,0.858,inti,otomatis,285
 S4210230576,Jurnal Wawasan Yuridika,0.858,inti,otomatis,195
+S4387278716,Asy-Syir'ah: Jurnal Ilmu Syari'ah dan Hukum,0.858,inti,otomatis,340
 S4387281814,Golden Ratio of Law and Social Policy Review,0.858,inti,otomatis,110
+S4393918139,Jurnal AL-AHKAM/Al-Ahkam,0.858,inti,otomatis,61
+S4404669461,Muawadah Jurnal Hukum Ekonomi Syariah,0.858,inti,otomatis,61
 S7407056428,LETTERLIJK,0.858,inti,otomatis,47
+S7407076995,'Aainul Haq : Jurnal Hukum Keluarga Islam,0.858,inti,otomatis,71
+S4210190001,Jurisdictie Jurnal Hukum dan Syariah,0.857,inti,otomatis,226
 S4387283082,Jurnal Hukum Visio Justisia,0.857,inti,otomatis,14
 S4387286893,Wijayakusuma Law Review,0.857,inti,otomatis,105
+S4390648506,NALAR: Journal Of Law and Sharia,0.857,inti,otomatis,38
+S5407041917,AHKAMUL USRAH: Jurnal S2 Hukum Keluarga dan Peradilan Islam,0.857,inti,otomatis,42
 S7407079232,Legal Frontier,0.857,inti,otomatis,37
 S7407079359,Jurnal Hukum,0.857,inti,otomatis,29
 S4210175840,YUSTISIA MERDEKA: Jurnal Ilmiah Hukum,0.856,inti,otomatis,155
@@ -569,9 +683,12 @@ S4210207548,Jurnal Hukum Peratun,0.856,inti,otomatis,58
 S4210213158,ARGUMENTUM Jurnal Magister Hukum,0.856,inti,otomatis,40
 S4220651706,EKSEKUSI,0.856,inti,otomatis,99
 S4387285439,Bureaucracy Journal: Indonesia Journal of Law and Social-Political Governance,0.856,inti,otomatis,813
+S4387286967,Jurnal MEDIASAS: Media Ilmu Syari'ah dan Ahwal Al-Syakhsiyyah,0.856,inti,otomatis,203
 S4387287146,Jurnal Legalitas,0.856,inti,otomatis,48
 S4387287356,Lakidende Law Review,0.856,inti,otomatis,32
+S4387291814,SIGHAT: JURNAL HUKUM EKONOMI SYARIAH,0.856,inti,otomatis,54
 S4394736098,Recht Studiosum Law Review,0.856,inti,otomatis,71
+S4404662214,Indonesian Journal of Islamic Law,0.856,inti,otomatis,104
 S4404677644,International Journal of Sociology and Law,0.856,inti,otomatis,150
 S5406968103,Jurnal Yustitia,0.856,inti,otomatis,160
 S4210217283,Jurnal Justiciabelen,0.855,inti,otomatis,80
@@ -581,7 +698,9 @@ S4390297098,BAMETI Customary Law Review,0.855,inti,otomatis,24
 S7407066477,Jurnal Ilmiah Mahasiswa Hukum [JIMHUM],0.855,inti,otomatis,208
 S7407079466,Kertha Negara : Jurnal Ilmu Hukum,0.855,inti,otomatis,28
 S4210180432,DE'RECHTSSTAAT,0.854,inti,otomatis,180
+S4210211853,Al-Adalah: Jurnal Hukum dan Politik Islam,0.854,inti,otomatis,147
 S4220651778,Law and Humanities Quarterly Reviews,0.854,inti,otomatis,188
+S4387290852,As-Sakinah: Jurnal Hukum Keluarga Islam,0.854,inti,otomatis,53
 S4390648490,Mandalika Law Journal,0.854,inti,otomatis,43
 S4404663785,Mahkamah : Jurnal Riset Ilmu Hukum,0.854,inti,otomatis,135
 S5407049964,Fortiori Law Journal,0.854,inti,otomatis,36
@@ -591,6 +710,7 @@ S4210219160,Jurnal Legislasi Indonesia,0.853,inti,otomatis,632
 S4210223434,Supremasi Hukum: Jurnal Penelitian Hukum,0.853,inti,otomatis,116
 S4210227701,JURIDICA: Jurnal Fakultas Hukum Universitas Gunung Rinjani,0.853,inti,otomatis,109
 S4220651743,Supremasi Hukum: Jurnal Kajian Ilmu Hukum,0.853,inti,otomatis,221
+S4387281396,Al-Usrah: Jurnal Al Ahwal As Syakhsiyah,0.853,inti,otomatis,36
 S4387284256,PENA LAW: International Journal of Law,0.853,inti,otomatis,71
 S4387289528,Journal of Progressive Law and Legal Studies,0.853,inti,otomatis,111
 S4210213443,Sovereign: International Journal of Law,0.852,inti,otomatis,27
@@ -600,14 +720,19 @@ S4404661608,Equality : Journal of Law and Justice,0.852,inti,otomatis,49
 S5407048429,Acten Journal Law Review,0.852,inti,otomatis,45
 S4210205568,Borneo Law Review,0.851,inti,otomatis,105
 S4210210910,Fiat Justisia Jurnal Ilmu Hukum,0.851,inti,otomatis,478
+S4387282699,USRAH: Jurnal Hukum Keluarga Islam,0.851,inti,otomatis,307
+S4387287126,El-Izdiwaj: Indonesian Journal of Civil and Islamic Family Law,0.851,inti,otomatis,90
+S4390648531,Al-Hiwalah: Journal Syariah Economic Law,0.851,inti,otomatis,75
 S4404669442,"Aliansi: Jurnal Hukum, Pendidikan dan Sosial Humaniora",0.851,inti,otomatis,411
-S5407056249,Jarima: Jurnal Ilmiah Mahasiswa Hukum Pidana Islam,0.851,inti,otomatis,29
+S5407056495,Al Muhkam: Journal of Islamic Law and Jurisprudence,0.851,inti,otomatis,46
 S4210215016,JOURNAL EQUITABLE,0.85,inti,otomatis,197
 S5406970386,Justici,0.85,inti,otomatis,117
 S5407041592,Journal Juridisch,0.85,inti,otomatis,97
+S5407050424,Indonesian Journal of Law and Syariah,0.85,inti,otomatis,20
 S7407055874,Pro Justice,0.85,inti,otomatis,20
 S7407066734,Sultra Law Review,0.85,inti,otomatis,271
 S4210206315,Journal Justiciabelen (JJ),0.849,inti,otomatis,55
+S4387279235,Al-Qadlaya: Jurnal Hukum Keluarga Islam,0.849,inti,otomatis,64
 S5407055121,Jurnal Hukum Cassowary,0.849,inti,otomatis,25
 S4210180671,Jurnal Komunikasi Hukum (JKH),0.848,inti,otomatis,416
 S4210231014,Pancasila and Law Review,0.848,inti,otomatis,79
@@ -617,12 +742,17 @@ S4210175433,Jurnal Hukum Pidana dan Kriminologi,0.847,inti,otomatis,41
 S4210185444,Veritas,0.847,inti,otomatis,72
 S4210217683,UNIFIKASI: Jurnal Ilmu Hukum,0.847,inti,otomatis,190
 S4210225250,"International Journal of Law, Environment, and Natural Resources",0.847,inti,otomatis,100
+S4210226392,Al-Amwal: Journal of Islamic Economic Law,0.847,inti,otomatis,154
+S4220650821,The Indonesian Journal of Islamic Law and Civil Law,0.847,inti,otomatis,83
 S4387282404,Rechtsnormen Jurnal Komunikasi dan Informasi Hukum,0.847,inti,otomatis,56
 S4387288476,Jurnal Ilmu Hukum Sui Generis,0.847,inti,otomatis,163
+S4404675088,Mabahits : Jurnal Hukum Keluarga Islam,0.847,inti,otomatis,96
 S4210180555,Yustitia,0.846,inti,otomatis,158
 S4210208817,IUS,0.846,inti,otomatis,65
 S4387279028,Jurnal Bedah Hukum,0.846,inti,otomatis,125
+S4387289588,At-Ta'aruf: Jurnal Hukum Keluarga Islam,0.846,inti,otomatis,49
 S5407044175,Kajian Ilmiah Hukum dan Kenegaraan,0.846,inti,otomatis,52
+S5407049792,Jurnal Hukum Keluarga,0.846,inti,otomatis,26
 S5407050009,Journal of Legal Contemplation,0.846,inti,otomatis,30
 S5407051984,Journal of Civil Criminal Law,0.846,inti,otomatis,13
 S5407053608,Bhayangkara Law Review,0.846,inti,otomatis,39
@@ -631,20 +761,30 @@ S4210205474,Majalah Hukum Nasional,0.845,inti,otomatis,138
 S4210212569,Progresif: Jurnal Hukum,0.845,inti,otomatis,136
 S4387285709,Borobudur Law and Society Journal,0.845,inti,otomatis,163
 S4390296960,Enigma in Law,0.845,inti,otomatis,43
-S4210198421,Al-Jinayah Jurnal Hukum Pidana Islam,0.844,inti,otomatis,196
+S7407078420,HUKAMA: Journal of Islamic Law,0.845,inti,otomatis,40
+S7407079885,LENSA HUKUM: Journal of Islamic Law,0.845,inti,otomatis,36
 S4210205030,JURNAL MEDIA HUKUM DAN PERADILAN,0.844,inti,otomatis,33
+S4210207633,SAMAWA: Jurnal Hukum Keluarga Islam,0.844,inti,otomatis,88
+S4387283049,NALAR FIQH: Jurnal Hukum Islam,0.844,inti,otomatis,84
 S4387286178,Kajian Hukum,0.844,inti,otomatis,63
 S4387997712,The International Journal of Law Review and State Administration,0.844,inti,otomatis,89
 S7407068133,MEUSAPAT: Jurnal Ilmu Hukum,0.843,inti,otomatis,121
 S4210174805,Halu Oleo Law Review,0.842,inti,otomatis,110
+S4210238932,al-Mawarid Jurnal Syariah dan Hukum (JSYH),0.842,inti,otomatis,106
 S5407050026,Jurnal Hukum Ekualitas,0.842,inti,otomatis,21
+S7407078812,At-Tatbiq: Jurnal Ahwal al-Syakhsiyyah,0.842,inti,otomatis,35
 S7407079868,The Factum Law Review Journal,0.842,inti,otomatis,19
 S7407080705,Jurnal Mitra Pengembangan Hukum,0.842,inti,otomatis,19
+S2737193297,Al-Ahkam,0.841,inti,otomatis,193
 S5407054568,Bulletin of Law Research,0.841,inti,otomatis,23
 S4210201692,JURNAL BELO,0.84,inti,otomatis,80
 S4210223057,Volksgeist: Jurnal Ilmu Hukum dan Konstitusi,0.84,inti,otomatis,198
+S5407038629,Journal of Family Law and Islamic Court,0.84,inti,otomatis,61
 S4387285488,Semarang Law Review (SLR),0.839,inti,otomatis,185
 S4387285544,JUSTICES: Journal of Law,0.839,inti,otomatis,114
+S4394736492,Al-Adillah: Jurnal Hukum Islam,0.839,inti,otomatis,40
+S5407052961,Islamic Law and Social Issues in Society,0.839,inti,otomatis,20
+S7407056881,AJIEL - Journal of Islamic Economic Law,0.839,inti,otomatis,29
 S7407077226,Journal Justice,0.839,inti,otomatis,61
 S4210178069,PLENO JURE,0.838,inti,otomatis,55
 S4210179152,Musamus Law Review,0.838,inti,otomatis,53
@@ -655,6 +795,7 @@ S4210185745,Jurnal Supremasi,0.837,inti,otomatis,179
 S4387282351,Risalah Hukum,0.837,inti,otomatis,64
 S4387285808,Acta Law Journal,0.837,inti,otomatis,44
 S4387285902,HUNILA Jurnal Ilmu Hukum dan Integrasi Peradilan,0.837,inti,otomatis,50
+S4387291266,el-Uqud: Jurnal Kajian Hukum Ekonomi Syariah,0.837,inti,otomatis,41
 S4404663044,Juris Humanity: Jurnal Riset dan Kajian Hukum Hak Asasi Manusia,0.837,inti,otomatis,57
 S4404669643,Indragiri Law Review,0.837,inti,otomatis,80
 S5407044212,Lex Lectio Law Journal,0.837,inti,otomatis,51
@@ -668,22 +809,36 @@ S4387292490,Jurnal Ilmu Hukum Tambun Bungai,0.836,inti,otomatis,100
 S4394708444,Jurnal Res Justitia: Jurnal Ilmu Hukum,0.836,inti,otomatis,193
 S4394736457,Lareh Law Review,0.836,inti,otomatis,50
 S5407046366,"Politika Progresif: Jurnal Hukum, Politik dan Humaniora",0.836,inti,otomatis,196
+S5407054621,Nusantara Journal Law and Islamic Law,0.836,inti,otomatis,27
 S7407067828,Diponegoro Private Law Review,0.836,inti,otomatis,128
+S4387278904,"Jurnal Al-Hakim: Jurnal Ilmiah Mahasiswa, Studi Syariah, Hukum dan Filantropi",0.835,inti,otomatis,138
+S4404662524,Al-Ashlah : Jurnal Hukum Keluarga dan Hukum Islam,0.835,inti,otomatis,48
+S5407040959,Mitsaq: Islamic Family Law Journal,0.835,inti,otomatis,59
+S4210186031,INTERNATIONAL JOURNAL OF CONTEMPORARY ISLAMIC LAW AND SOCIETY,0.834,inti,otomatis,93
 S4394708376,Literasi Hukum,0.834,inti,otomatis,139
 S5407051727,Normative Jurnal Ilmiah Hukum,0.834,inti,otomatis,118
 S4210177697,Jurnal Penelitian Hukum Legalitas,0.833,inti,otomatis,30
 S4210197579,JURNAL YURIDIS UNAJA,0.833,inti,otomatis,81
+S4387282571,Al-Risalah: Jurnal Hukum Keluarga Islam (Ahwal Al-Syakhsiyah),0.833,inti,otomatis,14
 S4387287006,Lex Publica,0.833,inti,otomatis,202
 S5407041054,Greenation International Journal of Law and Social Sciences,0.833,inti,otomatis,441
+S7407079267,Lex Sharia Pacta Sunt Servanda: Jurnal Hukum Islam dan Kebijakan,0.833,inti,otomatis,32
+S4387281122,AL-AQWAL: Jurnal Kajian Hukum Islam,0.832,inti,otomatis,40
 S4387289548,Jurnal Ilmiah Hukum dan Keadilan,0.832,inti,otomatis,52
+S4387279357,Qadauna: Jurnal Ilmiah Mahasiswa Hukum Keluarga Islam,0.831,inti,otomatis,284
 S4387285602,Jurnal Dialektika Hukum,0.831,inti,otomatis,80
+S4389157830,FAWAID: Sharia Economic Law Review,0.831,inti,otomatis,82
 S4210179627,Jurnal Cahaya Keadilan,0.83,inti,otomatis,122
 S4210185592,JURNAL HUKUM MEDIA BHAKTI,0.83,inti,otomatis,43
 S4387287770,The Indonesian Journal of Socio-Legal Studies,0.83,inti,otomatis,70
+S4387288324,Al Barakat - Jurnal Kajian Hukum Ekonomi syariah,0.83,inti,otomatis,55
 S4387290652,Jurnal Magister Hukum Perspektif,0.83,inti,otomatis,80
 S4394736372,IJOLARES: Indonesian Journal of Law Research,0.83,inti,otomatis,47
+S5407035746,Jurnal Ilmu Syariah dan Hukum (JISYAKU),0.83,inti,otomatis,72
 S5407050786,Journal Social Sciences and Humanioran Review,0.83,inti,otomatis,38
+S7407078796,Iqtishad Sharia: Jurnal Hukum Ekonomi Syariah & Keuangan Islam,0.83,inti,otomatis,33
 S4210171580,Jurnal Penegakan Hukum dan Keadilan,0.829,inti,otomatis,75
+S4210229167,AHKAM: Jurnal Ilmu Syariah,0.829,inti,otomatis,362
 S5407046698,Journal of Justice Dialectical,0.829,inti,otomatis,31
 S2736818619,Jurnal Cita Hukum,0.828,inti,otomatis,333
 S4210207568,Semarang State University Undergraduate Law and Society Review,0.828,inti,otomatis,112
@@ -695,31 +850,43 @@ S5406938554,Jurnal Hukum Bisnis,0.827,inti,otomatis,121
 S4210190487,Suloh Jurnal Fakultas Hukum Universitas Malikussaleh,0.826,inti,otomatis,184
 S4210204710,Madani Legal Review,0.826,inti,otomatis,95
 S4210215250,Jurnal Ilmiah Raad Kertha,0.826,inti,otomatis,135
+S4387997586,Syariah: Journal of Fiqh Studies,0.826,inti,otomatis,38
+S4210178798,Al-Mizan: Jurnal Hukum dan Ekonomi Islam,0.825,inti,otomatis,149
 S4210200680,Sultan Jurisprudence: Jurnal Riset Ilmu Hukum,0.825,inti,otomatis,93
 S4210202495,Jambe Law Journal,0.825,inti,otomatis,134
+S4210213546,Jurnal Ilmiah Ahwal Syakhshiyyah (JAS),0.825,inti,otomatis,130
 S4210229410,Jurnal Hukum Respublica,0.825,inti,otomatis,73
 S4404662516,"Amandemen: Jurnal Ilmu pertahanan, Politik dan Hukum Indonesia",0.825,inti,otomatis,193
 S5407054528,Justice Law Review,0.825,inti,otomatis,21
 S7407058045,Legal Journal of Law,0.825,inti,otomatis,88
 S7407062799,Ius Comparatum: Journal of Law Studies,0.825,inti,otomatis,23
 S4210210440,LEGALITAS,0.824,inti,otomatis,120
+S4210216865,TAWAZUN: Journal of Sharia Economic Law,0.824,inti,otomatis,153
 S4210239389,PUSKAPSI Law Review,0.824,inti,otomatis,81
 S7407078051,JOURNAL OF LAW AND GOVERNMENT SCIENCE,0.824,inti,otomatis,49
 S7407080149,Lex Et Lustitia,0.824,inti,otomatis,25
 S4210227529,Legitimasi: Jurnal Hukum Pidana dan Politik Hukum,0.823,inti,otomatis,183
 S4387292511,ANAYASA: Journal of Legal Studies,0.823,inti,otomatis,71
+S4394735895,Az-Zarqa': Jurnal Hukum Bisnis Islam,0.823,inti,otomatis,132
+S4210178963,Media Syari'ah: Wahana Kajian Hukum Islam dan Pranata Sosial,0.822,inti,otomatis,200
 S4210198442,Aktualita (Jurnal Hukum),0.822,inti,otomatis,120
 S4210216287,Media Keadilan: Jurnal Ilmu Hukum,0.822,inti,otomatis,137
+S4210217592,Prosiding Hukum Keluarga Islam,0.822,keluar,otomatis,46
 S4387283180,Wijaya Putra Law Review,0.822,inti,otomatis,57
+S4387292409,Al-Usroh: Jurnal Hukum Keluarga Islam,0.822,inti,otomatis,26
 S4210208014,Jurnal Yustisiabel,0.821,inti,otomatis,151
+S4210237763,El-Usrah: Jurnal Hukum Keluarga,0.821,inti,otomatis,245
 S4210203037,Udayana Journal of Law and Culture,0.82,inti,otomatis,108
 S4210203514,Al-Qisth Law Review,0.82,inti,otomatis,55
 S7407057765,Jurnal Begawan Hukum (JBH),0.82,inti,otomatis,50
+S4210187698,Jurnal Justisia Ekonomika: Magister Hukum Ekonomi Syariah,0.819,inti,otomatis,206
 S4387284486,Journal Philosophy of Law,0.819,inti,otomatis,67
 S4387285274,Muhammadiyah Law Review,0.819,inti,otomatis,117
 S4404673717,Southeast Asian Journal of Victimology,0.819,inti,otomatis,37
 S5407054463,Mahalini: Journal of Business Law,0.819,inti,otomatis,24
+S4210202369,Mu'amalat: Jurnal Kajian Hukum Ekonomi Syariah,0.818,inti,otomatis,84
 S4387291325,Intellectual Law Review (ILRE),0.818,inti,otomatis,30
+S5407054644,Insani: Jurnal Pranata Sosial Hukum Islam,0.818,inti,otomatis,22
 S4210206538,YUSTISI,0.817,inti,otomatis,621
 S4210218310,Ahmad Dahlan Legal Perspective,0.817,inti,otomatis,47
 S4387283014,Palangka Law Review,0.817,inti,otomatis,20
@@ -727,13 +894,20 @@ S4387287035,Jurnal Fakta Hukum (JFH),0.817,inti,otomatis,46
 S4390297099,CAPITAN: Constitutional Law & Administrative Law Review,0.817,inti,otomatis,39
 S5407035179,Justness: Jurnal Hukum Politik dan Agama,0.817,inti,otomatis,77
 S5407049872,Justicia Insight,0.817,inti,otomatis,21
+S5407050760,AR-RA'YU: Jurnal Hukum Keluarga Islam,0.817,inti,otomatis,24
 S5407051717,Law and Justice research journal,0.817,inti,otomatis,28
 S4210201498,NORMA,0.816,inti,otomatis,26
 S4210215388,Amsir Law Journal,0.816,inti,otomatis,96
 S4210237818,Indonesian Journal of Law and Society,0.816,inti,otomatis,69
 S5407045597,Jurnal Kajian Hukum Dan Kebijakan Publik,0.816,inti,otomatis,304
-S7407078719,Journal of Law and Islamic Law,0.816,inti,otomatis,41
+S4387283382,el-Bait: Jurnal Hukum Keluarga Islam,0.815,inti,otomatis,77
+S5407045384,Qanun: Jurnal Hukum Keluarga Islam,0.815,inti,otomatis,45
+S5407045435,Indonesian Journal of Sharia and Law,0.815,inti,otomatis,30
+S5407050160,al Hairy | Journal of Islamic Law,0.815,inti,otomatis,19
+S7407078883,Buletin Hukum Ekonomi Syariah,0.815,inti,otomatis,38
+S7407081519,Al-Muamalat: Journal of Islamic Economics Law,0.815,inti,otomatis,98
 S4210176750,JURNAL RECTUM: Tinjauan Yuridis Penanganan Tindak Pidana,0.814,inti,otomatis,597
+S5407044789,USRATY: Journal of Islamic Family Law,0.814,inti,otomatis,58
 S5407054775,"Journal of Legal, Political, and Humanistic Inquiry",0.814,inti,otomatis,151
 S7407080139,JURNAL KLIENDI LAW,0.814,inti,otomatis,21
 S5407052615,JUDICATUM: Jurnal Dimensi Catra Hukum,0.813,inti,otomatis,39
@@ -742,45 +916,67 @@ S4210209935,Citra Justicia: Majalah Hukum dan Dinamika Masyarakat,0.812,inti,oto
 S4306516948,Jurnal NESTOR Magister Hukum,0.812,inti,otomatis,398
 S4387284259,JURNAL HUKUM POLITIK DAN ILMU SOSIAL,0.812,inti,otomatis,462
 S4387284523,Jurnal Sarak Mangato Adat Mamakai,0.812,inti,otomatis,16
+S4210220120,Iqtishaduna: Jurnal Ilmiah Mahasiswa Hukum Ekonomi Syari'ah,0.811,inti,otomatis,959
 S4387280661,Borobudur Law Review,0.811,inti,otomatis,49
+S4394736417,Al Ushuliy: Jurnal Mahasiswa Syariah dan Hukum,0.811,inti,otomatis,60
+S4394736605,Posita: Jurnal Hukum Keluarga Islam,0.811,inti,otomatis,36
 S4404677289,Domus Legalis Cogitatio,0.811,inti,otomatis,42
+S5407050588,Aghnina: Jurnal Hukum Ekonomi Syari'ah,0.811,inti,otomatis,30
 S5407045300,Artemis Law Journal,0.81,inti,otomatis,150
+S5407045622,Equality: Journal of Islamic Law (EJIL),0.81,inti,otomatis,66
 S4387287764,JKIH: Jurnal Kajian Ilmu Hukum,0.809,inti,otomatis,61
 S4404677247,Perkara : Jurnal Ilmu Hukum dan Politik,0.809,inti,otomatis,181
 S5407048329,Jurnal Hukum Statuta,0.809,inti,otomatis,69
 S5407053707,"Jurnal Sostekmas: Jurnal Ilmu Sosial, Teknologi, dan Pengabdian Masyarakat",0.809,inti,otomatis,49
+S7407080176,Journal of Islamic Family Law,0.809,inti,otomatis,30
 S4387278659,Audi Et AP: Jurnal Penelitian Hukum,0.808,inti,otomatis,103
+S4387283838,Al Hakam: The Indonesian Journal of Islamic Family Law and Gender Issues,0.808,inti,otomatis,77
 S5407052870,Proceeding of the International Conference on Law and Human Rights,0.808,keluar,otomatis,47
 S7407078444,JURNAL HUKUM PROYURIS,0.808,inti,otomatis,40
 S7407080315,Hasanuddin Civil and Bussiness Law Review,0.808,inti,otomatis,25
 S4210197230,Global Legal Review,0.807,inti,otomatis,59
 S4210231642,Journal of Morality and Legal Culture,0.807,inti,otomatis,19
+S4387292353,Qonuni: Jurnal Hukum dan Pengkajian Islam,0.807,inti,otomatis,65
 S4404673906,Jurnal Hukum In Concreto,0.807,inti,otomatis,75
+S5407040849,Ghaly Journal of Islamic Economic Law,0.807,inti,otomatis,62
+S5407056054,Walisongo Journal of Sharia Economic Law,0.807,inti,otomatis,19
 S7407080743,Jurnal Hukum Perdata dan Bisnis,0.807,inti,otomatis,19
 S4210208994,Al-Ishlah: Jurnal Ilmiah Hukum,0.806,inti,otomatis,126
+S4210236665,Al-Watsiqah: Jurnal Hukum Ekonomi Syari'ah,0.806,inti,otomatis,12
 S4210238380,Varia Justicia,0.806,inti,otomatis,120
 S4387288550,Peradaban Journal of Law and Society,0.806,inti,otomatis,56
 S5407052500,LONTAR MERAH,0.806,inti,otomatis,120
+S7407080521,Litaskunu : Jurnal Hukum Keluarga Islam,0.806,inti,otomatis,24
 S7407080527,Virtue Jurisprudence,0.806,inti,otomatis,12
 S7407080063,Indonesian Research Journal in Legal Studies,0.803,inti,otomatis,22
 S4210226448,Jurnal Hukum dan Keadilan MEDIASI,0.802,inti,otomatis,52
 S4387291139,Mahadi: Indonesia Journal of Law,0.802,inti,otomatis,90
+S5407054920,Jurnal Syariah Hukum dan Ekonomi Islam,0.802,inti,otomatis,43
 S4404673506,Cessie : Jurnal Ilmiah Hukum,0.801,inti,otomatis,57
 S4210171906,Prophetic Law Review,0.8,inti,otomatis,90
+S4210206784,Prosiding Hukum Ekonomi Syariah,0.8,keluar,otomatis,537
+S4387285950,AHKAM,0.8,inti,otomatis,590
 S4404674499,Milthree Law Journal,0.8,inti,otomatis,27
+S5407040680,Al-Qawaid: Journal of Islamic Family Law,0.8,inti,otomatis,21
 S5407046527,Progressive Law and Society,0.8,inti,otomatis,10
+S4210201071,Al-Manhaj: Journal of Indonesian Islamic Family Law,0.799,inti,otomatis,72
 S4387282581,Justicia Journal,0.799,inti,otomatis,121
+S4389157974,Al-Ittihad: Jurnal Pemikiran dan Hukum Islam,0.799,inti,otomatis,120
+S4210193751,SAMARAH: Jurnal Hukum Keluarga dan Hukum Islam,0.798,inti,otomatis,472
 S4387278694,Jurnal Hukum Ius Publicum,0.798,inti,otomatis,76
 S4387291509,Jurnal Studia Legalia,0.798,inti,otomatis,125
 S4387282498,Jurnal Magister Ilmu Hukum,0.797,inti,otomatis,90
+S4387283787,AL HUKMU: Journal of Islamic Law and Economics,0.797,inti,otomatis,69
 S4387291290,At-Tanwir Law Review,0.797,inti,otomatis,99
 S5407051235,Jurnal To Ciung: Jurnal Ilmu Hukum,0.797,inti,otomatis,61
 S7407062444,PATRIOT,0.797,inti,otomatis,21
 S4210180644,KERTHA WICAKSANA,0.796,inti,otomatis,148
 S7407080070,SETARA: Jurnal Hukum,0.796,inti,otomatis,55
+S4210181728,Al-Huquq: Journal of Indonesian Islamic Economic Law,0.795,inti,otomatis,64
+S4210195698,JURNAL HUKUM EKONOMI SYARIAH,0.795,inti,otomatis,77
 S4387282211,Jurnal Pahlawan,0.795,inti,otomatis,91
 S4387292170,"YUDHISTIRA: Jurnal Yurisprudensi, Hukum dan Peradilan",0.795,inti,otomatis,127
-S5407054621,Nusantara Journal Law and Islamic Law,0.795,inti,otomatis,27
+S4404677579,As-Sakinah Journal of Islamic Family Law,0.795,inti,otomatis,27
 S7407079540,UNISAN LAW REVIEW,0.795,inti,otomatis,27
 S4210231460,Justisi Jurnal Ilmu Hukum,0.794,inti,otomatis,87
 S4387281172,Jurnal Rechten: Riset Hukum dan Hak Asasi Manusia,0.794,inti,otomatis,110
@@ -793,15 +989,21 @@ S5407045510,Journal of Global Legal Review,0.792,inti,otomatis,37
 S7407081221,Jurnal Hukum Tata Negara dan Konstitusi,0.792,inti,otomatis,16
 S4210206580,INICIO LEGIS,0.791,inti,otomatis,65
 S5407053111,Sosiora,0.791,inti,otomatis,31
+S4387290132,SYARIAH: Journal of Islamic Law,0.79,inti,otomatis,67
+S4387292631,"Al-Arfa: Journal of Sharia, Islamic Economics and Law",0.79,inti,otomatis,45
 S4404677075,Decisio: Law Journal,0.79,inti,otomatis,46
+S2739402602,IJTIHAD: Jurnal Wacana Hukum Islam dan Kemanusiaan,0.789,inti,otomatis,246
+S4210228940,Al-Mujtahid: Journal of Islamic Family Law,0.789,inti,otomatis,68
 S4210217190,Logika: Journal of Multidisciplinary Studies,0.788,inti,otomatis,132
 S4387285398,"SEIKAT: Jurnal Ilmu Sosial, Politik dan Hukum",0.788,inti,otomatis,617
 S4387286214,As-Siyasi: Journal of Constitutional Law,0.788,inti,otomatis,110
+S4387289409,At-Ta'awun: Jurnal Mu'amalah dan Hukum Islam,0.788,inti,otomatis,33
 S7407078306,Jurnal Jurisprudentia,0.788,inti,otomatis,48
 S4210173144,VYAVAHARA DUTA,0.787,inti,otomatis,172
 S4210230439,Jurnal Suara Keadilan,0.787,inti,otomatis,145
 S4387284465,Journal Economic & Business Law Review,0.787,inti,otomatis,42
 S4210185611,Jurnal HAM,0.786,inti,otomatis,264
+S4210204405,Al-Tafaqquh: Journal of Islamic Law,0.786,inti,otomatis,165
 S4387282393,"Klausula (Jurnal Hukum Tata Negara, Hukum Adminitrasi, Pidana Dan Perdata)",0.786,inti,otomatis,51
 S4387289345,Jurnal Hukum dan Sosial Politik,0.786,inti,otomatis,290
 S5407048561,Juris Delict Journal,0.786,inti,otomatis,14
@@ -810,6 +1012,7 @@ S7407081348,JURIDISCH DENKEN,0.786,inti,otomatis,14
 S7407081436,JUKAHU: Jurnal Kajian Hukum,0.786,inti,otomatis,14
 S4210196043,Khazanah Hukum,0.785,inti,otomatis,150
 S7407079957,Journal of Interdisciplinary Legal Perspectives,0.785,inti,otomatis,23
+S4210212967,ADHKI: Journal of Islamic Family Law,0.784,inti,otomatis,86
 S4387291866,Jurnal Ilmiah Kutei,0.784,inti,otomatis,90
 S4210235209,Diponegoro Law Review,0.783,inti,otomatis,212
 S4220651600,JIPRO: Journal of Intellectual Property,0.783,inti,otomatis,84
@@ -818,22 +1021,33 @@ S5407052982,Jurnal Hukum Berkeadaban,0.783,inti,otomatis,24
 S7407058100,Barelang Journal of Legal Studies,0.783,inti,otomatis,31
 S7407058704,NOLAN - Noblesse Oblige Law Journal,0.783,inti,otomatis,20
 S7407078718,Paulus Legal Research,0.783,inti,otomatis,24
+S4210185865,Al-Iktisab: Journal of Islamic Economic Law,0.782,inti,otomatis,89
 S4210234073,Sultra Research of Law,0.782,inti,otomatis,33
+S4387281211,Falah Journal of Sharia Economic Law,0.781,inti,otomatis,46
 S7407078315,Perfecto: Jurnal Ilmu Hukum,0.781,inti,otomatis,40
+S7407079833,At-Tafakur: Jurnal Ilmu Syari'ah dan Hukum,0.781,inti,otomatis,24
+S4210200999,Shar-E: Jurnal Kajian Ekonomi Hukum Syariah,0.78,inti,otomatis,86
+S4404677458,Mu’amalah: Jurnal Hukum Ekonomi Syariah,0.78,inti,otomatis,71
 S5407035432,Focus Journal Law Review,0.78,inti,otomatis,44
+S5407039562,Parewa Saraq: Journal of Islamic Law and Fatwa Review,0.779,inti,otomatis,68
 S7407079042,Sangia Nibandera Law Research,0.779,inti,otomatis,33
 S4210215032,Hukum Bisnis dan Administrasi Negara,0.778,inti,otomatis,12
 S4210236058,Jurnal Selat,0.778,inti,otomatis,125
 S4387282793,Jurnal Hukum dan Etika Kesehatan,0.778,inti,otomatis,76
 S4387286617,Jurnal Yustitia,0.778,inti,otomatis,132
 S4387280722,JATIJAJAR LAW REVIEW,0.777,inti,otomatis,44
-S7407079885,LENSA HUKUM: Journal of Islamic Law,0.777,inti,otomatis,36
+S4387289819,ASASI: Journal of Islamic Family Law,0.777,inti,otomatis,42
 S7407078240,Jentera: Jurnal Hukum,0.776,inti,otomatis,42
 S4387284903,JIHAD: Jurnal Ilmu Hukum dan Administrasi,0.775,inti,otomatis,482
+S5407052147,Al-Faruq: Jurnal Hukum Ekonomi Syariah dan Hukum Islam,0.775,inti,otomatis,40
+S7407078791,BAITI JANNATI: Jurnal Hukum Keluarga Islam,0.775,inti,otomatis,34
 S7407081105,Jurnal Ilmu Hukum Indonesia,0.775,inti,otomatis,29
-S4404660897,Al-Qanun: Jurnal Kajian Sosial dan Hukum Islam,0.774,inti,otomatis,75
+S7407055566,Syariah: Jurnal Hukum Keluarga Islam,0.774,inti,otomatis,28
+S4404660685,Mu'asyarah: Jurnal Kajian Hukum Keluarga Islam,0.773,inti,otomatis,25
 S5407050440,SHARE Journal,0.773,inti,otomatis,22
 S5407052972,Siyasah Dusturiyah: State Law Review,0.773,inti,otomatis,57
+S4210205794,Al-Ahwal: Jurnal Hukum Keluarga Islam,0.771,inti,otomatis,242
+S4210213897,Ulumul Syar'i: Jurnal Ilmu-Ilmu Hukum dan Syariah,0.771,inti,otomatis,53
 S4394736567,Lex Prospicit,0.771,inti,otomatis,32
 S4404662397,Jurnal Hukum Bisnis,0.771,inti,otomatis,16
 S4404675582,Legal Studies Journal,0.771,inti,otomatis,45
@@ -843,8 +1057,11 @@ S4404676898,"Jembatan Hukum : Kajian ilmu Hukum, Sosial dan Administrasi Negara"
 S4210236460,Indonesia Journal of Business Law,0.769,inti,otomatis,75
 S4404674264,Journal of Private and Commercial Law,0.769,inti,otomatis,32
 S5407052566,Sriwijaya Crimen and Legal Studies,0.769,inti,otomatis,35
+S5407055862,Journal of Islamic Law and Wisdom,0.769,inti,otomatis,27
+S4210171294,MASLAHAH (Jurnal Hukum Islam dan Perbankan Syariah),0.768,inti,otomatis,141
 S4210238396,Constitutionale,0.768,inti,otomatis,80
 S4387286357,Jurnal Kajian Konstitusi,0.767,inti,otomatis,58
+S4404664763,Jurnal Mahasiswa Hukum Islam,0.767,inti,otomatis,10
 S5407050041,SIMPUL: Jurnal Ilmu Politik dan Hukum,0.767,inti,otomatis,36
 S7407063471,Journal Justice Idea,0.767,inti,otomatis,10
 S4210174499,Negara dan Keadilan,0.766,inti,otomatis,51
@@ -856,12 +1073,15 @@ S4387289593,Strata Law Review,0.763,inti,otomatis,46
 S4394736280,Journal of Political And Legal Sovereignty,0.763,inti,otomatis,81
 S4404664801,Ex-Officio Law Review,0.763,inti,otomatis,51
 S7407076746,VOICE JUSTISIA : Jurnal Hukum dan Keadilan,0.763,inti,otomatis,73
+S7407077736,Ats-Tsarwah: Jurnal Hukum Ekonomi Islam,0.763,inti,otomatis,55
 S4210206729,Jurnal Ilmiah Kebijakan Hukum,0.762,inti,otomatis,274
+S4210206535,Ulul Albab: Jurnal Studi dan Penelitian Hukum Islam,0.761,inti,otomatis,134
 S4387280799,UNISKA LAW REVIEW,0.761,inti,otomatis,25
 S5407040736,JOURNAL IURIS SCIENTIA,0.761,inti,otomatis,36
 S5407050692,Siber Nusantara of Law and Politic Review,0.761,inti,otomatis,44
 S4210187889,"JURNAL HUKUM, POLITIK DAN KEKUASAAN",0.76,inti,otomatis,66
 S4210240383,Jurnal Hukum Lingkungan Indonesia,0.76,inti,otomatis,140
+S4404674948,Ahlika: Jurnal Hukum Keluarga dan Hukum Islam,0.76,inti,otomatis,26
 S4210167782,BESTUUR,0.759,inti,otomatis,94
 S4387286456,Jurnal Ilmu Hukum Kanturuna Wolio,0.759,inti,otomatis,62
 S4404660581,Themis : Jurnal Ilmu Hukum,0.759,inti,otomatis,35
@@ -872,88 +1092,114 @@ S4210236721,Bina Hukum Lingkungan,0.757,inti,otomatis,214
 S4387279480,JHP17 (Jurnal Hasil Penelitian),0.757,inti,otomatis,37
 S4404663266,Constituo : Journal of State and Political Law Research,0.757,inti,otomatis,110
 S4404664783,Indonesian Journal of Law and Justice.,0.756,inti,otomatis,29
+S4404668892,Iqtishod: Jurnal Pemikiran dan Hukum Ekonomi Syariah,0.756,inti,otomatis,115
 S5407043725,Uniku Law Review,0.755,inti,otomatis,20
 S5407052472,Journal Legal Dialectics,0.755,inti,otomatis,42
+S4210207197,Familia: Jurnal Hukum Keluarga,0.754,inti,otomatis,82
 S4387292029,Transnational Business Law Journal,0.754,inti,otomatis,52
 S5407039450,"Public Sphere: Jurnal Sosial Politik, Pemerintahan dan Hukum",0.754,inti,otomatis,169
 S5407050136,Lex Mercatoria,0.754,inti,otomatis,22
+S5407044614,Qanuni: Journal of Indonesian Islamic Family Law,0.753,inti,otomatis,31
+S5407046640,QISTH: Jurnal Studi dan Penelitian Hukum Islam,0.753,inti,otomatis,29
 S7407067338,Al-Balad: Journal of Constitutional Law,0.753,inti,otomatis,175
 S7407078103,"Dialog Legal: Jurnal Syariah, Jurisprudensi dan Tata Negara",0.753,inti,otomatis,59
 S4210176126,Jurnal Hukum dan Bisnis (Selisik),0.752,inti,otomatis,51
 S4210231775,JURNAL HUKUM KESEHATAN INDONESIA,0.752,inti,otomatis,62
 S4387288907,Damhil Law Journal,0.752,inti,otomatis,57
 S5407045628,"Demokrasi: Jurnal Riset Ilmu Hukum, Sosial dan Politik",0.752,inti,otomatis,220
+S7407075654,Jurnal Mahasiswa Fakultas Syariah dan Hukum UIN Suska Riau,0.752,inti,otomatis,197
 S4210218534,E-JURNAL THE SPIRIT OF LAW,0.75,inti,otomatis,12
+S4390648396,Indonesian Journal of Islamic Economic Law,0.75,inti,otomatis,35
 S5407048381,al-Battar: Jurnal Pamungkas Hukum,0.75,inti,otomatis,84
 S5407050132,Jurnal Paradoks Hukum,0.75,inti,otomatis,16
+S4210227345,KASBANA: Jurnal Hukum Ekonomi Syariah,0.749,inti,otomatis,89
 S4210173605,NEGREI: Academic Journal of Law and Governance,0.748,inti,otomatis,78
 S4210200702,Indonesian Law Journal,0.748,inti,otomatis,103
 S4387282724,El-Dusturie,0.748,inti,otomatis,62
 S5407028999,Jurnal Saniri,0.748,inti,otomatis,57
-S4210211853,Al-Adalah: Jurnal Hukum dan Politik Islam,0.746,inti,otomatis,147
+S4404662134,Journal of Sharia Economic Law,0.746,inti,otomatis,74
 S5406977741,Qanuniya: Jurnal Ilmu Hukum,0.746,inti,otomatis,26
 S5407045770,Journal of Law and Humanity Studies,0.746,inti,otomatis,25
 S4387281680,Jotika Research in Business Law,0.745,inti,otomatis,41
+S4387997591,Jurnal Hukum Ekonomi Syariah (JHESY),0.745,inti,otomatis,163
 S4387997847,Legislatif,0.745,inti,otomatis,98
 S5407050216,Dame Journal of Law,0.745,inti,otomatis,18
-S4210210601,AL-MANHAJ: Jurnal Hukum dan Pranata Sosial Islam,0.744,inti,otomatis,475
 S5407056382,Journal of Multidisciplinary Law Studies,0.744,inti,otomatis,18
 S5407052558,"Cendekia: Jurnal Hukum, Sosial dan Humaniora",0.743,inti,otomatis,129
 S4387282357,Khatulistiwa Law Review,0.742,inti,otomatis,50
+S4210209258,AL - BAY': Jurnal Hukum Ekonomi Syariah,0.741,inti,otomatis,55
 S7407081491,Journal of Law and Justice,0.741,inti,otomatis,22
 S4387281345,Constitutional Law Society,0.74,inti,otomatis,101
 S4387997798,Communale Journal,0.74,inti,otomatis,55
 S4394736328,Proceeding Legal Symposium,0.74,keluar,otomatis,61
 S7407079547,Restorative Journal,0.74,inti,otomatis,27
+S4387282580,"Jurnal Al-Kharaj: Studi Ekonomi Syariah, Muamalah, dan Hukum Ekonomi",0.739,inti,otomatis,77
+S4387287615,Staatsrecht: Jurnal Hukum Kenegaraan dan Politik Islam,0.739,inti,otomatis,96
 S4210225085,FOCUS,0.738,inti,otomatis,208
 S4387997581,Birokrasi: JURNAL ILMU HUKUM DAN TATA NEGARA,0.738,inti,otomatis,308
 S5407040911,Jurnal Greenation Sosial dan Politik,0.738,inti,otomatis,225
 S5407054817,ELQONUN: Jurnal Hukum Ketatanegaraan,0.738,inti,otomatis,44
-S4210179401,Al-Risalah Jurnal Ilmu Syariah dan Hukum,0.737,inti,otomatis,488
 S4210183587,Jurnal Pengabdian Hukum Indonesia (Indonesian Journal of Legal Community Engagement) JPHI,0.737,inti,otomatis,135
 S5407045626,"Terang: Jurnal Kajian Ilmu Sosial, Politik dan Hukum",0.737,inti,otomatis,219
 S4210178241,Papua Law Journal,0.736,inti,otomatis,45
 S5407050200,Indonesian Journal of Labour Law and Industrial Relations,0.736,inti,otomatis,24
 S4210201192,AL WASATH Jurnal Ilmu Hukum,0.735,inti,otomatis,74
 S4387285983,Limbago: Journal of Constitutional Law,0.735,inti,otomatis,182
+S7407053659,FIQHUL HADITS: Jurnal Kajian Hadits dan Hukum Islam,0.735,inti,otomatis,39
+S4210216883,INKLUSIF (JURNAL PENGKAJIAN PENELITIAN EKONOMI DAN HUKUM ISLAM),0.734,inti,otomatis,148
 S4387285097,Rampai Jurnal Hukum (RJH),0.734,inti,otomatis,38
 S4210178712,Administrative and Environmental Law Review,0.733,inti,otomatis,86
 S4210208940,SOEPRA,0.733,inti,otomatis,243
+S4210236656,Jurnal Kajian Hukum Islam,0.733,inti,otomatis,26
 S4404669135,Invention: Journal of Intellectual Property Law,0.733,inti,otomatis,16
-S5407050726,ISLAMIC LAW AND LOCAL WISDOM,0.733,inti,otomatis,10
+S5407049917,Journal of Islamic Family Law,0.733,inti,otomatis,10
+S7407055793,Al-Fiqh: Journal of Contemporary Islamic Law,0.733,inti,otomatis,20
 S4210230115,"INTERDISCIPLINARY JOURNAL ON LAW, SOCIAL SCIENCES AND HUMANITIES",0.732,inti,otomatis,65
+S4210169268,al-Daulah Jurnal Hukum dan Perundangan Islam,0.731,inti,otomatis,195
+S4210224333,JURNAL HUKUM EKONOMI SYARIAH,0.731,inti,otomatis,132
 S4387280646,Mendapo: Journal of Administrative Law,0.731,inti,otomatis,120
 S4394736592,Journal of Sharia and Legal Science,0.731,inti,otomatis,103
 S5407052047,Rule of Law Studies Journal,0.73,inti,otomatis,30
+S7407063232,Usrotuna: Journal of Islamic Family Law,0.73,inti,otomatis,25
+S4210206726,Al-Mustashfa: Jurnal Penelitian Hukum Ekonomi Syariah,0.729,inti,otomatis,267
 S4387280081,Jurnal Dedikasi Hukum,0.729,inti,otomatis,144
-S5407045631,Edulaw: Journal of Islamic Law and Jurisprudance,0.728,inti,otomatis,56
+S4404669679,Journal of Islamic Law and Legal Studies,0.729,inti,otomatis,25
 S4389158043,"AL-DALIL: Jurnal Ilmu Sosial, Politik, dan Hukum",0.727,inti,otomatis,75
 S4404669719,Constitutional Law Review,0.726,inti,otomatis,40
+S5407050412,Tasfiyah: Journal of Islamic Law and Sharia Economics,0.726,inti,otomatis,22
 S5407035496,Grondwet Jurnal Hukum Tata Negara dan Hukum Administrasi Negara,0.725,inti,otomatis,53
 S5407048359,Widya Gama Law Review,0.725,inti,otomatis,41
 S4210199136,rechtenstudent,0.724,inti,otomatis,176
 S4210223522,Jurnal Pacta Sunt Servanda,0.723,inti,otomatis,68
 S4387283285,Jurnal De Jure Muhammadiyah Cirebon,0.723,inti,otomatis,69
 S4387292595,Jurnal Konstitusi dan Demokrasi,0.723,inti,otomatis,56
+S5407048361,TADHKIRAH: Jurnal Terapan Hukum Islam dan Kajian Filsafat Syariah,0.723,inti,otomatis,78
 S7407079238,Indonesian Journal of Agrarian Law,0.722,inti,otomatis,86
 S4387997911,Ultimate Journal of Legal Studies,0.721,inti,otomatis,23
 S4387280522,International Journal Reglement & Society (IJRS,0.72,inti,otomatis,58
 S5407045359,EL-SIYASA: JOURNAL OF CONSTITUTIONAL LAW,0.72,inti,otomatis,17
 S7407078426,LEX SOCIETAS: Journal of Law and Public Administration,0.72,inti,otomatis,41
+S4210178291,Politica: Jurnal Hukum Tata Negara dan Politik Islam,0.719,inti,otomatis,146
 S4387287548,Jurnal Discretie,0.719,inti,otomatis,72
+S7407078728,JURNAL BURHANI: Kajian Penelitian Hukum dan Muamalah,0.719,inti,otomatis,19
 S4387283539,Datuk Sulaiman Law Review (DaLRev),0.718,inti,otomatis,52
 S7407058213,"LAW & PASS: International Journal of Law, Public Administration and Social Studies",0.718,inti,otomatis,80
 S7407064698,Jurnal Terekam Jejak,0.718,inti,otomatis,90
 S4210184514,International Journal of Law Society Services,0.717,inti,otomatis,54
 S4210208560,Jurnal Locus Delicti,0.717,inti,otomatis,69
 S5407052788,Truth de Journal,0.717,inti,otomatis,26
+S5407053073,International Journal of Sharia and Law,0.717,inti,otomatis,20
 S5407053934,Ethos and Pragmatic Law Review,0.717,inti,otomatis,36
+S4387279346,Journal of Islamic Law,0.716,inti,otomatis,101
 S4387290658,Legacy: Jurnal Hukum dan Perundang-Undangan,0.716,inti,otomatis,36
+S4387290794,Al-fiqh,0.716,inti,otomatis,90
 S4210182211,Jurnal Ilmiah METADATA,0.715,inti,otomatis,501
+S4386621886,Al-'Aqdu: Journal of Islamic Economics Law,0.715,inti,otomatis,60
 S5407050069,Indonesian Cyber Law Review,0.714,inti,otomatis,21
 S4404662048,Federalisme: Jurnal Kajian Hukum dan Ilmu Komunikasi,0.713,inti,otomatis,141
-S4387287615,Staatsrecht: Jurnal Hukum Kenegaraan dan Politik Islam,0.712,inti,otomatis,96
+S7407077263,JSHI: Jurnal Syariah Hukum Islam,0.713,inti,otomatis,60
 S7407056989,Jurnal Hukum Perjuangan,0.712,inti,otomatis,44
+S5407041269,Al-Usariyah: Jurnal Hukum Keluarga Islam,0.711,inti,otomatis,85
 S5407050575,Law & Social Justice Journal,0.711,inti,otomatis,15
 S5407052573,Legal Empowerment: Jurnal Pengabdian Hukum,0.711,inti,otomatis,40
 S5407041771,Journal of Law and Administrative Science,0.71,inti,otomatis,48
@@ -964,111 +1210,124 @@ S4387289869,ADIL Indonesia Journal,0.708,inti,otomatis,45
 S7407057274,UIN Law Review: Jurnal Hukum dan Hak Asasi Manusia,0.708,inti,otomatis,18
 S4210215242,Belom Bahadat,0.707,inti,otomatis,78
 S5407053810,Public Goods and Public Sector Policy,0.706,inti,otomatis,18
+S4387291816,Jurnal Marital: Kajian Hukum Keluarga Islam,0.705,inti,otomatis,44
 S4387292099,Sosio Yustisia: Jurnal Hukum dan Perubahan Sosial,0.704,inti,otomatis,84
 S5407050177,Justice Amnesty Law and Undoing Journal,0.703,inti,otomatis,76
 S5407051298,JALAKOTEK Journal of Accounting Law Communication and Technology,0.703,inti,otomatis,266
+S4220650886,J-Alif: Jurnal Penelitian Hukum Ekonomi Syariah dan Budaya Islam,0.702,inti,otomatis,133
+S4404533570,Al-Mashadir : Jurnal Ilmu Hukum dan Ekonomi Islam,0.702,inti,otomatis,35
 S5407049852,RESPONSIVE LAW JOURNAL,0.702,inti,otomatis,20
 S4387283662,Constitution Journal,0.701,inti,otomatis,51
 S7407064801,Equality: Law and Social,0.701,inti,otomatis,56
 S4210204535,International Journal of Law and Public Policy (IJLAPP),0.7,inti,otomatis,74
 S7407097605,Journal of Law and Digital Civilization,0.7,inti,otomatis,10
-S4387280423,"JURNAL RISET RUMPUN ILMU SOSIAL, POLITIK DAN HUMANIORA",0.699,inti,otomatis,669
-S4404669695,Abdurrauf Law and Sharia,0.699,inti,otomatis,39
+S4387280423,"JURNAL RISET RUMPUN ILMU SOSIAL, POLITIK DAN HUMANIORA",0.699,terkait,otomatis,669
 S4210171012,Journal of Indonesian Adat Law (JIAL),0.698,inti,otomatis,33
 S4210199113,Pattimura Law Journal,0.698,inti,otomatis,32
 S4387280346,Synotic Law: Jurnal Ilmu Hukum,0.698,inti,otomatis,15
 S4387284919,JIL: Journal of Indonesian Law,0.698,inti,otomatis,51
+S7407063198,Saqifah: Jurnal Hukum Ekonomi Syariah,0.698,inti,otomatis,32
 S4387997422,Ex Aequo Et Bono Journal Of Law,0.697,inti,otomatis,43
+S4220651089,Maliyah: Jurnal Hukum Bisnis Islam,0.696,inti,otomatis,89
+S5407026842,AL-BAYAN: JURNAL HUKUM DAN EKONOMI ISLAM,0.696,inti,otomatis,72
 S4210176762,AIWADTHU: Jurnal Pengabdian Hukum,0.695,inti,otomatis,118
 S5407040628,SULTAN ADAM: Jurnal Hukum dan Sosial,0.693,inti,otomatis,310
 S4210206620,STAATSRECHT: Indonesian Constitutional Law Journal,0.692,inti,otomatis,62
 S5407056171,"Global Journal of Law, AI & Ethics",0.692,inti,otomatis,16
-S7407108015,Indonesian Journal of Social Sciences and Humanities,0.692,inti,otomatis,19
-S4210214370,"Journal of Law, Society, and Islamic Civilization/Parental: Jurnal Hukum dan Budidaya",0.69,inti,otomatis,77
+S7407108015,Indonesian Journal of Social Sciences and Humanities,0.692,terkait,otomatis,19
+S4210186561,AL IQTISHADIYAH JURNAL EKONOMI SYARIAH DAN HUKUM EKONOMI SYARIAH,0.69,inti,otomatis,119
 S7407081235,Leuser: Jurnal Hukum Nusantara,0.69,inti,otomatis,14
+S7407055712,Santara: Journal of Islamic Law and Humanity,0.689,inti,otomatis,15
 S4387281285,Scientium Law Review (SLR),0.688,inti,otomatis,16
 S4389158065,"Mandub: Jurnal Politik, Sosial, Hukum dan Humaniora",0.685,inti,otomatis,368
 S4210181862,Indonesian Journal of Law and Policy Studies,0.684,inti,otomatis,21
 S5407047973,International Journal of Sustainable Law,0.682,inti,otomatis,28
 S4387279293,Jurnal Asosiasi Pengajar Hukum Tata Negara Hukum Administrasi Negara (JAPHTN-HAN),0.681,inti,otomatis,68
 S4387281582,Indonesian Journal of Environmental Law and Sustainable Development,0.681,inti,otomatis,65
-S5407039250,As-Siyadah,0.681,inti,otomatis,53
-S4387284423,Hakamain: Journal of Sharia and Law Studies,0.68,inti,otomatis,118
+S5407039250,As-Siyadah,0.681,terkait,otomatis,53
 S7407076902,Hukmuna: Journal of Law and Policy,0.678,inti,otomatis,80
-S4210207218,Journal of Indonesian Comparative of Syari'ah Law,0.677,inti,otomatis,160
 S4387291133,JLEB Journal of Law Education and Business,0.677,inti,otomatis,579
-S4387287756,TARUNALAW Journal of Law and Syariah,0.676,inti,otomatis,82
-S4210231635,Jurnal Al-Ahkam: Jurnal Hukum Pidana Islam,0.673,inti,otomatis,108
+S5407003184,Islamic Law: Jurnal Siyasah,0.677,inti,otomatis,63
+S4387289100,MIZANUNA: Jurnal Hukum Ekonomi Syariah,0.673,inti,otomatis,46
 S4210207415,Administrative Law & Governance Journal,0.67,inti,otomatis,175
+S4390296829,Jurnal Hukum Ekonomi Syariah: AICONOMIA,0.669,inti,otomatis,56
+S4210208763,Invest Journal of Sharia & Economic Law,0.667,inti,otomatis,79
 S4210240053,Balobe Law Journal,0.667,inti,otomatis,69
 S4387997621,Eksekusi: Jurnal Ilmu Hukum dan Administrasi Negara,0.667,inti,otomatis,369
 S4394735990,Contemporary Issues on Interfaith Law and Society,0.667,inti,otomatis,61
-S5406977366,JURNAL ANTI KORUPSI,0.667,inti,otomatis,32
+S5406977366,JURNAL ANTI KORUPSI,0.667,terkait,otomatis,32
+S5407038796,AL-BALAD: Jurnal Hukum Tata Negara dan Politik Islam,0.667,inti,otomatis,54
+S5407044388,Fakta: Forum Aktual Ahwal Al-Syakhsiyah,0.667,terkait,otomatis,20
 S5407048473,Jurnal Ilmu Hukum,0.667,inti,otomatis,20
 S7407068143,Prosiding Seminar Nasional Program Doktor Ilmu Hukum,0.667,keluar,otomatis,121
 S7407077440,Jurnal Restorasi : Hukum dan Politik,0.667,inti,otomatis,61
 S7407080903,JIMLY LEGAL YUSTISIA JOURNAL,0.667,inti,otomatis,15
 S7407097615,Jurnal Hukum Siber dan Regulasi Teknologi,0.667,inti,otomatis,13
 S7407066081,"Kultura: Jurnal Ilmu Hukum, Sosial, dan Humaniora",0.663,inti,otomatis,715
-S5407009359,Journal of Islamic Business Law,0.662,inti,otomatis,425
+S7407079537,El-Sahm: Jurnal Hukum Ekonomi Syariah,0.663,inti,otomatis,29
 S7407078971,Khairun Journal of Advocacy And Legal Services,0.662,inti,otomatis,33
-S7407080066,IMPARSIAL: Jurnal Pengabdian dan Pemberdayaan Masyarakat,0.662,inti,otomatis,31
-S4210227302,Ensiklopedia Sosial Review,0.66,inti,otomatis,221
+S7407080066,IMPARSIAL: Jurnal Pengabdian dan Pemberdayaan Masyarakat,0.662,terkait,otomatis,31
+S4210227302,Ensiklopedia Sosial Review,0.66,terkait,otomatis,221
+S4387282350,Milkiyah: Jurnal Hukum Ekonomi Syariah,0.657,inti,otomatis,55
 S4394736223,"ALADALAH: Jurnal Politik, Sosial, Hukum dan Humaniora",0.656,inti,otomatis,403
 S4387289213,Jurnal Restorasi Hukum,0.655,inti,otomatis,48
-S4210171206,Petita: Jurnal Kajian Ilmu Hukum dan Syariah,0.653,inti,otomatis,309
-S7407079267,Lex Sharia Pacta Sunt Servanda: Jurnal Hukum Islam dan Kebijakan,0.653,inti,otomatis,32
-S4404664085,Journal of Mujaddid Nusantara,0.651,inti,otomatis,55
+S4394736385,Sharia Oikonomia Law Journal,0.654,inti,otomatis,100
+S5407052886,Ushul Al-Hukm Jurnal Syariah dan Hukum Islam,0.652,inti,otomatis,26
+S4404664085,Journal of Mujaddid Nusantara,0.651,terkait,otomatis,55
 S4210210361,Student Journal of International Law,0.65,inti,otomatis,59
 S5407050731,Al-Qadha: Jurnal Hukum dan Syar'iah,0.649,inti,otomatis,19
 S4210213291,Journal of Law and Border Protection,0.647,inti,otomatis,145
 S5407052656,Nestor: Tanjungpura Journal of Law,0.646,inti,otomatis,36
-S7407079625,Jurnal Bhakti Adhyaksa,0.646,inti,otomatis,31
-S7407078818,JANUR:JURNAL PENGABDIAN MASYARAKAT,0.645,inti,otomatis,35
+S7407079625,Jurnal Bhakti Adhyaksa,0.646,terkait,otomatis,31
+S7407078818,JANUR:JURNAL PENGABDIAN MASYARAKAT,0.645,terkait,otomatis,35
+S4387282421,Al Itmamiy Jurnal Hukum Ekonomi Syariah (Muamalah),0.643,inti,otomatis,67
 S5407045674,"International Journal of Business, Law and Political Science",0.642,inti,otomatis,231
-S5407050147,Journal of Industrial Relations Studies,0.642,inti,otomatis,40
-S4210191928,Gema Keadilan,0.64,inti,otomatis,151
+S5407050147,Journal of Industrial Relations Studies,0.642,terkait,otomatis,40
+S4210191928,Gema Keadilan,0.64,terkait,otomatis,151
 S4210237662,ISTINBATH: Jurnal Hukum,0.639,inti,otomatis,163
-S4387283519,Human Rights in the Global South (HRGS),0.639,inti,otomatis,46
+S4387283519,Human Rights in the Global South (HRGS),0.639,terkait,otomatis,46
 S4210210517,Borobudur Journal on Legal Services,0.638,inti,otomatis,91
-S4210239644,VETERAN SOCIETY JOURNAL,0.638,inti,otomatis,57
+S4210239644,VETERAN SOCIETY JOURNAL,0.638,terkait,otomatis,57
 S4389157695,Hutanasyah: Jurnal Hukum Tata Negara,0.638,inti,otomatis,51
-S4404670413,Beleid,0.638,inti,otomatis,39
-S4210178481,As-Syar i: Jurnal Bimbingan & Konseling Keluarga,0.637,inti,otomatis,863
+S4404670413,Beleid,0.638,terkait,otomatis,39
+S4210178481,As-Syar i: Jurnal Bimbingan & Konseling Keluarga,0.637,terkait,otomatis,863
 S4387292987,Siyasah Jurnal Hukum Tatanegara,0.637,inti,otomatis,59
 S7407167587,Al - Hakam Islamic Law & Contemporary Issues,0.635,inti,otomatis,30
-S4404662481,KADARKUM: Jurnal Pengabdian Kepada Masyarakat,0.634,inti,otomatis,138
+S4404662481,KADARKUM: Jurnal Pengabdian Kepada Masyarakat,0.634,terkait,otomatis,138
 S4387281584,Indonesian Journal of Pancasila and Global Constitutionalism,0.633,inti,otomatis,79
 S4387288784,JURNAL DARUSSALAM: Pemikiran Hukum Tata Negara dan Perbandingan Mazhab,0.633,inti,otomatis,91
+S5407050012,SALSABIL: Journal of Sharia and Economic Law,0.633,inti,otomatis,20
+S7407063677,Islamic Law and Contemporary Issues,0.633,inti,otomatis,10
 S7407081753,Decova Law Journal,0.633,inti,otomatis,10
+S7407121724,NORMA JUSTICIA: Jurnal Syariah dan Kajian Hukum,0.633,inti,otomatis,10
 S5407048507,Journal of Constitutional and Governance Studies,0.632,inti,otomatis,19
 S4210225465,ADLIYA: Jurnal Hukum dan Kemanusiaan,0.63,inti,otomatis,130
 S4210235246,RESAM Jurnal Hukum,0.63,inti,otomatis,31
-S4210179589,MAQASIDI: Jurnal Syariah dan Hukum,0.629,inti,otomatis,123
-S4394736064,Abdi Bhara,0.628,inti,otomatis,91
+S4394736064,Abdi Bhara,0.628,terkait,otomatis,91
 S5407041494,Mataram Journal of International Law,0.628,inti,otomatis,39
-S5407045827,Journal of Correctional Studies,0.628,inti,otomatis,30
-S4387289291,QONUN: Jurnal Hukum Islam dan Perundang-undangan,0.625,inti,otomatis,57
-S4390648506,NALAR: Journal Of Law and Sharia,0.625,inti,otomatis,38
+S5407045827,Journal of Correctional Studies,0.628,terkait,otomatis,30
 S4394736462,As-Shahifah: Journal of Constitutional Law and Governance,0.625,inti,otomatis,46
+S4220650848,At-Tasyri': Jurnal Hukum dan Ekonomi Syariah,0.62,inti,otomatis,88
 S5407047982,Journal of Legal Sustainability,0.619,inti,otomatis,111
 S5407050138,Jurnal Cendekia Hukum Indonesia,0.619,inti,otomatis,244
-S5407052795,CAUSALITY: Journal National Public Issues,0.619,inti,otomatis,51
+S5407052795,CAUSALITY: Journal National Public Issues,0.619,terkait,otomatis,51
 S7407082119,Justitia Nova,0.619,inti,otomatis,17
-S7407058099,Sang Sewagati Journal,0.618,inti,otomatis,28
-S5407045435,Indonesian Journal of Sharia and Law,0.617,inti,otomatis,30
-S7407067044,JURNAL PEMANDHU,0.616,inti,otomatis,209
+S7407058099,Sang Sewagati Journal,0.618,terkait,otomatis,28
+S7407067044,JURNAL PEMANDHU,0.616,terkait,otomatis,209
 S5407048536,Mavisha: Law and Society Journal,0.615,inti,otomatis,31
-S4210225039,International Journal of Global Community,0.614,inti,otomatis,165
+S7407057205,Journal of Islamic Law on Digital Economy and Business,0.615,inti,otomatis,26
+S4210225039,International Journal of Global Community,0.614,terkait,otomatis,165
 S4387291437,International Journal of Law and Society (IJLS),0.614,inti,otomatis,110
 S7407055923,Nusantara: Journal of Law Studies,0.612,inti,otomatis,132
 S4387283916,Muadalah: Jurnal Hukum,0.611,inti,otomatis,60
 S4210189812,Lampung Journal of International Law,0.61,inti,otomatis,83
 S7407068194,ALWAQFU: Jurnal Hukum Ekonomi dan Wakaf,0.61,inti,otomatis,109
-S7407078438,SAKINAH: Jurnal Hukum Keluarga Islam,0.607,inti,otomatis,45
+S5407034971,Proceeding of Annual Conference on Islamic Economy and Law,0.606,keluar,otomatis,119
+S5407048085,Journal of Islamic Economic and Law (JIEL),0.606,inti,otomatis,38
 S7407064016,YURISDIKSI: Jurnal Ilmu Hukum dan Humaniora,0.605,inti,otomatis,17
-S7407078046,PEPAKEM,0.605,inti,otomatis,46
-S7407062688,Ikrar: Jurnal Pengabdian Kepada Masyarakat,0.604,inti,otomatis,16
+S7407078046,PEPAKEM,0.605,terkait,otomatis,46
+S5407050434,Journal of Islamic Law and Humanitarian Studies,0.604,inti,otomatis,16
+S7407062688,Ikrar: Jurnal Pengabdian Kepada Masyarakat,0.604,terkait,otomatis,16
 S4210216820,"SUPREMASI: Jurnal Pemikiran, Penelitian Ilmu-ilmu Sosial, Hukum dan Pengajarannya",0.603,inti,otomatis,312
 S4404675190,Jurnal Pustaka Cendekia Hukum dan Ilmu Sosial,0.602,inti,otomatis,475
 S4387280599,Community Service Journal of Law,0.6,inti,otomatis,10
@@ -1081,10 +1340,12 @@ S7407080504,Ariyah: Jurnal Hukum Ekonomi Bisnis,0.594,inti,otomatis,24
 S4390963345,"Prosiding SNAPP: Sosial Humaniora, Pertanian, Kesehatan dan Teknologi",0.593,keluar,otomatis,61
 S7407058961,SIYASI: Jurnal Trias Politica,0.593,terkait,otomatis,57
 S4387285335,Verfassung: Jurnal Hukum Tata Negara,0.592,inti,otomatis,45
-S4387285513,Ma’mal: Jurnal Laboratorium Syariah dan Hukum,0.592,inti,otomatis,167
 S4404663210,Al-Zayn : Jurnal Ilmu Sosial & Hukum,0.592,inti,otomatis,247
+S4210187909,Adzkiya: Jurnal Hukum dan Ekonomi Syariah,0.591,inti,otomatis,135
 S4404677254,"Al-Bahts: Jurnal Ilmu Sosial, Politik, dah Hukum",0.591,inti,otomatis,49
+S4387282518,I-BEST: Islamic Banking & Economic Law Studies,0.59,inti,otomatis,45
 S4210192965,Journal of Transcendental Law,0.589,inti,otomatis,66
+S7407079040,UQUDUNA: Jurnal Hukum dan Ekonomi Syariah,0.589,inti,otomatis,32
 S4404533541,Lentera Ilmu,0.588,terkait,otomatis,51
 S7407079863,Jurnal Pengembangan Budaya Hukum,0.588,inti,otomatis,23
 S4210183078,Idea: Jurnal Humaniora,0.585,terkait,otomatis,138
@@ -1092,20 +1353,14 @@ S4394736145,QISTINA: Jurnal Multidisiplin Indonesia,0.585,terkait,otomatis,1003
 S5407050176,Justice Legislation and Crime Journal,0.585,terkait,otomatis,25
 S4404677145,Journal Law and Government,0.584,inti,otomatis,52
 S4210231545,"International Journal of Educational Review, Law And Social Sciences (IJERLAS)",0.583,inti,otomatis,1158
-S5407050424,Indonesian Journal of Law and Syariah,0.583,inti,otomatis,20
+S7407122531,Contemporary Fiqh Studies,0.583,inti,otomatis,12
 S5407052728,Almufi Jurnal Sosial dan Humaniora,0.58,terkait,otomatis,142
 S2737965860,Journal of Humanity,0.577,terkait,otomatis,88
 S4404669078,Justisia: Jurnal Ilmu Hukum,0.577,inti,otomatis,24
 S5407034656,Jurnal Diskresi,0.577,terkait,otomatis,161
 S4387284250,Manabia: Journal of Constitutional Law,0.576,inti,otomatis,72
-S4390296698,Mawaddah: Jurnal Hukum Keluarga Islam,0.576,inti,otomatis,11
-S4210235891,Jurnal Mahkamah: Kajian Ilmu Hukum Dan Hukum Islam,0.574,inti,otomatis,209
-S4210187802,Al-Qanun: Jurnal Pemikiran dan Pembaharuan Hukum Islam,0.573,inti,otomatis,137
 S4210183051,Multilingual,0.572,terkait,otomatis,446
 S4387285608,"Asas Wa Tandhim: Jurnal Hukum, Pendidikan Dan Sosial Keagamaan",0.572,inti,otomatis,146
-S4210190461,Al-IHKAM Jurnal Hukum Keluarga Jurusan Ahwal al-Syakhshiyyah Fakultas Syariah IAIN Mataram,0.569,inti,otomatis,219
-S4210209255,JISH: Jurnal Ilmu Syariah dan Hukum,0.568,inti,otomatis,61
-S4404664763,Jurnal Mahasiswa Hukum Islam,0.567,inti,otomatis,10
 S5407048225,Antmind Review: Journal of Sharia and Legal Ethics,0.567,inti,otomatis,20
 S5407053401,QAIMUDDIN: Journal of Constitutional Law Review,0.567,inti,otomatis,20
 S7407064598,Reciprocal: Interlegality Review,0.567,terkait,otomatis,10
@@ -1117,32 +1372,25 @@ S4210178854,Jurisprudensi Jurnal Ilmu Syariah Perundang-undangan Ekonomi Islam,0
 S5407050089,Jurnal Ad Dustur,0.562,terkait,otomatis,24
 S4389158199,Res Publica: Jurnal Hukum Kebijakan Publik,0.56,inti,otomatis,59
 S4387292183,AL-SULTHANIYAH,0.558,terkait,otomatis,147
+S7407076523,JAWI : Journal of Ahkam Wa Iqtishad,0.558,inti,otomatis,91
 S5407047985,Jurnal Kajian Ilmu Kepolisian dan Anti Korupsi,0.557,terkait,otomatis,31
 S4210174668,Uti Possidetis: Journal of International Law,0.556,inti,otomatis,122
 S4394735974,Journal of Tax Law and Policy,0.556,inti,otomatis,18
-S4306525096,Qiyas : Jurnal Hukum Islam dan Peradilan,0.555,inti,otomatis,274
 S4210198571,terAs Law Review: Jurnal Hukum Humaniter dan HAM,0.552,inti,otomatis,93
 S4387292406,Ethics and Law Journal: Business and Notary,0.551,inti,otomatis,161
 S7407057036,"Jurnal Ilmu Hukum, Ilmu Sosial dan Ekonomi",0.551,inti,otomatis,25
 S4404674606,Legis Insight Journal,0.55,terkait,otomatis,15
+S4387278834,ILTIZAMAT: Journal of economic sharia law and business studies,0.548,inti,otomatis,81
 S4387289025,Syura: Journal of Law,0.548,inti,otomatis,40
-S4210211042,Jurnal Al-Qadau: Peradilan dan Hukum Keluarga Islam,0.547,inti,otomatis,153
-S4210178291,Politica: Jurnal Hukum Tata Negara dan Politik Islam,0.546,inti,otomatis,146
-S4210198980,Al-Ahwal Al-Syakhsiyyah: Jurnal Hukum Keluarga dan Peradilan Islam,0.546,inti,otomatis,108
-S4387285950,AHKAM,0.546,inti,otomatis,590
 S4387281304,Scientia Business Law Review (SBLR),0.545,inti,otomatis,11
-S7407064491,Usriyyat: Indonesian Journal of Islamic Family Law,0.545,inti,otomatis,11
-S4210171528,"Dusturiyah: Jurnal Hukum Islam, Perundang-undangan dan Pranata Sosial",0.544,inti,otomatis,148
 S5407050821,Synergy: Journal of Collaborative Sciences,0.544,terkait,otomatis,42
-S4210207606,Jurnal Riset Hukum Keluarga Islam,0.543,inti,otomatis,113
+S7407081457,Jumhuria: Jurnal Hukum Ekonomi Syariah,0.544,inti,otomatis,19
 S5407054927,Sagu: Jurnal Pengabdian Masyarakat,0.543,terkait,otomatis,29
 S7407056393,Business and Human Rights Law & Policy,0.542,inti,otomatis,36
 S4404662249,"Indonesian Journal of Islamic Jurisprudence, Economic and Legal Theory",0.538,inti,otomatis,805
 S5407056145,Satya Dharma: Jurnal Ilmu Hukum,0.538,inti,otomatis,24
 S7407068037,Jurnal Al Himayah,0.537,terkait,otomatis,110
-S5407052961,Islamic Law and Social Issues in Society,0.536,inti,otomatis,20
 S4387289708,Jurnal Relasi Publik,0.533,terkait,otomatis,184
-S4210175366,Al-Azhar Islamic Law Review,0.532,inti,otomatis,68
 S5407045545,Journal of Contemporary Business Law & Technology Cyber Law Blockchain and Legal Innovations,0.532,inti,otomatis,149
 S4210175400,Jurnal Geuthèë: Penelitian Multidisiplin,0.528,terkait,otomatis,184
 S4387279720,BELLI AC PACIS,0.527,terkait,otomatis,76
@@ -1151,54 +1399,40 @@ S4387291871,Probono and Community Service Journal,0.526,terkait,otomatis,43
 S4404674967,"Desentralisasi : Jurnal Hukum, Kebijakan Publik, dan Pemerintahan",0.526,inti,otomatis,175
 S5407050427,Disable,0.524,terkait,otomatis,21
 S4210192594,Al-Risalah: Forum Kajian Hukum dan Sosial Kemasyarakatan,0.523,inti,otomatis,306
-S4387289837,Berasan: Journal of Islamic Civil Law,0.523,inti,otomatis,36
 S4390573857,International Journal of Society and Law,0.523,inti,otomatis,243
 S4387289964,Mediation: Journal Of Law,0.522,inti,otomatis,87
 S5407048007,I’tiqadiah: Jurnal Hukum dan Ilmu-ilmu Kesyariahan,0.522,inti,otomatis,61
 S5407048347,"Jurnal Hukum, Administrasi Publik dan Negara",0.522,inti,otomatis,174
 S4210213086,Tunas Agraria,0.521,terkait,otomatis,200
-S4210227675,Al-Ahkam,0.521,inti,otomatis,104
 S4210232190,Marcapada: Jurnal Kebijakan Pertanahan,0.521,terkait,otomatis,61
-S5407035746,Jurnal Ilmu Syariah dan Hukum (JISYAKU),0.521,inti,otomatis,72
+S4389157796,Economic: Jurnal Ekonomi dan Hukum Islam,0.52,inti,otomatis,33
 S4387278977,The International Journal of Politics and Sociology Research,0.519,terkait,otomatis,200
 S4404669817,Lex Aeterna Law Journal,0.519,inti,otomatis,58
-S5407003184,Islamic Law: Jurnal Siyasah,0.519,inti,otomatis,63
-S4387287887,Usroh: Jurnal Hukum Keluarga Islam,0.517,inti,otomatis,69
 S7407066148,Jurnal Ilmiah Sultan Agung,0.515,terkait,otomatis,377
 S4210174959,Al-'Adl,0.514,terkait,otomatis,145
-S7407080521,Litaskunu : Jurnal Hukum Keluarga Islam,0.514,inti,otomatis,24
 S2736709917,Jurnal Ilmiah Pendidikan Pancasila dan Kewarganegaraan,0.513,terkait,otomatis,404
-S4210226078,Al-Qadha: Jurnal Hukum Islam dan Perundang-Undangan,0.513,inti,otomatis,166
 S4210235036,JISRAH: Jurnal Integrasi Ilmu Syariah,0.513,inti,otomatis,237
 S4404660866,"Presidensial: Jurnal Hukum, Administrasi Negara, dan Kebijakan Publik",0.513,inti,otomatis,193
 S5407050100,Jurnal Pemasyarakatan dan Keadilan,0.513,terkait,otomatis,29
 S4210173148,De Jure: Jurnal Hukum dan Syar'iah,0.512,inti,otomatis,318
-S4210217812,Syariah: Jurnal Hukum dan Pemikiran,0.512,inti,otomatis,228
 S4390648364,"SMART: Journal of Sharia, Traditon, and Modernity",0.512,inti,otomatis,73
 S4210228510,Jurnal Pertanahan,0.511,terkait,otomatis,95
 S7407081200,Jurnal Darma Loka,0.51,terkait,otomatis,17
 S4210193807,Jurnal Ilmiah Kajian Keimigrasian,0.509,terkait,otomatis,168
-S5407041917,AHKAMUL USRAH: Jurnal S2 Hukum Keluarga dan Peradilan Islam,0.508,inti,otomatis,42
 S7407067927,Adil : Jurnal Hukum STIH YPM,0.508,inti,otomatis,88
 S4306530097,Siyasatuna : Jurnal Ilmiah Mahasiswa Siyasah Syar'iyyah,0.507,terkait,otomatis,328
-S5406965277,MADDIKA: Journal of Islamic Family Law,0.506,inti,otomatis,63
 S2764578066,Indonesian Journal of International Law,0.505,inti,otomatis,723
 S4404669882,Siyasyatuna,0.505,terkait,otomatis,40
 S4387279600,Muqaranah,0.504,terkait,otomatis,82
 S4387291873,Tirtayasa Journal of International Law,0.504,inti,otomatis,54
 S4394736386,The Republic: Journal of Constitutional Law,0.504,inti,otomatis,55
 S2737141541,Nurani: Jurnal Kajian Syari'ah dan Masyarakat,0.502,inti,otomatis,318
-S4210169268,al-Daulah Jurnal Hukum dan Perundangan Islam,0.502,inti,otomatis,195
 S4210174311,Al-Mizan,0.502,terkait,otomatis,210
-S4210190001,Jurisdictie Jurnal Hukum dan Syariah,0.502,inti,otomatis,226
 S4210233540,LITERATUS,0.502,terkait,otomatis,391
 S4210228087,AL IMARAH: JURNAL PEMERINTAHAN DAN POLITIK ISLAM,0.5,terkait,otomatis,138
 S4210236475,Al-Bayyinah,0.5,terkait,otomatis,162
 S5407046941,International Journal of Law Social Sciences and Management,0.5,inti,otomatis,55
-S5407049917,Journal of Islamic Family Law,0.5,inti,otomatis,10
 S7407063516,ILAW; International Journal Assulta of Law Review,0.5,inti,otomatis,30
-S7407076995,'Aainul Haq : Jurnal Hukum Keluarga Islam,0.5,inti,otomatis,71
-S4387279357,Qadauna: Jurnal Ilmiah Mahasiswa Hukum Keluarga Islam,0.499,inti,otomatis,284
 S7407076258,AS-SYAMS,0.498,terkait,otomatis,93
 S4210191376,Al Daulah: Jurnal Hukum Pidana dan Ketatanegaraan,0.497,inti,otomatis,273
 S4210237722,Journal of Southeast Asian Human Rights,0.496,terkait,otomatis,151
@@ -1206,8 +1440,10 @@ S4394736216,JURNAL AL TASYRI'IYYAH,0.495,terkait,otomatis,42
 S5407048098,Journal Of Law And Social Society,0.491,inti,otomatis,25
 S7407080879,Munakahat,0.489,terkait,otomatis,15
 S4404675779,Journal of Law & Policy Review,0.488,inti,otomatis,124
+S4210192371,As-Salam: Jurnal Studi Hukum Islam & Pendidikan,0.487,inti,otomatis,165
 S5407041073,Jurnal Ar-Risalah,0.487,terkait,otomatis,66
 S4210189066,Indonesia Prime,0.486,terkait,otomatis,53
+S5407055876,Tanfizi Journal of Islamic Constitutional and Political Law,0.486,inti,otomatis,28
 S7407081513,"GEMOVE: Journal of Gender, Movement, and Empowerment",0.486,terkait,otomatis,15
 S7407122731,JULIAN: Journal of Law Education and Legal Science,0.486,inti,otomatis,12
 S4210180266,Jurnal Besaoh,0.485,terkait,otomatis,49
@@ -1219,182 +1455,105 @@ S4404664266,Jurista: Jurnal Hukum dan Keadilan,0.481,inti,otomatis,171
 S5407050135,Indonesian Journal of Sports Law,0.481,inti,otomatis,27
 S7407059688,Proceedings of Annual Conference on Scientific Writing,0.48,keluar,otomatis,120
 S4387281669,DAS SEIN: Jurnal Pengabdian Hukum dan Humaniora,0.478,inti,otomatis,63
-S4394736303,El 'Aailah: Jurnal Kajian Hukum Keluarga,0.477,inti,otomatis,51
 S4210223410,ADALAH,0.476,terkait,otomatis,250
-S4394736417,Al Ushuliy: Jurnal Mahasiswa Syariah dan Hukum,0.476,inti,otomatis,60
 S4387283880,Edunity Kajian Ilmu Sosial dan Pendidikan,0.475,terkait,otomatis,528
 S4394735949,Jurnal Tana Mana,0.475,terkait,otomatis,39
-S5407040959,Mitsaq: Islamic Family Law Journal,0.475,inti,otomatis,59
 S4394736090,JURNAL AZ-ZAWAJIR,0.473,terkait,otomatis,45
-S5407056424,El-Sirry: Jurnal Hukum Islam dan Sosial,0.473,inti,otomatis,56
-S4387284509,QISTHOSIA: Jurnal Syariah dan Hukum,0.472,inti,otomatis,91
 S4387286521,Jurnal Penelitian Multidisiplin,0.472,terkait,otomatis,94
-S5407055235,Familierecht: Jurnal Hukum Keluarga dan Ilmu Syari'ah,0.471,inti,otomatis,17
 S7407076837,Siyasah : Jurnal Hukum Tata Negara,0.47,inti,otomatis,69
 S4210218532,JCIC: Jurnal CIC Lembaga Riset dan Konsultan Sosial,0.469,terkait,otomatis,75
 S4210215752,Dynamics of Politics and Democracy,0.468,terkait,otomatis,53
 S4387281472,Deviance Jurnal kriminologi,0.468,terkait,otomatis,92
-S4387282673,El-Hadhanah: Indonesian Journal Of Family Law And Islamic Law,0.468,inti,otomatis,71
 S4404675223,Ahwaluna,0.468,terkait,otomatis,72
 S7407057206,JUNAGARA: Jurnal Ilmiah Hukum dan Kenegaraan,0.468,inti,otomatis,25
-S4210226557,Mahkamah: Jurnal Kajian Hukum Islam,0.467,inti,otomatis,214
 S5407038868,Indonesian Journal Of Law Studies,0.467,inti,otomatis,24
-S7407121724,NORMA JUSTICIA: Jurnal Syariah dan Kajian Hukum,0.467,inti,otomatis,10
 S4387287900,Jurnal Mengkaji Indonesia,0.465,terkait,otomatis,75
 S4387289726,Jurnal AL-MAQASID: Jurnal Ilmu Kesyariahan dan Keperdataan,0.464,terkait,otomatis,112
+S4210202490,Ar-Risalah Media Keislaman Pendidikan dan Hukum Islam,0.463,inti,otomatis,297
 S4210225856,Qaumiyyah: Jurnal Hukum Tata Negara,0.463,inti,otomatis,71
 S4210200145,BHUMI: Jurnal Agraria dan Pertanahan,0.462,terkait,otomatis,243
 S4387283913,JOSH: Journal of Sharia,0.462,inti,otomatis,114
 S4387289743,AML/CFT Journal The Journal of Anti Money Laundering and Countering the Financing of Terrorism,0.462,terkait,otomatis,57
-S4394736605,Posita: Jurnal Hukum Keluarga Islam,0.462,inti,otomatis,36
-S5407049792,Jurnal Hukum Keluarga,0.462,inti,otomatis,26
 S7407053886,Journal of State Public Policy,0.462,terkait,otomatis,27
-S4387290983,Syakhshiyyah Jurnal Hukum Keluarga Islam,0.461,inti,otomatis,90
 S4210196318,Al-Syakhsiyyah: Journal of Law & Family Studies,0.459,inti,otomatis,125
 S4387292497,MOTEKAR Jurnal Multidisiplin Teknologi dan Arsitektur,0.458,terkait,otomatis,212
-S5407038796,AL-BALAD: Jurnal Hukum Tata Negara dan Politik Islam,0.458,inti,otomatis,54
-S5407048448,An-Nisa: Journal of Islamic Family Law,0.458,inti,otomatis,56
-S5407050434,Journal of Islamic Law and Humanitarian Studies,0.458,inti,otomatis,16
+S4387292495,"HEI EMA: Jurnal Riset Hukum, Ekonomi Islam, Ekonomi, Manajemen dan Akuntansi",0.457,inti,otomatis,125
 S4404663681,Amerta Jurnal Ilmu Sosial dan Humaniora,0.457,terkait,otomatis,49
 S5407044349,"Jurnal Sains, Ekonomi, Manajemen, Akuntansi dan Hukum",0.457,inti,otomatis,82
-S4210202689,AL-SYAKHSHIYYAH Jurnal Hukum Keluarga Islam dan Kemanusiaan,0.456,inti,otomatis,133
 S4210236551,ISLAMITSCH FAMILIERECHT JOURNAL,0.456,terkait,otomatis,60
 S4387286444,Mitsaqan Ghalizan,0.456,terkait,otomatis,56
 S4387285073,KALOSARA: Family Law Review,0.455,inti,otomatis,80
 S7407078448,Jurnal Pengabdian Ruang Hukum (JPRH),0.455,inti,otomatis,40
-S4210236901,Bilancia: Jurnal Studi Ilmu Syariah dan Hukum,0.454,inti,otomatis,167
 S4210214369,Ekasakti Jurnal Penelitian & Pengabdian,0.452,terkait,otomatis,278
 S5407045433,Contemporary Journal of Applied Sciences,0.452,terkait,otomatis,137
-S4210224513,Mahakim: Journal of Islamic Family Law,0.45,inti,otomatis,75
-S4210227802,YUDISIA: Jurnal Pemikiran Hukum dan Hukum Islam,0.45,inti,otomatis,265
 S4210167872,Sisi Lain Realita,0.448,terkait,otomatis,160
-S4387282422,Al Fuadiy Jurnal Hukum Keluarga Islam,0.448,inti,otomatis,96
 S4394736441,Pro Justicia: Jurnal Hukum dan Sosial,0.448,inti,otomatis,45
-S4210195253,Al-Ahkam Jurnal Ilmu Syari’ah dan Hukum,0.447,inti,otomatis,132
 S4387283328,Journal Of Multidisciplinary Research,0.447,terkait,otomatis,107
 S4210191823,TERAJU,0.445,terkait,otomatis,98
 S4390297044,Sakina: Journal of Family Studies,0.445,terkait,otomatis,444
 S4387279432,Shautuna Jurnal Ilmiah Mahasiswa Perbandingan Mazhab dan Hukum,0.444,inti,otomatis,351
 S4387282511,Jurnal Scientia Indonesia,0.444,terkait,otomatis,98
-S4404663763,Bulletin of Islamic Law,0.444,inti,otomatis,36
 S7407081764,Ukhuwah: Jurnal Ilmu Syariah,0.444,inti,otomatis,12
-S4210207633,SAMAWA: Jurnal Hukum Keluarga Islam,0.443,inti,otomatis,88
-S4387283796,El-Ahli: Jurnal Hukum Keluarga Islam,0.443,inti,otomatis,79
-S4387289738,MILRev: Metro Islamic Law Review,0.443,inti,otomatis,170
-S4210203439,Tasyri': Journal of Islamic Law,0.441,inti,otomatis,131
-S4387279235,Al-Qadlaya: Jurnal Hukum Keluarga Islam,0.441,inti,otomatis,64
 S4387282050,Jurnal El-Thawalib,0.441,terkait,otomatis,295
-S4387284944,El-Aqwal: Journal of Sharia and Comparative Law,0.441,inti,otomatis,79
 S4404662534,Al-Mawaddah,0.44,terkait,otomatis,25
-S5407051913,MAQASHIDUNA: JURNAL HUKUM KELUARGA ISLAM,0.44,inti,otomatis,25
-S4210211375,Mizan: Journal of Islamic Law,0.439,inti,otomatis,271
-S5407054644,Insani: Jurnal Pranata Sosial Hukum Islam,0.439,inti,otomatis,22
-S5407056441,Muwafaqat: Journal of Islamic Law,0.439,inti,otomatis,19
 S4387289724,Yurisprudentia: Jurnal Hukum Ekonomi,0.438,inti,otomatis,195
-S7407079833,At-Tafakur: Jurnal Ilmu Syari'ah dan Hukum,0.438,inti,otomatis,24
 S4404669574,SAKOLA: Journal of Sains Cooperative Learning and Law,0.437,inti,otomatis,250
-S4210220406,El-Iqthisadi Jurnal Hukum Ekonomi Syariah Fakultas Syariah dan Hukum,0.436,inti,otomatis,285
 S4387286007,Jurnal Ilmu Multidisplin,0.436,terkait,otomatis,868
 S5407046942,"Konsensus: Jurnal Ilmu Pertahanan, Hukum dan Ilmu Komunikasi",0.436,inti,otomatis,218
-S4210186031,INTERNATIONAL JOURNAL OF CONTEMPORARY ISLAMIC LAW AND SOCIETY,0.435,inti,otomatis,93
-S5407053073,International Journal of Sharia and Law,0.434,inti,otomatis,20
 S4210211274,"Jurnal Humaya: Jurnal Hukum, Humaniora, Masyarakat, dan Budaya",0.433,inti,otomatis,82
-S4387286967,Jurnal MEDIASAS: Media Ilmu Syari'ah dan Ahwal Al-Syakhsiyyah,0.433,inti,otomatis,203
 S4404677320,Al-aqad,0.433,terkait,otomatis,98
-S4210176874,JOURNAL OF ISLAMIC AND LAW STUDIES,0.432,inti,otomatis,192
+S7407081752,el-Qist : Jurnal Ekonomi Syariah dan Hukum Islam,0.433,inti,otomatis,10
 S4210220478,Jurnal el-Qanuniy: Jurnal Ilmu-Ilmu Kesyariahan dan Pranata Sosial,0.432,terkait,otomatis,146
-S4387281396,Al-Usrah: Jurnal Al Ahwal As Syakhsiyah,0.432,terkait,otomatis,36
-S4404662524,Al-Ashlah : Jurnal Hukum Keluarga dan Hukum Islam,0.432,inti,otomatis,48
 S7407057777,Advances in Public Law and Policy,0.432,inti,otomatis,15
-S4387282571,Al-Risalah: Jurnal Hukum Keluarga Islam (Ahwal Al-Syakhsiyah),0.429,inti,otomatis,14
 S4387291880,Asabiyah: Jurnal Pengabdian Hukum,0.429,inti,otomatis,27
 S7407080275,Doh Gisin,0.429,terkait,otomatis,20
-S4210234366,Al-Mashlahah Jurnal Hukum Islam dan Pranata Sosial,0.428,inti,otomatis,316
 S4210225400,eL-Mashlahah,0.427,terkait,otomatis,137
 S4387285441,Jurnal Ilmu Kepolisian,0.427,terkait,otomatis,231
-S4404674948,Ahlika: Jurnal Hukum Keluarga dan Hukum Islam,0.427,inti,otomatis,26
 S4404668978,Journal of Nafaqah,0.426,terkait,otomatis,18
-S5407050160,al Hairy | Journal of Islamic Law,0.426,inti,otomatis,19
 S5407050787,Jurnal Kreatif: Karya Pengabdian untuk Masyarakat Aktif dan Inovatif,0.426,terkait,otomatis,25
-S4210201071,Al-Manhaj: Journal of Indonesian Islamic Family Law,0.425,inti,otomatis,72
-S4210213546,Jurnal Ilmiah Ahwal Syakhshiyyah (JAS),0.425,terkait,otomatis,130
-S4210214689,Al Hurriyah: Jurnal Hukum Islam,0.425,inti,otomatis,106
-S4210237264,SANGAJI: Jurnal Pemikiran Syariah dan Hukum,0.424,inti,otomatis,163
 S4390296761,MAQASID,0.424,terkait,otomatis,331
 S5407046502,Wathan: Jurnal Ilmu Sosial dan Humaniora,0.424,terkait,otomatis,117
-S4210202317,Legitima: Jurnal Hukum Keluarga Islam,0.423,inti,otomatis,113
-S5407055862,Journal of Islamic Law and Wisdom,0.423,inti,otomatis,27
-S4210217592,Prosiding Hukum Keluarga Islam,0.422,keluar,otomatis,46
 S4404662775,Jurnal Elsyakhshi,0.422,terkait,otomatis,34
 S7407077789,JURNAL CERDAS HUKUM,0.421,inti,otomatis,77
 S4387292848,International Journal of Humanities Law and Politics,0.419,inti,otomatis,94
 S7407078294,Lex Economica Journal,0.419,inti,otomatis,41
 S4210219069,Jurnal Pendidikan Kewarganegaraan Undiksha,0.418,terkait,otomatis,568
 S4220650842,Indonesian Journal of Shariah and Justice,0.418,terkait,otomatis,66
-S4389157830,FAWAID: Sharia Economic Law Review,0.418,inti,otomatis,82
 S7407066472,Jurnal Hikmatina,0.418,terkait,otomatis,319
 S4404662268,"Syariat: Akhwal Syaksiyah, Jinayah, Siyasah and Muamalah",0.417,terkait,otomatis,46
+S5407046878,AQaduna: Jurnal Hukum Ekonomi Syariah,0.417,inti,otomatis,24
 S7407080831,AL-FATTĀH,0.417,terkait,otomatis,16
 S4210233382,AL-HUKAMA,0.416,terkait,otomatis,196
 S4387291864,Sahaja,0.416,terkait,otomatis,58
-S7407080176,Journal of Islamic Family Law,0.416,inti,otomatis,30
 S4387290510,Asian Journal of Social and Humanities,0.414,terkait,otomatis,622
-S4387290852,As-Sakinah: Jurnal Hukum Keluarga Islam,0.414,inti,otomatis,53
 S4387292726,Al-Usroh,0.413,terkait,otomatis,84
-S4210177166,Diktum: Jurnal Syariah dan Hukum,0.412,inti,otomatis,322
-S4387282699,USRAH: Jurnal Hukum Keluarga Islam,0.412,inti,otomatis,307
 S4393919629,Widya Bhumi,0.412,terkait,otomatis,60
 S5407050659,Perspektif Administrasi Publik dan hukum,0.412,inti,otomatis,118
 S4210174286,Aloha International Journal of Multidisciplinary Advancement (AIJMU),0.411,terkait,otomatis,40
-S4387283838,Al Hakam: The Indonesian Journal of Islamic Family Law and Gender Issues,0.411,inti,otomatis,77
 S5407024755,At-Tawasuth,0.411,terkait,otomatis,26
-S7407078812,At-Tatbiq: Jurnal Ahwal al-Syakhsiyyah,0.411,terkait,otomatis,35
-S4387292353,Qonuni: Jurnal Hukum dan Pengkajian Islam,0.41,inti,otomatis,65
 S4404663925,Parlementer : Jurnal Studi Hukum dan Administrasi Publik,0.41,inti,otomatis,125
 S4404674510,International Journal of Social Welfare and Family Law,0.41,inti,otomatis,101
 S5407053465,Journal of Family and Sharia,0.41,inti,otomatis,13
-S4210205031,Al-Muamalat Jurnal Hukum dan Ekonomi Syariah,0.408,inti,otomatis,111
 S4404674925,Jurnal Abdisci,0.408,terkait,otomatis,222
 S4210223031,TAHKIM,0.406,terkait,otomatis,296
-S4387278904,"Jurnal Al-Hakim: Jurnal Ilmiah Mahasiswa, Studi Syariah, Hukum dan Filantropi",0.406,inti,otomatis,138
-S4387292488,Jurnal Tahqiqa: Jurnal Ilmiah Pemikiran Hukum Islam,0.405,inti,otomatis,166
-S7407063232,Usrotuna: Journal of Islamic Family Law,0.405,inti,otomatis,25
-S4210198122,Tahkim (Jurnal Peradaban dan Hukum Islam),0.403,inti,otomatis,125
-S4210210403,TAQNIN: Jurnal Syariah dan Hukum,0.402,inti,otomatis,89
-S4210228940,Al-Mujtahid: Journal of Islamic Family Law,0.402,inti,otomatis,68
 S4404678053,"Konstitusi : Jurnal Hukum, Administrasi Publik, dan Ilmu Komunikasi",0.402,inti,otomatis,179
 S4210179205,Polit Journal: Scientific Journal of Politics,0.401,terkait,otomatis,99
-S4210179221,SHAKHSIYAH BURHANIYAH: Jurnal Penelitian Hukum Islam,0.401,inti,otomatis,59
 S4210167896,Literacy: Jurnal Ilmiah Sosial,0.4,terkait,otomatis,26
-S4210237763,El-Usrah: Jurnal Hukum Keluarga,0.4,terkait,otomatis,245
-S5407040680,Al-Qawaid: Journal of Islamic Family Law,0.4,inti,otomatis,21
 S5407045600,CENDEKIA: Jurnal Penelitian dan Pengkajian Ilmiah,0.399,keluar,otomatis,452
 S4387285303,Al-Mazaahib: Jurnal Perbandingan Hukum,0.398,terkait,otomatis,187
-S4404677579,As-Sakinah Journal of Islamic Family Law,0.397,terkait,otomatis,27
-S4387283787,AL HUKMU: Journal of Islamic Law and Economics,0.396,terkait,otomatis,69
-S4387286586,MASADIR: Jurnal Hukum Islam,0.396,terkait,otomatis,81
-S4387287126,El-Izdiwaj: Indonesian Journal of Civil and Islamic Family Law,0.396,terkait,otomatis,90
-S4210173067,Al-ISTINBATH: Jurnal Hukum Islam,0.395,terkait,otomatis,251
 S4387283797,Journal of Social Science (JoSS),0.394,keluar,otomatis,354
 S5407045589,Jurnal Pengabdian Masyarakat Poltekip,0.394,keluar,otomatis,37
 S4387287010,Interdiciplinary Journal and Hummanity (INJURITY),0.393,keluar,otomatis,373
 S4210235102,"Jurnal Ilmiah Mizani: Wacana Hukum, Ekonomi Dan Keagamaan",0.392,terkait,otomatis,277
-S5407055876,Tanfizi Journal of Islamic Constitutional and Political Law,0.392,terkait,otomatis,28
 S4210192346,Jurnal Darma Agung,0.391,keluar,otomatis,1179
-S4210206227,Syaksia: Jurnal Hukum Perdata Islam,0.391,terkait,otomatis,119
 S4387291285,Prosiding Seminar Nasional Komunikasi Administrasi Negara dan Hukum,0.391,keluar,otomatis,54
-S5407044789,USRATY: Journal of Islamic Family Law,0.391,terkait,otomatis,58
 S5407054580,"Journal of Law, Social Science and Management",0.391,terkait,otomatis,83
 S5407050874,Green Social: International Journal of Law and Civil Affairs,0.39,terkait,otomatis,34
-S4387283366,el hisbah: Journal of Islamic Economic Law,0.389,terkait,otomatis,105
+S5407056479,Asian Journal of Law and Islamic Finance,0.389,terkait,otomatis,12
 S7407067020,"IJOSPOL - International Journal of Social, Policy and Law",0.389,terkait,otomatis,255
 S7407078629,Journal of Education and Humanities (JEH) Terekam Jejak,0.389,keluar,otomatis,47
-S4210208036,Usratuna: Jurnal Hukum Keluarga Islam,0.388,terkait,otomatis,88
-S4387279609,HAKAM: Jurnal Kajian Hukum Islam dan Hukum Ekonomi Islam,0.388,terkait,otomatis,212
-S4387282640,Al-Iqtishadiah: Jurnal Hukum Ekonomi Syariah,0.388,terkait,otomatis,92
+S7407079262,Hukum dan Masyarakat Berbasis Islam Terapan (HUMANITER),0.388,terkait,otomatis,34
 S7407062644,Mir'ah: Family Law and Legal Culture,0.387,terkait,otomatis,25
-S4404662214,Indonesian Journal of Islamic Law,0.386,terkait,otomatis,104
-S4210193751,SAMARAH: Jurnal Hukum Keluarga dan Hukum Islam,0.384,terkait,otomatis,472
 S4387287263,QANUN: Journal of Islamic Laws and Studies,0.384,terkait,otomatis,390
 S4210204647,GANEC SWARA,0.383,keluar,otomatis,1217
 S4210207634,Journal of Correctional Issues,0.383,keluar,otomatis,189
@@ -1404,47 +1563,30 @@ S7407067236,"Aufklarung: Jurnal Pendidikan, Sosial dan Humaniora",0.383,keluar,o
 S7407080300,Jurnal Huma Betang Demokrasi,0.383,keluar,otomatis,20
 S4393920108,Journal of Creativity Students,0.382,keluar,otomatis,73
 S5407049933,BIS Humanities and Social Science,0.382,keluar,otomatis,215
-S7407076162,JAS MERAH: Jurnal Hukum dan Ahwal al-Syakhsiyyah,0.382,terkait,otomatis,98
 S4210218984,Padjadjaran Journal of International Law,0.381,terkait,otomatis,94
-S4389158062,Al-Inṣāf - Journal Program Studi Ahwal Al Syakhshiyyah,0.381,keluar,otomatis,21
-S4210212967,ADHKI: Journal of Islamic Family Law,0.38,terkait,otomatis,86
 S4387282676,Al-Mudharabah: Jurnal Ekonomi dan Keuangan Syariah,0.379,terkait,otomatis,198
 S7407079467,Jurnal Etika dan Pemilu,0.379,keluar,otomatis,44
 S7407057745,Stigma Jurnal Ilmu Sosial Politik dan Humaniora,0.378,keluar,otomatis,40
 S7407064004,el Mudawanat,0.378,keluar,otomatis,31
-S4387281745,Jurnal Hukum Keluarga Islam El-Qisth,0.377,terkait,otomatis,23
-S4210220120,Iqtishaduna: Jurnal Ilmiah Mahasiswa Hukum Ekonomi Syari'ah,0.376,terkait,otomatis,959
-S5407044614,Qanuni: Journal of Indonesian Islamic Family Law,0.376,terkait,otomatis,31
 S4387283694,ResearchJet Journal of Analysis and Inventions,0.375,keluar,otomatis,53
 S4210185868,AL-'ADALAH,0.374,keluar,otomatis,331
 S4210212118,Al Mashaadir: Jurnal Ilmu Syariah,0.374,terkait,otomatis,89
 S5407025361,Wasatiyah: Jurnal Hukum,0.374,terkait,otomatis,66
 S5407048191,Jimmi: Jurnal Ilmiah Mahasiswa Multidisiplin,0.374,keluar,otomatis,122
 S4210194029,"Journal of Law, Administration, and Social Science",0.373,terkait,otomatis,249
-S4387278716,Asy-Syir'ah: Jurnal Ilmu Syari'ah dan Hukum,0.373,terkait,otomatis,340
-S4394736308,Syarah: Jurnal Hukum Islam & Ekonomi,0.373,terkait,otomatis,109
 S5407045796,"Aktivisme: Jurnal Ilmu Pendidikan, Politik dan Sosial Indonesia",0.372,keluar,otomatis,162
 S7407077147,Jurnal Riksa Cendikia Nusantara,0.372,keluar,otomatis,131
-S4210207197,Familia: Jurnal Hukum Keluarga,0.371,terkait,otomatis,82
-S5407038629,Journal of Family Law and Islamic Court,0.371,terkait,otomatis,61
 S5407045806,QURU’ Journal of Family Law and Culture,0.371,terkait,otomatis,69
 S4210226181,Arkus,0.37,keluar,otomatis,149
 S4387281586,Indonesian Journal of Counter Terrorism and National Security,0.369,keluar,otomatis,50
 S4210218997,Al-Qisthu: Jurnal Kajian Ilmu-ilmu Hukum,0.368,terkait,otomatis,173
 S4394736489,JERUMI Journal of Education Religion Humanities and Multidiciplinary,0.368,keluar,otomatis,649
 S5406977038,Tanggon Kosala,0.368,keluar,otomatis,43
-S5407056054,Walisongo Journal of Sharia Economic Law,0.368,terkait,otomatis,19
 S4389158003,Law and Economics,0.367,terkait,otomatis,76
-S7407063677,Islamic Law and Contemporary Issues,0.367,terkait,otomatis,10
-S4220650821,The Indonesian Journal of Islamic Law and Civil Law,0.366,terkait,otomatis,83
 S4387287890,Muamalah,0.366,keluar,otomatis,110
-S4387291814,SIGHAT: JURNAL HUKUM EKONOMI SYARIAH,0.366,terkait,otomatis,54
 S2738771228,Justicia Islamica,0.365,terkait,otomatis,381
-S4387279133,al-Rasῑkh: Jurnal Hukum Islam,0.365,terkait,otomatis,116
 S4387283434,JOURNAL OF ADMINISTRATIVE AND SOCIAL SCIENCE,0.365,keluar,otomatis,217
-S4404662134,Journal of Sharia Economic Law,0.365,terkait,otomatis,74
 S4387288336,Jurnal Masohi,0.364,keluar,otomatis,23
-S4210195148,Asy-Syari’ah: Jurnal Hukum Islam,0.362,terkait,otomatis,171
 S7407078235,Jurnal Metrum,0.362,keluar,otomatis,37
 S4210174993,Al-Mawarid,0.361,keluar,otomatis,142
 S4210204690,Jurnal Antologi Hukum,0.361,terkait,otomatis,110
@@ -1452,99 +1594,59 @@ S7407076452,Cognitionis Civitatis et Politicae,0.361,keluar,otomatis,93
 S5407038804,Al-Muqaronah: Jurnal Perbandingan Mazhab dan Hukum,0.36,terkait,otomatis,42
 S7407081093,Apirasi,0.359,keluar,otomatis,13
 S4210184625,Comparativa: Jurnal Ilmiah Perbandingan Mazhab dan Hukum,0.358,terkait,otomatis,68
-S4210179609,Istinbath | Jurnal Penelitian Hukum Islam,0.357,terkait,otomatis,28
-S4210207566,Tadayun: Jurnal Hukum Ekonomi Syariah,0.357,terkait,otomatis,77
-S7407055566,Syariah: Jurnal Hukum Keluarga Islam,0.357,terkait,otomatis,28
 S4210220552,Airlangga Development Journal,0.356,keluar,otomatis,137
-S4210238932,al-Mawarid Jurnal Syariah dan Hukum (JSYH),0.356,terkait,otomatis,106
 S4390648458,ASA,0.356,keluar,otomatis,95
 S4404669143,Interdisciplinary Explorations in Research Journal,0.356,keluar,otomatis,396
 S4387281806,Jurnal Ilmiah Publika,0.355,keluar,otomatis,252
-S4210186355,Jurnal Hukum Islam,0.353,terkait,otomatis,286
-S5407045384,Qanun: Jurnal Hukum Keluarga Islam,0.352,terkait,otomatis,45
 S5407045601,SINERGI: Jurnal Riset Ilmiah,0.352,keluar,otomatis,914
 S5407050157,International Journal of Education and Social Science Studies,0.352,keluar,otomatis,47
-S4220651339,Journal of Islamic Law El Madani,0.351,terkait,otomatis,49
-S4387283382,el-Bait: Jurnal Hukum Keluarga Islam,0.351,terkait,otomatis,77
 S4387281134,Jurnal SOMASI (Sosial Humaniora Komunikasi),0.35,keluar,otomatis,190
-S4210190895,El-Faqih: Jurnal Pemikiran dan Hukum Islam,0.349,terkait,otomatis,179
 S7407122314,Jejamo,0.349,keluar,otomatis,25
-S4210204819,Al-Manahij: Jurnal Kajian Hukum Islam,0.348,terkait,otomatis,415
+S4210171476,"Jurnal Darussalam: Jurnal Pendidikan, Komunikasi dan Pemikiran Hukum Islam",0.348,terkait,otomatis,362
 S4387279874,Jurnal Sosial Humaniora dan Pendidikan,0.348,keluar,otomatis,470
 S4210240171,Jurnal Tatapamong,0.347,keluar,otomatis,89
 S4394736184,IJRAEL: International Journal of Religion Education and Law,0.347,terkait,otomatis,88
 S4210173370,Asy-Syari'ah,0.345,terkait,otomatis,188
-S5407054920,Jurnal Syariah Hukum dan Ekonomi Islam,0.345,terkait,otomatis,43
-S4210178963,Media Syari'ah: Wahana Kajian Hukum Islam dan Pranata Sosial,0.344,terkait,otomatis,200
 S4210206463,Jurnal Ilmiah Al-Syir'ah,0.344,keluar,otomatis,316
-S4404675088,Mabahits : Jurnal Hukum Keluarga Islam,0.344,terkait,otomatis,96
-S4210226392,Al-Amwal: Journal of Islamic Economic Law,0.343,terkait,otomatis,154
-S4306514570,Isti`dal : Jurnal Studi Hukum Islam,0.343,terkait,otomatis,155
 S4387278832,IN RIGHT: Jurnal Agama dan Hak Azazi Manusia,0.343,keluar,otomatis,148
-S7407075654,Jurnal Mahasiswa Fakultas Syariah dan Hukum UIN Suska Riau,0.343,terkait,otomatis,197
 S4210181050,Sang Pencerah: Jurnal Ilmiah Universitas Muhammadiyah Buton,0.342,keluar,otomatis,540
-S4210193471,Hukum Islam,0.342,terkait,otomatis,207
-S4210220636,Al- `Adalah Jurnal Syariah dan Hukum Islam,0.342,terkait,otomatis,214
-S4210232677,Ahkam: Jurnal Hukum Islam,0.342,terkait,otomatis,136
 S4210238943,COMSERVA: Jurnal Penelitian dan Pengabdian Masyarakat,0.342,keluar,otomatis,1734
-S4387283153,Et-Tijarie: Jurnal Hukum dan Bisnis Syariah,0.342,terkait,otomatis,80
 S4404664358,Journal of Law And Social Transformation,0.342,terkait,otomatis,37
-S4210205794,Al-Ahwal: Jurnal Hukum Keluarga Islam,0.341,terkait,otomatis,242
 S4210241073,AMCA Journal of Community Development,0.341,keluar,otomatis,82
-S4404533570,Al-Mashadir : Jurnal Ilmu Hukum dan Ekonomi Islam,0.34,terkait,otomatis,35
 S7407076136,"International Conference on Law, Technology, Spirituality and Society (ICOLESS)",0.34,keluar,otomatis,104
-S4210168366,Ijtihad: Jurnal Hukum dan Ekonomi Islam,0.338,terkait,otomatis,155
 S4387283192,"LITERACY: International Scientific Journals of Social, Education, Humanities",0.338,keluar,otomatis,213
-S5407040849,Ghaly Journal of Islamic Economic Law,0.337,terkait,otomatis,62
-S7407078420,HUKAMA: Journal of Islamic Law,0.336,terkait,otomatis,40
 S4387281265,Bulletin of Community Engagement,0.334,keluar,otomatis,469
 S4210202830,Ijtihad,0.333,keluar,otomatis,73
 S4394736463,Jurnal QOSIM: Jurnal Pendidikan Sosial & Humaniora,0.333,keluar,otomatis,1306
 S4404673855,Semeru: Jurnal Pengabdian Kepada Masyarakat,0.333,keluar,otomatis,52
 S4404675530,Al-Muqaranah,0.333,keluar,otomatis,32
-S5407050760,AR-RA'YU: Jurnal Hukum Keluarga Islam,0.333,terkait,otomatis,24
 S7407062737,Business Regulation and Integrity Law (BRILAW),0.333,terkait,otomatis,13
-S7407078883,Buletin Hukum Ekonomi Syariah,0.333,terkait,otomatis,38
-S4393918139,Jurnal AL-AHKAM/Al-Ahkam,0.331,terkait,otomatis,61
 S4210201698,ASAS,0.33,keluar,otomatis,325
-S4210216883,INKLUSIF (JURNAL PENGKAJIAN PENELITIAN EKONOMI DAN HUKUM ISLAM),0.33,terkait,otomatis,148
 S4210226098,Journal of Sustainable Development Science,0.33,keluar,otomatis,78
-S7407078796,Iqtishad Sharia: Jurnal Hukum Ekonomi Syariah & Keuangan Islam,0.33,terkait,otomatis,33
-S4210229167,AHKAM: Jurnal Ilmu Syariah,0.329,terkait,otomatis,362
-S4387292409,Al-Usroh: Jurnal Hukum Keluarga Islam,0.329,terkait,otomatis,26
 S4404674780,Jurnal Studi Multidisiplin Ilmu,0.329,keluar,otomatis,60
+S5407049891,Hidayah: Cendekia Pendidikan Islam dan Hukum Syariah,0.329,terkait,otomatis,67
 S4210196236,"Journal of Education, Humaniora and Social Sciences (JEHSS)",0.327,keluar,otomatis,1401
 S4210204576,JURIS (Jurnal Ilmiah Syariah),0.327,terkait,otomatis,331
 S7407076711,Jurnal Studi Interdisipliner Perspektif,0.327,keluar,otomatis,86
-S4387290197,Al Mashalih - Journal of Islamic Law,0.326,terkait,otomatis,61
-S4210191565,Jurnal Al-Wasith: Jurnal Studi Hukum Islam,0.325,terkait,otomatis,104
+S4210192611,Santri: Journal of Pesantren and Fiqh Sosial,0.326,terkait,otomatis,95
 S4387284522,International Journal of Law Policy and Governance,0.325,terkait,otomatis,73
 S4387286592,Jurnal Indragiri Penelitian Multidisiplin,0.325,keluar,otomatis,139
-S4387287948,Al-Hukmi: Jurnal Hukum Ekonomi Syariah dan Keluarga Islam,0.325,terkait,otomatis,120
-S4387291266,el-Uqud: Jurnal Kajian Hukum Ekonomi Syariah,0.325,terkait,otomatis,41
 S4387288909,PKM Maju UDA,0.324,keluar,otomatis,104
 S5407056537,KIPS - Jurnal Kajian Islam Politik dan Sosial,0.324,keluar,otomatis,24
 S4210218552,Integritas: Jurnal Antikorupsi,0.323,keluar,otomatis,233
 S4389158073,International Journal of Sharia Studies,0.323,terkait,otomatis,34
 S5407045876,JURNAL MULTIDISIPLIN ILMU AKADEMIK,0.323,keluar,otomatis,1425
-S5407050412,Tasfiyah: Journal of Islamic Law and Sharia Economics,0.323,terkait,otomatis,22
 S4210215045,Jurnal Sains Sosio Humaniora,0.322,keluar,otomatis,486
 S4389157599,Jurnal Jamsostek,0.322,keluar,otomatis,39
-S2737193297,Al-Ahkam,0.32,terkait,otomatis,193
 S4210182916,Jurnal Al Azhar Indonesia Seri Ilmu Sosial,0.32,keluar,otomatis,113
 S4387286082,AURELIA: Jurnal Penelitian dan Pengabdian Masyarakat Indonesia,0.32,keluar,otomatis,1090
-S4404660685,Mu'asyarah: Jurnal Kajian Hukum Keluarga Islam,0.32,terkait,otomatis,25
-S4210215249,Mutawasith: Jurnal Hukum Islam,0.319,terkait,otomatis,110
 S4210207143,International Journal of Educational Research & Social Sciences,0.318,keluar,otomatis,1021
 S4220651053,Jurnal Cahaya Mandalika,0.317,keluar,otomatis,1153
 S4394736277,E-Jurnal SPIRIT PRO PATRIA,0.317,keluar,otomatis,135
 S4210209374,SIGn Journal of Social Science,0.316,keluar,otomatis,89
-S4387289588,At-Ta'aruf: Jurnal Hukum Keluarga Islam,0.315,terkait,otomatis,49
 S4404662585,Sultra Jurnal Pengabdian Masyarakat,0.315,keluar,otomatis,27
 S4387289488,Ranah Research: Journal of Multidisciplinary Research and Development,0.314,keluar,otomatis,1558
-S7407078791,BAITI JANNATI: Jurnal Hukum Keluarga Islam,0.314,terkait,otomatis,34
 S4220651800,Action Research Literate,0.311,keluar,otomatis,727
-S2739402602,IJTIHAD: Jurnal Wacana Hukum Islam dan Kemanusiaan,0.31,terkait,otomatis,246
 S4210169871,AL-IHKAM: Jurnal Hukum & Pranata Sosial,0.31,terkait,otomatis,400
 S4210203071,Nuansa Akademik: Jurnal Pembangunan Masyarakat,0.31,keluar,otomatis,241
 S4210217447,Empowerment Jurnal Pengabdian Masyarakat,0.31,keluar,otomatis,275
@@ -1553,13 +1655,9 @@ S4387278784,International Journal of Social Service and Research,0.308,keluar,ot
 S4389157993,Siyasah Wa Qanuniyah: Jurnal Ilmiah Ma'had Aly Raudhatul Ma'arif,0.308,keluar,otomatis,37
 S5407053159,International Journal of Advanced Research,0.308,keluar,otomatis,99
 S4210170457,Mazahib,0.307,keluar,otomatis,222
-S4210181728,Al-Huquq: Journal of Indonesian Islamic Economic Law,0.307,terkait,otomatis,64
-S4387289819,ASASI: Journal of Islamic Family Law,0.306,terkait,otomatis,42
 S4404675651,At-Tahkim,0.306,keluar,otomatis,33
 S4210183937,Ensiklopedia Education Review,0.305,keluar,otomatis,146
-S4210200999,Shar-E: Jurnal Kajian Ekonomi Hukum Syariah,0.304,terkait,otomatis,86
 S4210227189,Jurnal Indonesia Sosial Sains,0.304,keluar,otomatis,1507
-S4387283049,NALAR FIQH: Jurnal Hukum Islam,0.304,terkait,otomatis,84
 S4387283647,Journal Of Social Research,0.304,keluar,otomatis,1788
 S4210170196,Research Horizon,0.303,keluar,otomatis,805
 S4210180254,Academia Jurnal Ilmu Sosial Humaniora,0.303,keluar,otomatis,49
@@ -1570,54 +1668,42 @@ S4210204870,"Pro Patria: Jurnal Pendidikan, Kewarganegaraan, Hukum, Sosial, dan 
 S4210219614,Minhaj: Jurnal Ilmu Syariah,0.3,terkait,otomatis,121
 S4389157956,Jurnal Pengembangan Ketenagakerjaan,0.3,keluar,otomatis,48
 S7407078798,Jurnal Perlindungan Masyarakat: Bestuur Praesidium,0.3,keluar,otomatis,38
-S5407044549,Komparatif: Jurnal Perbandingan Hukum dan Pemikiran Islam,0.299,terkait,otomatis,60
 S5407055767,Economics Social and Humanities Journal,0.299,keluar,otomatis,51
-S5407056495,Al Muhkam: Journal of Islamic Law and Jurisprudence,0.299,terkait,otomatis,46
 S5407050095,Jurnal Pendidikan Sosial dan Humaniora,0.298,keluar,otomatis,27
+S7407053941,Journal of Islamic Education and Law,0.297,terkait,otomatis,42
 S4387285499,JURISY: Jurnal Ilmiah Syariah,0.296,terkait,otomatis,19
-S4387291816,Jurnal Marital: Kajian Hukum Keluarga Islam,0.295,terkait,otomatis,44
 S5406994347,Irtifaq,0.295,keluar,otomatis,119
 S4210235598,"International Journal of Politic, Public Policy and Environmental Issues",0.294,keluar,otomatis,61
 S4220651308,Jurnal Impresi Indonesia,0.294,keluar,otomatis,1291
-S4210195698,JURNAL HUKUM EKONOMI SYARIAH,0.293,terkait,otomatis,77
+S7407081215,Al Hakim: Jurnal Hukum dan Ekonomi Syariah,0.294,terkait,otomatis,12
 S4387284380,Arus Jurnal Sosial dan Humaniora,0.293,keluar,otomatis,1377
 S4210223980,Journal of Contemporary Sociological Issues,0.292,keluar,otomatis,67
 S7407075617,International Conference Epicentrum of Economic Global Framework,0.292,keluar,otomatis,708
 S4387279561,Law Doctoral Community Service Journal,0.291,terkait,otomatis,20
 S5407049862,"Jurnal Ilmu Pendidikan Pancasila, Kewarganegaraan, dan Hukum",0.29,terkait,otomatis,101
 S5407050193,Indonesian Journal of Sharia and Socio-Legal Studies,0.289,terkait,otomatis,15
-S5407050588,Aghnina: Jurnal Hukum Ekonomi Syari'ah,0.289,terkait,otomatis,30
-S4210224872,BUSTANUL FUQAHA: Jurnal Bidang Hukum Islam,0.288,terkait,otomatis,235
-S4387279346,Journal of Islamic Law,0.288,terkait,otomatis,101
 S4387291132,"International Journal of Economic, Technology and Social Sciences (Injects)",0.288,keluar,otomatis,333
 S5407043781,"Jurnal Manajemen, Hukum dan Sosial",0.288,terkait,otomatis,24
 S4387283323,Journal Of Social Sciences And Humanites,0.287,keluar,otomatis,122
-S4390648531,Al-Hiwalah: Journal Syariah Economic Law,0.287,terkait,otomatis,75
-S7407056881,AJIEL - Journal of Islamic Economic Law,0.287,terkait,otomatis,29
 S4210221240,Pancasila Jurnal Keindonesiaan,0.286,keluar,otomatis,128
 S4394906812,International Journal of Scientific Research,0.286,keluar,otomatis,44
 S4404673894,"Green Governance: Exploring Politics, Social Justice, and the Environment",0.286,keluar,otomatis,26
 S4210170689,Jurnal Litbang Polri,0.285,keluar,otomatis,141
 S4210222360,JARES (Journal of Academic Research and Sciences),0.285,keluar,otomatis,107
 S4387281502,"International Journal of Business, Law, and Education",0.283,terkait,otomatis,857
-S4390297222,Al-Mahkamah: Islamic Law Journal,0.283,terkait,otomatis,42
 S4404661007,Jurnal Adiguna Maritim Indonesia,0.283,keluar,otomatis,52
 S4210202591,"Jurnal Intelektualita: Keislaman, Sosial dan Sains",0.282,keluar,otomatis,426
 S4210224345,Khazanah Multidisiplin,0.282,keluar,otomatis,64
 S4387284914,Jurnal Bawaslu Provinsi Kepulauan Riau,0.282,keluar,otomatis,91
-S4387281211,Falah Journal of Sharia Economic Law,0.281,terkait,otomatis,46
 S5407056677,Jurnal Tomalebbi,0.281,keluar,otomatis,225
 S7407076492,Al-Mizan: Jurnal Kajian Hukum dan Ekonomi,0.281,terkait,otomatis,91
 S7407078577,KOLABORASI: Journal of Multidisciplinary,0.281,keluar,otomatis,36
 S4210238681,Jurnal Etika Kedokteran Indonesia,0.28,keluar,otomatis,118
 S5407041600,Jurnal Bela Negara,0.28,keluar,otomatis,22
-S4210187698,Jurnal Justisia Ekonomika: Magister Hukum Ekonomi Syariah,0.279,terkait,otomatis,206
 S4210175439,Proceedings Series on Social Sciences & Humanities,0.278,keluar,otomatis,1376
 S4210191112,"International Journal of Islamic Education, Research and Multiculturalism (IJIERM)",0.278,keluar,otomatis,358
 S4210215889,istinbath,0.278,keluar,otomatis,233
 S4387280895,Journal of Central Banking Law and Institutions,0.278,terkait,otomatis,105
-S7407122531,Contemporary Fiqh Studies,0.278,terkait,otomatis,12
-S4394736492,Al-Adillah: Jurnal Hukum Islam,0.277,terkait,otomatis,40
 S4387283336,AKADEMIK: Jurnal Mahasiswa Humanis,0.276,keluar,otomatis,507
 S4387289295,Indonesian Journal of Multidisciplinary Sciences (IJoMS),0.276,keluar,otomatis,233
 S5407048298,OBHE: Jurnal Pascasarjana IAIN Papua,0.275,keluar,otomatis,24
@@ -1627,19 +1713,14 @@ S5407045737,Journal of Social Movements,0.273,keluar,otomatis,21
 S5407056097,Islamic Studies and Civilization Journal,0.273,keluar,otomatis,11
 S4210180069,CERMIN: Jurnal Penelitian,0.272,keluar,otomatis,368
 S4220651390,International Journal Of Humanities Education and Social Sciences (IJHESS),0.272,keluar,otomatis,1593
-S4390648396,Indonesian Journal of Islamic Economic Law,0.271,terkait,otomatis,35
 S5407051341,Ad-dawl: Jurnal Islamic Studies,0.271,keluar,otomatis,16
 S7407066376,UPMI Proceeding Series,0.271,keluar,otomatis,593
 S5407048284,Journal of Islamic Mubadalah,0.269,keluar,otomatis,30
 S4404661899,Jurnal Ilmiah Ekotrans & Erudisi,0.268,keluar,otomatis,121
 S4210175919,Iqtisad: Reconstruction of justice and welfare for Indonesia,0.267,keluar,otomatis,138
-S4387288324,Al Barakat - Jurnal Kajian Hukum Ekonomi syariah,0.267,terkait,otomatis,55
-S4387291539,Journal of Fiqh in Contemporary Financial Transactions,0.267,terkait,otomatis,40
 S4210191245,Randwick International of Social Science Journal,0.265,keluar,otomatis,428
 S4210237285,International Journal of Science and Environment (IJSE),0.265,keluar,otomatis,727
-S4387281122,AL-AQWAL: Jurnal Kajian Hukum Islam,0.265,terkait,otomatis,40
 S7407075977,ADMIN: Jurnal Administrasi Negara,0.265,keluar,otomatis,123
-S4210206535,Ulul Albab: Jurnal Studi dan Penelitian Hukum Islam,0.264,terkait,otomatis,134
 S4210211259,Journal of Maritime and Education (JME),0.264,keluar,otomatis,160
 S4394735810,Mazahibuna,0.264,keluar,otomatis,126
 S4387286889,Jurnal Prointegrita,0.262,keluar,otomatis,94
@@ -1647,8 +1728,6 @@ S4390296910,Journal of Judikaltura,0.261,keluar,otomatis,27
 S4210178568,Jurnal Kolaborasi Resolusi Konflik,0.26,keluar,otomatis,119
 S4210199908,KELUWIH: Jurnal Sosial dan Humaniora,0.26,keluar,otomatis,43
 S4387289690,Islamic Circle,0.26,keluar,otomatis,109
-S5407046640,QISTH: Jurnal Studi dan Penelitian Hukum Islam,0.26,terkait,otomatis,29
-S5407041269,Al-Usariyah: Jurnal Hukum Keluarga Islam,0.259,terkait,otomatis,85
 S7407076797,Al-Wathan: Jurnal Ilmu Syariah,0.259,terkait,otomatis,68
 S4210226295,Syntax Idea,0.258,keluar,otomatis,1372
 S5407048067,"Regulate: Jurnal Ilmu Pendidikan, Hukum dan Bisnis",0.258,terkait,otomatis,68
@@ -1657,13 +1736,10 @@ S4210195420,Visi Sosial Humaniora,0.257,keluar,otomatis,156
 S4210224328,Jurnal Sosial Humaniora Sigli,0.256,keluar,otomatis,387
 S5407054663,Journal of State Democracy,0.256,keluar,otomatis,13
 S5407039119,Saraswati: Jurnal Kelitbangan Kabupaten Buleleng,0.255,keluar,otomatis,22
-S4210171294,MASLAHAH (Jurnal Hukum Islam dan Perbankan Syariah),0.254,terkait,otomatis,141
 S4210172576,Ulumuddin Journal of Islamic Legal Studies,0.253,terkait,otomatis,25
 S4210208244,Indonesian Journal of Law and Economics Review,0.253,terkait,otomatis,921
-S4387290132,SYARIAH: Journal of Islamic Law,0.253,terkait,otomatis,67
 S7407067313,"International Journal of Service Science, Management, Engineering, and Technology",0.253,keluar,otomatis,239
 S4387285612,"Jurnal ISO: Jurnal Ilmu Sosial, Politik dan Humaniora",0.251,keluar,otomatis,719
-S4389157974,Al-Ittihad: Jurnal Pemikiran dan Hukum Islam,0.251,terkait,otomatis,120
 S4210171451,Journal Of Advance In Social Sciences And Policy,0.25,keluar,otomatis,35
 S4210175168,SYARIATI,0.25,keluar,otomatis,213
 S4387283951,Takzim: Jurnal Pengabdian Masyarakat,0.25,keluar,otomatis,34
@@ -1678,27 +1754,19 @@ S5407048076,Jurnal Riset Multidisiplin Edukasi,0.244,keluar,otomatis,1660
 S7407081488,"Perantau: Journal of Migration, Borders, and Belonging",0.244,keluar,otomatis,15
 S5407045584,Journal of Exploratory Dynamic Problems,0.243,keluar,otomatis,619
 S4210205604,Meraja journal,0.242,keluar,otomatis,418
-S4210213897,Ulumul Syar'i: Jurnal Ilmu-Ilmu Hukum dan Syariah,0.242,terkait,otomatis,53
-S4210216865,TAWAZUN: Journal of Sharia Economic Law,0.242,terkait,otomatis,153
 S4210240208,Riwayat: Educational Journal of History and Humanities,0.242,keluar,otomatis,1460
 S4210205555,MORFAI JOURNAL,0.241,keluar,otomatis,2212
-S4387291430,IJoMaFiM: Indonesian Journal of Maqasid and Fiqh Muqaran,0.241,terkait,otomatis,29
-S4404677458,Mu’amalah: Jurnal Hukum Ekonomi Syariah,0.24,terkait,otomatis,71
 S5407049840,Bhinneka Tunggal Ika: Pancasila Jurnal Internasional Berbahasa Indonesia,0.24,keluar,otomatis,29
 S4387285809,Wasathiyyah,0.239,keluar,otomatis,70
-S4387997586,Syariah: Journal of Fiqh Studies,0.239,terkait,otomatis,38
 S4404669855,Tafaqquh,0.239,keluar,otomatis,108
 S4404674079,Syar'ie: Jurnal Pemikiran Ekonomi Islam,0.239,keluar,otomatis,98
 S5407050204,Multidisciplinary Research Studies in Social Sciences,0.239,keluar,otomatis,27
 S5407051188,Nature: Jurnal Lingkungan dan Kelautan Internasional,0.239,keluar,otomatis,20
 S4210185264,JISIP (Jurnal Ilmu Sosial dan Pendidikan),0.238,keluar,otomatis,2096
-S4210202369,Mu'amalat: Jurnal Kajian Hukum Ekonomi Syariah,0.238,terkait,otomatis,84
 S4387281298,Jurnal Kolaboratif Sains,0.238,keluar,otomatis,3582
 S7407077020,Bagelen Community Service,0.238,keluar,otomatis,79
-S4210204405,Al-Tafaqquh: Journal of Islamic Law,0.237,terkait,otomatis,165
 S4210215857,Qawãnïn Journal of Economic Syaria Law,0.237,terkait,otomatis,122
 S4387290508,Journal of Citizenship,0.237,keluar,otomatis,158
-S4210175554,Istidlal: Jurnal Ekonomi dan Hukum Islam,0.236,terkait,otomatis,93
 S4387288609,Proceeding ICMA-SURE,0.236,keluar,otomatis,363
 S7407081003,"Jurnal Heksa (Hukum, Ekonomi dan Studi Agama)",0.236,terkait,otomatis,19
 S4387281966,Journal of Innovation Research and Knowledge,0.234,keluar,otomatis,3383
@@ -1713,16 +1781,13 @@ S4220651856,An Nawawi,0.232,keluar,otomatis,74
 S4387283599,Journal of Comprehensive Science (JCS),0.232,keluar,otomatis,1473
 S7407075255,Global Research and Innovation Journal,0.232,keluar,otomatis,1418
 S4210171753,Jurnal Keamanan Nasional,0.231,keluar,otomatis,175
-S5407039562,Parewa Saraq: Journal of Islamic Law and Fatwa Review,0.231,terkait,otomatis,68
 S7407081521,Central: Journal of Economics and Law,0.231,terkait,otomatis,13
-S4210192371,As-Salam: Jurnal Studi Hukum Islam & Pendidikan,0.23,terkait,otomatis,165
 S4210216968,Jurnal Sosial Teknologi,0.23,keluar,otomatis,1165
 S4387284298,Pahlawan Jurnal Pendidikan-Sosial-Budaya,0.23,keluar,otomatis,183
 S4210208231,Jurnal ABDIMAS STMIK Dharmapala,0.229,keluar,otomatis,85
 S4210230596,Unisia,0.229,keluar,otomatis,738
 S4210233503,"Urecol Journal. Part H: Social, Art, and Humanities",0.229,keluar,otomatis,18
 S4387998038,"PESHUM: Jurnal Pendidikan, Sosial dan Humaniora",0.229,keluar,otomatis,2256
-S4404669679,Journal of Islamic Law and Legal Studies,0.229,terkait,otomatis,25
 S5407050524,Social Sciences Journal,0.229,keluar,otomatis,103
 S7407079837,Al-Mizan Media Universitas Pasundan,0.229,keluar,otomatis,31
 S4387281111,"International Journal of Health, Economics, and Social Sciences (IJHESS)",0.228,keluar,otomatis,1186
@@ -1732,24 +1797,15 @@ S4210238825,INNOVATIVE: Journal Of Social Science Research,0.227,keluar,otomatis
 S4387281908,Journal of Economics Law and Humanities,0.227,terkait,otomatis,101
 S4387287773,Blantika: Multidisciplinary Journal,0.227,keluar,otomatis,422
 S4210210048,Jurnal Penelitian Ilmu Sosial dan Eksakta,0.225,keluar,otomatis,98
-S4210227345,KASBANA: Jurnal Hukum Ekonomi Syariah,0.225,terkait,otomatis,89
 S4387278718,Interdisciplinary Social Studies,0.225,keluar,otomatis,592
-S4394735895,Az-Zarqa': Jurnal Hukum Bisnis Islam,0.225,terkait,otomatis,132
-S5407048361,TADHKIRAH: Jurnal Terapan Hukum Islam dan Kajian Filsafat Syariah,0.225,terkait,otomatis,78
-S5407052147,Al-Faruq: Jurnal Hukum Ekonomi Syariah dan Hukum Islam,0.225,terkait,otomatis,40
 S4210180343,Jurnal Loyalitas Sosial: Journal of Community Service in Humanities and Social Sciences,0.224,keluar,otomatis,50
-S7407077263,JSHI: Jurnal Syariah Hukum Islam,0.224,terkait,otomatis,60
-S4210209258,AL - BAY': Jurnal Hukum Ekonomi Syariah,0.222,terkait,otomatis,55
-S4210236665,Al-Watsiqah: Jurnal Hukum Ekonomi Syari'ah,0.222,terkait,otomatis,12
 S5407033747,Journal Psikologi Forensik Indonesia,0.222,keluar,otomatis,45
 S5407050162,Journal of Literature Review,0.222,keluar,otomatis,175
-S7407055712,Santara: Journal of Islamic Law and Humanity,0.222,terkait,otomatis,15
 S4389157985,JURNAL ILMIAH PENELITIAN MAHASISWA,0.221,keluar,otomatis,1590
 S4387282694,Jurnal Moralita: Jurnal Pendidikan Pancasila dan Kewarganegaraan,0.22,keluar,otomatis,124
 S7407075314,INTERNATIONAL JOURNAL OF SOCIETY REVIEWS,0.22,keluar,otomatis,743
 S7407075380,Jurnal Ilmu Sosial dan Humaniora,0.22,keluar,otomatis,728
 S4387291468,"JURNAL PENDIDIKAN, HUMANIORA, LINGUISTIK DAN SOSIAL (JAGADDHITA)",0.219,keluar,otomatis,43
-S4404669461,Muawadah Jurnal Hukum Ekonomi Syariah,0.219,terkait,otomatis,61
 S4404675103,Konstruksi Sosial : Jurnal Penelitian Ilmu Sosial,0.218,keluar,otomatis,101
 S4210170191,Jurnal sosial dan sains,0.217,keluar,otomatis,1075
 S4210178106,Syntax Literate Jurnal Ilmiah Indonesia,0.217,keluar,otomatis,4454
@@ -1764,7 +1820,6 @@ S4387283793,Priviet Social Sciences Journal,0.214,keluar,otomatis,848
 S4394736551,JOURNAL SAINS STUDENT RESEARCH,0.214,keluar,otomatis,1710
 S5407045777,International Journal of Social Research,0.213,keluar,otomatis,84
 S5407045407,Jurnal Ilmu Sosial dan Budaya Indonesia,0.212,keluar,otomatis,89
-S7407081519,Al-Muamalat: Journal of Islamic Economics Law,0.212,terkait,otomatis,98
 S4210203249,Journal La Sociale,0.211,keluar,otomatis,626
 S4210217511,Egalita Jurnal Kesetaraan dan Keadilan Gender,0.211,keluar,otomatis,190
 S4387282427,Jurnal Multidisipliner Bharasa,0.211,keluar,otomatis,60
@@ -1779,18 +1834,15 @@ S4210204518,Juripol (Jurnal Institusi Politeknik Ganesha Medan),0.208,keluar,oto
 S4210221116,Britain International of Humanities and Social Sciences (BIoHS) Journal,0.208,keluar,otomatis,280
 S4210236386,Indonesia Berdaya,0.208,keluar,otomatis,838
 S4404663908,Abdurrauf Social Science,0.208,keluar,otomatis,46
-S4210206784,Prosiding Hukum Ekonomi Syariah,0.207,keluar,otomatis,537
 S4387280989,Abdimas Awang Long,0.207,keluar,otomatis,168
 S5406977012,Avesina: Media Informasi Ilmiah Universitas Islam Al-Azhar,0.207,keluar,otomatis,10
 S4210195193,Prosiding Seminar Nasional Penelitian dan Pengabdian kepada Masyarakat,0.206,keluar,otomatis,87
 S4387292412,INTERNATIONAL SEMINAR,0.206,keluar,otomatis,388
 S5407048535,SEED: Journal of Scientific Research,0.206,keluar,otomatis,21
-S4387282421,Al Itmamiy Jurnal Hukum Ekonomi Syariah (Muamalah),0.205,terkait,otomatis,67
 S7407079241,Jurnal Wacana Sosial Nusantara,0.205,keluar,otomatis,45
 S7407081523,JURNAL ARJUNA,0.205,keluar,otomatis,13
 S4387281857,Jurnal Abdimas Le Mujtamak,0.204,keluar,otomatis,58
 S4387282499,"Jurnal Sosial, Politik dan Budaya (SOSPOLBUD)",0.204,keluar,otomatis,80
-S4387289100,MIZANUNA: Jurnal Hukum Ekonomi Syariah,0.204,terkait,otomatis,46
 S4390963344,Jurnal Inovasi Global,0.204,keluar,otomatis,516
 S4404673482,Abdurrauf Journal of Islamic Studies,0.204,keluar,otomatis,94
 S4210192847,Al-Maslahah Jurnal Ilmu Syariah,0.203,terkait,otomatis,95
@@ -1798,13 +1850,10 @@ S4404675537,Journal of Youth Research and Studies,0.203,keluar,otomatis,64
 S7407057629,SS&H: Studies in Social Sciences and Humanities,0.203,keluar,otomatis,40
 S4210171614,SOLID,0.202,keluar,otomatis,52
 S4210200266,Jurnal Ilmiah Muqoddimah Jurnal Ilmu Sosial Politik dan Hummaniora,0.202,keluar,otomatis,1126
-S4220651089,Maliyah: Jurnal Hukum Bisnis Islam,0.2,terkait,otomatis,89
 S4404676368,JAHE Jurnal Akuntansi Hukum dan Edukasi,0.2,terkait,otomatis,185
-S5407044388,Fakta: Forum Aktual Ahwal Al-Syakhsiyah,0.2,keluar,otomatis,20
 S5407049826,Journal of Islamic Legal Thought and Jurisprudence,0.2,terkait,otomatis,10
 S5407055039,Applied Environmental Sustainability and Technology,0.2,keluar,otomatis,10
 S5407055832,JISRev: Journal of Islamic Studies Review,0.2,keluar,otomatis,34
-S4210224333,JURNAL HUKUM EKONOMI SYARIAH,0.199,keluar,otomatis,132
 S5407045625,Nusantara Mengabdi Kepada Negeri,0.199,keluar,otomatis,103
 S4210236358,Warta Dharmawangsa,0.198,keluar,otomatis,982
 S7407077730,Pengetahuan dari Perempuan,0.198,keluar,otomatis,47
@@ -1815,7 +1864,6 @@ S4210214537,Indonesian Journal of Intellectual Publication,0.194,keluar,otomatis
 S4210196460,SIASAT,0.192,keluar,otomatis,173
 S4386621961,Journal of Administration and International Development,0.192,keluar,otomatis,88
 S7407057966,Postmodernism Indonesian Journal of Multidisciplinary Islamic Studies,0.192,keluar,otomatis,39
-S4210178798,Al-Mizan: Jurnal Hukum dan Ekonomi Islam,0.191,keluar,otomatis,149
 S4210239211,"Berumpun: International Journal of Social, Politics, and Humanities",0.191,keluar,otomatis,107
 S7407077979,BESTARI: Jurnal Pengabdian kepada Masyarakat,0.191,keluar,otomatis,87
 S4387289537,International Journal of Islamic Studies,0.189,keluar,otomatis,42
@@ -1824,10 +1872,8 @@ S7407081515,Journal of Artificial Intelligence and Legal Technology,0.189,keluar
 S4394736003,Indonesian Journal of Multidisciplinary Science,0.188,keluar,otomatis,750
 S5407040932,Ameena Journal,0.188,keluar,otomatis,197
 S7407057349,KATALIS: Jurnal Inovasi Pengabdian Masyarakat,0.188,keluar,otomatis,25
-S4210206726,Al-Mustashfa: Jurnal Penelitian Hukum Ekonomi Syariah,0.187,keluar,otomatis,267
 S4210231218,El-Hekam,0.187,keluar,otomatis,168
 S4387281775,SPECTRUM: Journal of Gender and Children Studies,0.187,keluar,otomatis,47
-S4387997591,Jurnal Hukum Ekonomi Syariah (JHESY),0.187,keluar,otomatis,163
 S7407066518,"International Conference on Health Science, Green Economics, Educational Review and Technology",0.187,keluar,otomatis,374
 S5407052399,Journal I La Galigo: Public Administration Journal,0.186,keluar,otomatis,113
 S7407075473,INJOSEDU: International Journal of Social and Education,0.186,keluar,otomatis,360
@@ -1852,11 +1898,10 @@ S4210226527,QAWWAM,0.18,keluar,otomatis,20
 S4306504995,Budapest International Research and Critics Institute (BIRCI-Journal): Humanities and Social Sciences,0.18,keluar,otomatis,1971
 S4387278923,Journal of Gender and Social Inclusion in Muslim Societies,0.18,keluar,otomatis,66
 S5407029304,Jurnal Ar Ro'is Mandalika (Armada),0.18,keluar,otomatis,315
+S4210238423,Jurnal Kajian Agama Hukum dan Pendidikan Islam (KAHPI),0.179,keluar,otomatis,32
 S7407063960,JURIST: Jurnal Ilmu Hukum dan Ilmu Politik,0.179,keluar,otomatis,41
 S7407076253,Cangkal : Jurnal Ilmu Sosial Dan Humaniora,0.179,keluar,otomatis,115
-S7407079262,Hukum dan Masyarakat Berbasis Islam Terapan (HUMANITER),0.179,keluar,otomatis,34
 S7407081196,Jurnal Al-Mashrafiyah Perbankan Syariah,0.179,keluar,otomatis,13
-S4210208763,Invest Journal of Sharia & Economic Law,0.178,keluar,otomatis,79
 S5407051078,SiRad: Pelita Wawasan,0.178,keluar,otomatis,80
 S4404664197,International Journal of Cultural and Social Science,0.177,keluar,otomatis,536
 S5407050155,Journal of Civic and Character Education,0.177,keluar,otomatis,30
@@ -1869,20 +1914,14 @@ S4210203852,Jurnal Pendidikan Kewarganegaraan,0.175,keluar,otomatis,108
 S4387279219,Journal of Peasants’ Rights,0.175,keluar,otomatis,36
 S4387287014,Jurnal Pengabdian West Science,0.175,keluar,otomatis,697
 S5407052636,JURNAL INOVASI HASIL PENGABDIAN (JIHAN),0.175,keluar,otomatis,75
-S7407078728,JURNAL BURHANI: Kajian Penelitian Hukum dan Muamalah,0.175,keluar,otomatis,19
 S7407081497,Journal of Education and Community Service,0.175,keluar,otomatis,15
 S7407075514,Jurnal Kesehatan,0.174,keluar,otomatis,306
-S7407079537,El-Sahm: Jurnal Hukum Ekonomi Syariah,0.174,keluar,otomatis,29
 S4210172289,Aspirasi: Jurnal Masalah-masalah Sosial,0.173,keluar,otomatis,237
-S4210236656,Jurnal Kajian Hukum Islam,0.173,keluar,otomatis,26
 S5407045377,Indonesian Journal of Islamic and Social Science,0.173,keluar,otomatis,45
 S4210181204,Devotion: Journal of Research and Community Service,0.172,keluar,otomatis,847
 S4210189815,Postgraduated Community Service Journal,0.172,keluar,otomatis,47
 S4210207121,Customs Research and Applications Journal,0.172,keluar,otomatis,38
-S4220650886,J-Alif: Jurnal Penelitian Hukum Ekonomi Syariah dan Budaya Islam,0.172,keluar,otomatis,133
-S4387289409,At-Ta'awun: Jurnal Mu'amalah dan Hukum Islam,0.172,keluar,otomatis,33
 S5407049957,Jejak digital: Jurnal Ilmiah Multidisiplin,0.172,keluar,otomatis,1811
-S4386621886,Al-'Aqdu: Journal of Islamic Economics Law,0.171,keluar,otomatis,60
 S4387285922,Indonesian Journal of Society Development,0.17,keluar,otomatis,163
 S5407033269,PROSIDING UNIVERSITAS DHARMAWANGSA,0.17,keluar,otomatis,44
 S7407090064,Advanced Studies in Law Policy Innovation and Institutional Reform,0.17,keluar,otomatis,23
@@ -1901,7 +1940,6 @@ S4210207648,Al-Ijtima`i: International Journal of Government and Social Science,
 S4306516644,JURNAL EDUCATION AND DEVELOPMENT,0.167,keluar,otomatis,2904
 S4387282178,CONSILIUM: Jurnal Adminitrasi dan Kebijakan Publik,0.167,keluar,otomatis,10
 S5407051754,Journal of Literacy and Education,0.167,keluar,otomatis,15
-S7407057205,Journal of Islamic Law on Digital Economy and Business,0.167,keluar,otomatis,26
 S7407057292,Jurnal Pajak dan Akuntansi,0.167,keluar,otomatis,10
 S7407059341,"AL-MUNAWWIR: Jurnal Komunikasi, Pendidikan, & Syari'ah",0.167,keluar,otomatis,12
 S7407075509,Jurnal Salome : Multidisipliner Keilmuan,0.167,keluar,otomatis,298
@@ -1917,33 +1955,23 @@ S4210179562,IKRA-ITH HUMANIORA: Jurnal Sosial dan Humaniora,0.164,keluar,otomati
 S5407052345,"Jurnal Risalah Addariyah: Studi Ilmu-Ilmu Keislaman, Pendidikan dan Sosial Kemasyarakatan",0.163,keluar,otomatis,42
 S7407056057,Journal of University Students in Multidisciplinary Subject,0.163,keluar,otomatis,24
 S7407066186,Cross-border,0.163,keluar,otomatis,542
-S4210185865,Al-Iktisab: Journal of Islamic Economic Law,0.162,keluar,otomatis,89
 S4210239744,Jurnal Syntax Fusion,0.162,keluar,otomatis,379
 S4387282223,Jurnal Suara Pengabdian 45,0.162,keluar,otomatis,148
-S4387290794,Al-fiqh,0.162,keluar,otomatis,90
-S4390296829,Jurnal Hukum Ekonomi Syariah: AICONOMIA,0.162,keluar,otomatis,56
 S7407066099,Forum Ilmiah Indonusa,0.162,keluar,otomatis,644
 S4210220940,Jurnal Abdimas Imigrasi,0.161,keluar,otomatis,85
 S4387280041,Jurnal Pengadaan Barang/Jasa,0.161,keluar,otomatis,33
-S4387282580,"Jurnal Al-Kharaj: Studi Ekonomi Syariah, Muamalah, dan Hukum Ekonomi",0.161,keluar,otomatis,77
-S7407076523,JAWI : Journal of Ahkam Wa Iqtishad,0.161,keluar,otomatis,91
 S4210173751,Journal Sampurasun: Interdisciplinary Studies for Cultural Heritage,0.16,keluar,otomatis,132
 S4210190981,Jurnal Perkotaan,0.16,keluar,otomatis,108
-S4210202490,Ar-Risalah Media Keislaman Pendidikan dan Hukum Islam,0.16,keluar,otomatis,297
 S4390296662,Journal Of Mental Health And Social Rehabilitation,0.16,keluar,otomatis,40
-S7407077736,Ats-Tsarwah: Jurnal Hukum Ekonomi Islam,0.16,keluar,otomatis,55
 S4210181709,PREDESTINATION: Journal of Society and Culture,0.159,keluar,otomatis,62
 S4210206293,Tafáqquh: Jurnal Penelitian Dan Kajian Keislaman,0.159,keluar,otomatis,237
 S4210218568,AT-TASYRI': JURNAL ILMIAH PRODI MUAMALAH,0.159,keluar,otomatis,135
 S4387282777,Golden Ratio of Data in Summary,0.159,keluar,otomatis,539
 S4404678026,Jurnal Multidisiplin Sosial dan Humaniora,0.159,keluar,otomatis,30
-S5407045622,Equality: Journal of Islamic Law (EJIL),0.159,keluar,otomatis,66
 S4210171898,Jurnal Pamator: Jurnal Ilmiah Universitas Trunojoyo,0.158,keluar,otomatis,295
 S4387283420,Indonesian Journal Education,0.158,keluar,otomatis,133
 S4390296697,MUEAMALA JOURNAL,0.158,keluar,otomatis,19
-S4404668892,Iqtishod: Jurnal Pemikiran dan Hukum Ekonomi Syariah,0.158,keluar,otomatis,115
 S5407041453,Strata Social and Humanities Studies,0.158,keluar,otomatis,66
-S7407081457,Jumhuria: Jurnal Hukum Ekonomi Syariah,0.158,keluar,otomatis,19
 S4210199033,Asia-Pacific Journal of Public Policy,0.157,keluar,otomatis,81
 S4210210936,Jurnal Syntax Admiration,0.157,keluar,otomatis,1470
 S4387282799,Jurnal Transformasi Administrasi,0.157,keluar,otomatis,121
@@ -1960,11 +1988,11 @@ S4387289568,Wacana Umat,0.154,keluar,otomatis,21
 S5407042045,ENLEKTURER: Journal of Islamic Studies,0.154,keluar,otomatis,39
 S7407075801,Proceedings of the International Conference on Multidisciplinary Science (INTISARI),0.154,keluar,otomatis,135
 S7407076761,Prosiding Keislaman dan Sains,0.154,keluar,otomatis,38
-S4210171476,"Jurnal Darussalam: Jurnal Pendidikan, Komunikasi dan Pemikiran Hukum Islam",0.153,keluar,otomatis,362
 S4404670313,Tasyri,0.153,keluar,otomatis,95
 S4387282732,PROSIDING SERINA,0.152,keluar,otomatis,25
 S4387287158,SINTESA: Jurnal Kajian Islam dan Sosial Keagamaan,0.152,keluar,otomatis,11
 S4387290056,JURNAL SAINS SOSIAL DAN HUMANIORA (JSSH),0.152,keluar,otomatis,146
+S4387290201,At-Tasyrih: jurnal pendidikan dan hukum Islam,0.152,keluar,otomatis,40
 S5407031838,Al-Iftah: Journal of Islamic studies and society,0.152,keluar,otomatis,92
 S7407076762,Journal of Student Collaboration Research,0.152,keluar,otomatis,98
 S4210174591,Asia Pacific Fraud Journal,0.151,keluar,otomatis,260
@@ -1977,7 +2005,6 @@ S4210176045,VIDYA WERTTA: Media Komunikasi Universitas Hindu Indonesia,0.15,kelu
 S4210197896,EMPATI: Jurnal Ilmu Kesejahteraan Sosial,0.15,keluar,otomatis,155
 S4220651299,Eligible: Journal of Social Sciences,0.15,keluar,otomatis,21
 S4394736599,Jurnal Sipakatau: Inovasi Pengabdian Masyarakat,0.15,keluar,otomatis,216
-S7407055793,Al-Fiqh: Journal of Contemporary Islamic Law,0.15,keluar,otomatis,20
 S4210171250,Eduvest - Journal Of Universal Studies,0.149,keluar,otomatis,3417
 S4387292521,GIC Proceeding,0.149,keluar,otomatis,66
 S4394708407,MUARA: Jurnal Manajemen Pelayaran Nasional,0.149,keluar,otomatis,61
@@ -1991,7 +2018,6 @@ S4404677771,Karimah Tauhid,0.148,keluar,otomatis,2437
 S5407047976,International Journal of Asia Pacific Community Service,0.148,keluar,otomatis,31
 S5407054418,Jurnal Pelita Raya,0.148,keluar,otomatis,26
 S7407055730,An-Nahdhah | Jurnal Ilmiah Keagamaan dan Kemasyarakatan,0.148,keluar,otomatis,113
-S5407026842,AL-BAYAN: JURNAL HUKUM DAN EKONOMI ISLAM,0.147,keluar,otomatis,72
 S5407050435,Journal of Society and Scientific Studies,0.147,keluar,otomatis,39
 S4210210189,Muslim Heritage,0.146,keluar,otomatis,196
 S5407051608,Ar-Rasyid: Jurnal Publikasi Penelitian Ilmiah,0.146,keluar,otomatis,331
@@ -2037,7 +2063,6 @@ S4387285292,JOURNAL SCIENTIFIC OF MANDALIKA (JSM),0.138,keluar,otomatis,803
 S4387285301,JURNAL SETIA PANCASILA,0.138,keluar,otomatis,69
 S4387997434,Journal of Gender Equality Disability Social Inclusion and Children,0.138,keluar,otomatis,37
 S5407044361,EMPOWERMENT: Jurnal Pengabdian Kepada Masyarakat,0.138,keluar,otomatis,29
-S5407048085,Journal of Islamic Economic and Law (JIEL),0.138,keluar,otomatis,38
 S7407066116,BULLET : Jurnal Multidisiplin Ilmu,0.138,keluar,otomatis,621
 S7407081352,"Tajug: Jurnal Pemikiran Islam, Sosial, dan Humaniora",0.138,keluar,otomatis,11
 S4387285346,Lisyabab: Jurnal Studi Islam dan Sosial,0.137,keluar,otomatis,193
@@ -2071,7 +2096,6 @@ S4210235973,Jurnal Anifa: Studi Gender dan Anak,0.133,keluar,otomatis,76
 S4386621815,Glosains: Jurnal Sains Global Indonesia,0.133,keluar,otomatis,422
 S4387282608,Jurnal Penelitian dan Pengabdian Masyarakat Jotika,0.133,keluar,otomatis,61
 S4387291326,As-Syifa: Journal of Islamic Studies and History,0.133,keluar,otomatis,87
-S4389157796,Economic: Jurnal Ekonomi dan Hukum Islam,0.133,keluar,otomatis,33
 S5407044473,PERSEPTIF: Jurnal Ilmu Sosial dan Humaniora,0.133,keluar,otomatis,148
 S5407048065,AGORA,0.133,keluar,otomatis,386
 S5407050626,Kalao’s Maritime Journal,0.133,keluar,otomatis,70
@@ -2132,7 +2156,6 @@ S4404661651,Serunai,0.125,keluar,otomatis,46
 S4404673842,SocioHumania: Journal of Social Humanities Studies,0.125,keluar,otomatis,25
 S7407055833,Jurnal Identitas,0.125,keluar,otomatis,36
 S7407121651,"Legal Systems, Justice, and Governance in Contemporary Society",0.125,keluar,otomatis,20
-S4210186561,AL IQTISHADIYAH JURNAL EKONOMI SYARIAH DAN HUKUM EKONOMI SYARIAH,0.124,keluar,otomatis,119
 S4210234605,Integralistik,0.124,keluar,otomatis,125
 S4387286901,Jurnal Karya Ilmiah Multidisiplin (JURKIM),0.124,keluar,otomatis,100
 S4394735907,"Al Yasini: Jurnal Keislaman, Sosial, hukum dan Pendidikan",0.124,keluar,otomatis,268
@@ -2145,7 +2168,6 @@ S4210171959,Sawwa: Jurnal Studi Gender,0.123,keluar,otomatis,203
 S4210191128,DEDIKASI,0.123,keluar,otomatis,64
 S4210198257,"JURNAL KAJIAN PEMERINTAH: Journal Of Government, Social and Politics",0.123,keluar,otomatis,217
 S4387287381,Indonesian Journal of Contemporary Multidisciplinary Research,0.123,keluar,otomatis,263
-S4394736385,Sharia Oikonomia Law Journal,0.123,keluar,otomatis,100
 S4404660627,Journal of Indonesian Islamic Studies,0.123,keluar,otomatis,215
 S4210183022,SOSIOEDUKASI: JURNAL ILMIAH ILMU PENDIDIKAN DAN SOSIAL,0.122,keluar,otomatis,1494
 S4210194200,Jurnal Hadratul Madaniyah,0.122,keluar,otomatis,161
@@ -2154,7 +2176,6 @@ S4404660815,Critical Issue of Sustainable Future,0.122,keluar,otomatis,33
 S5406994211,Jurnal Dwija Kusuma,0.122,keluar,otomatis,50
 S7407075784,NETIZEN: JOURNAL OF SOCIETY AND BUSSINESS,0.122,keluar,otomatis,182
 S7407077994,Jurnal Ekonomi dan Sosial Pembangunan,0.122,keluar,otomatis,47
-S7407079040,UQUDUNA: Jurnal Hukum dan Ekonomi Syariah,0.122,keluar,otomatis,32
 S4210235015,HIKMATUNA: Journal for Integrative Islamic Studies,0.121,keluar,otomatis,208
 S4387291505,Enrichment: Journal of Multidisciplinary Research and Development,0.121,keluar,otomatis,659
 S4387292556,Pubmedia Social Sciences and Humanities,0.121,keluar,otomatis,214
@@ -2171,7 +2192,6 @@ S4387282798,Jurnal Pusat Studi Pendidikan Rakyat,0.119,keluar,otomatis,172
 S4393918648,Sosio Informa,0.119,keluar,otomatis,336
 S4210178716,Jurnal Cakrawala Ilmiah,0.118,keluar,otomatis,1516
 S4210236741,Indonesian Rich Journal,0.118,keluar,otomatis,20
-S4387292495,"HEI EMA: Jurnal Riset Hukum, Ekonomi Islam, Ekonomi, Manajemen dan Akuntansi",0.118,keluar,otomatis,125
 S4404664128,Jurnal Riseta Soshum,0.118,keluar,otomatis,29
 S7407075236,JPIM: Jurnal Penelitian Ilmiah Multidisipliner,0.118,keluar,otomatis,2272
 S4210193500,Tebuireng: Journal of Islamic Studies and Society,0.117,keluar,otomatis,97
@@ -2204,7 +2224,6 @@ S7407077077,AZZAHRA: Scientific Journal of Social and Humanities,0.114,keluar,ot
 S7407077933,"Samawa (Sakinah, Mawaddah Warahmah)",0.114,keluar,otomatis,54
 S4210206790,Ijtimā iyya Journal of Muslim Society Research,0.113,keluar,otomatis,187
 S4210208566,SOSIOHUMANITAS,0.113,keluar,otomatis,48
-S4220650848,At-Tasyri': Jurnal Hukum dan Ekonomi Syariah,0.113,keluar,otomatis,88
 S4387287241,IKHLAS: Jurnal Pengabdian Dosen dan Mahasiswa,0.113,keluar,otomatis,87
 S4389158125,Belalek,0.113,keluar,otomatis,56
 S4390963370,Journal of Mandalika Social Science,0.113,keluar,otomatis,101
@@ -2230,7 +2249,6 @@ S7407063101,Journal of Nusantara Economy,0.111,keluar,otomatis,47
 S7407064934,Administratie: Jurnal Administrasi Publik,0.111,keluar,otomatis,12
 S7407078044,Masterpiece,0.111,keluar,otomatis,99
 S7407078119,Jurnal Kyberman,0.111,keluar,otomatis,45
-S4210187909,Adzkiya: Jurnal Hukum dan Ekonomi Syariah,0.11,keluar,otomatis,135
 S4210198183,International Journal of Social Science and Religion (IJSSR),0.11,keluar,otomatis,198
 S4387284110,Jurnal Media Administrasi,0.11,keluar,otomatis,153
 S4394736200,SETARA: Jurnal Studi Gender dan Anak,0.11,keluar,otomatis,101
@@ -2252,7 +2270,6 @@ S5407052739,Moccasin Journal De Public Perspective,0.108,keluar,otomatis,55
 S4210190636,El-Mujtama: Jurnal Pengabdian Masyarakat,0.107,keluar,otomatis,1062
 S4210225133,Populis: Jurnal Sosial dan Humaniora,0.107,keluar,otomatis,188
 S4220651042,Himmah: Jurnal Kajian Islam Kontemporer,0.107,keluar,otomatis,74
-S4387282350,Milkiyah: Jurnal Hukum Ekonomi Syariah,0.107,keluar,otomatis,55
 S4387292792,SCIENTIA JOURNAL: Jurnal Ilmiah Mahasiswa,0.107,keluar,otomatis,593
 S4390297032,SABDAMAS,0.107,keluar,otomatis,83
 S5407043718,Jurnal Multidisiplin Borobudur,0.107,keluar,otomatis,13
@@ -2320,14 +2337,12 @@ S4387286928,The International Journal of Education Management and Sociology,0.1,
 S4387997826,Indonesian Journal of Social Development,0.1,keluar,otomatis,59
 S4394735962,Pena Jurnal Ilmu Pengetahuan dan Teknologi,0.1,keluar,otomatis,369
 S4404663346,Jurnal Ilmiah Multidisipliner,0.1,keluar,otomatis,2173
-S5407050012,SALSABIL: Journal of Sharia and Economic Law,0.1,keluar,otomatis,20
 S5407050730,Darajatuna: Interdisciplinary Journal of Islamic Studies,0.1,keluar,otomatis,10
 S5407052628,Outline Journal of Community Development,0.1,keluar,otomatis,117
 S5407053656,Mabahits Al-Uqud,0.1,keluar,otomatis,20
 S5407055527,Telukawur Journal of Legal Community Empowerment,0.1,keluar,otomatis,10
 S7407063296,Dirasat: Journal of Islamic Studies,0.1,keluar,otomatis,44
 S7407064818,Jurnal Exact: Interdisciplinary Studies,0.1,keluar,otomatis,33
-S7407081752,el-Qist : Jurnal Ekonomi Syariah dan Hukum Islam,0.1,keluar,otomatis,10
 S7407155343,Interdisciplinary Journal of Social Innovation and Humanity,0.1,keluar,otomatis,10
 S4210194027,eScience Humanity Journal,0.099,keluar,otomatis,214
 S4210212591,JDKP Jurnal Desentralisasi dan Kebijakan Publik,0.099,keluar,otomatis,72
@@ -2367,7 +2382,6 @@ S4210203578,Inovasi Pembangunan: Jurnal Kelitbangan,0.095,keluar,otomatis,268
 S4210237114,At-Tafkir,0.095,keluar,otomatis,120
 S4387291839,Civil Service Journal,0.095,keluar,otomatis,23
 S4404677704,Jurnal Intervensi Sosial,0.095,keluar,otomatis,53
-S5407034971,Proceeding of Annual Conference on Islamic Economy and Law,0.095,keluar,otomatis,119
 S5407039591,Aksaqila International Humanities and Social Sciences [AIHSS] Journal,0.095,keluar,otomatis,49
 S5407041239,Jurnal Multidisiplin Indonesia,0.095,keluar,otomatis,277
 S5407046343,AL-MA'LUMAT: JURNAL ILMU-ILMU KEISLAMAN,0.095,keluar,otomatis,41
@@ -2389,7 +2403,6 @@ S4387997643,Intellektika: Jurnal Ilmiah Mahasiswa,0.093,keluar,otomatis,291
 S4394736446,Garuda: Jurnal Pendidikan Kewarganegaraan Dan Filsafat,0.093,keluar,otomatis,240
 S4404674599,Jurnal Bakti Humaniora,0.093,keluar,otomatis,45
 S5407045708,Saneskara: Journal of Social Studies,0.093,keluar,otomatis,30
-S5407049891,Hidayah: Cendekia Pendidikan Islam dan Hukum Syariah,0.093,keluar,otomatis,67
 S5407050168,Indigenous Southeast Asian and Ethnic Studies,0.093,keluar,otomatis,18
 S7407081232,INDONESIAN JOURNAL OF SOCIAL POLITIC AND POLICY STUDIES,0.093,keluar,otomatis,16
 S4210179818,Islamika: Jurnal Ilmu-Ilmu Keislaman,0.092,keluar,otomatis,225
@@ -2399,7 +2412,6 @@ S4387279408,Jurnal Pallangga Praja (JPP),0.092,keluar,otomatis,83
 S4387284432,Jurnal Administrasi Sosial dan Humaniora,0.092,keluar,otomatis,172
 S4387286086,JETISH: Journal of Education Technology Information Social Sciences and Health,0.092,keluar,otomatis,866
 S4387291255,Jurnal Global Futuristik,0.092,keluar,otomatis,65
-S4387292631,"Al-Arfa: Journal of Sharia, Islamic Economics and Law",0.092,keluar,otomatis,45
 S4404662868,Journal of International Relations Diponegoro,0.092,keluar,otomatis,521
 S4210203417,JESS (Journal of Education on Social Science),0.091,keluar,otomatis,160
 S4210207059,Jurnal Ilmiah Ilmu Sosial,0.091,keluar,otomatis,202
@@ -2531,7 +2543,6 @@ S4404669605,Jurnal Bakti Dirgantara,0.081,keluar,otomatis,54
 S5407052428,JURNAL EKONOMI DAN BISNIS (EKOBIS-DA),0.081,keluar,otomatis,90
 S5407053437,Community Service Articles,0.081,keluar,otomatis,26
 S5407055620,Al-Hikmah: International Journal of Islamic Studies,0.081,keluar,otomatis,73
-S7407053941,Journal of Islamic Education and Law,0.081,keluar,otomatis,42
 S7407077929,Wasatha: Jurnal Studi Islam dan Humaniora,0.081,keluar,otomatis,68
 S4210178359,Jurnal Kajian Ilmiah,0.08,keluar,otomatis,339
 S4210179485,Jurnal Perempuan,0.08,keluar,otomatis,392
@@ -2575,7 +2586,6 @@ S4210219759,"FIKRI: Jurnal Kajian Agama, Sosial dan Budaya",0.077,keluar,otomati
 S4210226953,Jurnal Ilmu Pemerintahan Suara Khatulistiwa,0.077,keluar,otomatis,142
 S4210231132,Dauliyah Journal of Islamic and International Affairs,0.077,keluar,otomatis,124
 S4210236625,YINYANG: Jurnal Studi Islam Gender dan Anak,0.077,keluar,otomatis,319
-S4387282518,I-BEST: Islamic Banking & Economic Law Studies,0.077,keluar,otomatis,45
 S4387291715,JURNAL ILMIAH RESEARCH AND DEVELOPMENT STUDENT,0.077,keluar,otomatis,199
 S4387292185,MUC Tax Journal,0.077,keluar,otomatis,46
 S4393917999,Jurnal Ilmiah Niagara,0.077,keluar,otomatis,161
@@ -2645,7 +2655,6 @@ S5407033126,Journal Socio Humanities Review,0.073,keluar,otomatis,31
 S5407044670,"Diplomasi: Jurnal Demokrasi, Pemerintahan dan Pemberdayaan Masyarakat",0.073,keluar,otomatis,99
 S5407046573,Journal of Economics and Development,0.073,keluar,otomatis,34
 S5407046844,Educommunity Jurnal Pengabdian Masyarakat,0.073,keluar,otomatis,54
-S7407063198,Saqifah: Jurnal Hukum Ekonomi Syariah,0.073,keluar,otomatis,32
 S7407075678,NAAFI: JURNAL ILMIAH MAHASISWA,0.073,keluar,otomatis,215
 S7407076386,JURNAL ILMIAH UNSTAR ROTE,0.073,keluar,otomatis,96
 S4210186496,PALASTREN Jurnal Studi Gender,0.072,keluar,otomatis,208
@@ -2751,7 +2760,6 @@ S4404674752,Journal of Knowledge and Collaboration,0.068,keluar,otomatis,110
 S5407020569,JURNAL PERPAJAKAN,0.068,keluar,otomatis,44
 S5407039428,MASHLAHAH,0.068,keluar,otomatis,68
 S5407045704,WISSEN: Jurnal Ilmu Sosial dan Humaniora,0.068,keluar,otomatis,279
-S7407053659,FIQHUL HADITS: Jurnal Kajian Hadits dan Hukum Islam,0.068,keluar,otomatis,39
 S7407078960,Caraka: Jurnal Pengabdian Kepada Masyarakat,0.068,keluar,otomatis,31
 S7407079758,BERDAYA : Jurnal Pengabdian kepada Masyarakat,0.068,keluar,otomatis,37
 S4210178194,MIQOT: Jurnal Ilmu-ilmu Keislaman,0.067,keluar,otomatis,330
@@ -2802,7 +2810,6 @@ S4210232064,Journal of Public Administration and Local Governance,0.065,keluar,o
 S4210233518,Frequency of International Relations (FETRIAN),0.065,keluar,otomatis,77
 S4210239129,Harmoni,0.065,keluar,otomatis,390
 S4220651429,Jurnal Ilmiah Kebijakan dan Pelayanan Pekerjaan Sosial (Biyan),0.065,keluar,otomatis,82
-S4387290201,At-Tasyrih: jurnal pendidikan dan hukum Islam,0.065,keluar,otomatis,40
 S4387290228,Glossary: Jurnal Ekonomi Syariah,0.065,keluar,otomatis,36
 S4387292337,Siber Journal of Advanced Multidisciplinary,0.065,keluar,otomatis,161
 S4394736476,Kajian Hubungan Internasional,0.065,keluar,otomatis,75
@@ -2832,7 +2839,6 @@ S4210222092,Islamic Review: Jurnal Riset dan Kajian Keislaman,0.064,keluar,otoma
 S4210230102,ISLAM TRANSFORMATIF: Journal of Islamic Studies,0.064,keluar,otomatis,150
 S4220651099,Blockchain Frontier Technology,0.064,keluar,otomatis,123
 S4386622034,Seminar Nasional Teknologi dan Multidisiplin Ilmu (SEMNASTEKMU),0.064,keluar,otomatis,205
-S4387278834,ILTIZAMAT: Journal of economic sharia law and business studies,0.064,keluar,otomatis,81
 S4387283424,EKSYA: Jurnal Ekonomi Syariah,0.064,keluar,otomatis,164
 S4387283953,Al-Hisbah Jurnal Ekonomi Syariah,0.064,keluar,otomatis,54
 S4387289059,Abdimas Indonesian Journal,0.064,keluar,otomatis,406
@@ -2963,7 +2969,6 @@ S5407055916,Jurnal Kajian dan Inovasi Ilmu (JKII),0.059,keluar,otomatis,22
 S7407079061,JOCITIS-Journal Science Infomatica and Robotics,0.059,keluar,otomatis,30
 S7407079447,Jama (Jurnal Manajemen Ekonomi dan Bisnis),0.059,keluar,otomatis,32
 S7407080432,Fintech : Journal of Islamic Finance,0.059,keluar,otomatis,17
-S7407081215,Al Hakim: Jurnal Hukum dan Ekonomi Syariah,0.059,keluar,otomatis,12
 S4210169189,Journal Publicuho,0.058,keluar,otomatis,1071
 S4210172060,Jurnal Kajian dan Pengembangan Umat,0.058,keluar,otomatis,129
 S4210176859,JPPI (Jurnal Penelitian Pendidikan Indonesia),0.058,keluar,otomatis,1245
@@ -3181,7 +3186,6 @@ S4404664236,Acceleration: Multidisciplinary Research Journal,0.05,keluar,otomati
 S5407013017,Masyarakat Demokrasi - Jurnal Ilmiah Administrasi Publik,0.05,keluar,otomatis,35
 S5407027012,Jurnal Politique,0.05,keluar,otomatis,72
 S5407041014,AL-AMWAL: Jurnal Ekonomi dan Perbankan Syariah,0.05,keluar,otomatis,35
-S5407046878,AQaduna: Jurnal Hukum Ekonomi Syariah,0.05,keluar,otomatis,24
 S5407048468,Jurnal Mahasiswa Pemerintahan,0.05,keluar,otomatis,220
 S7407079033,Abdimas: Jurnal Pengabdian Masyarakat,0.05,keluar,otomatis,59
 S7407080501,Jurnal Sosial dan Humaniora,0.05,keluar,otomatis,24
@@ -3648,7 +3652,6 @@ S4210217893,Multidisciplinary Journal,0.036,keluar,otomatis,51
 S4210220971,Jurnal Neo Societal,0.036,keluar,otomatis,161
 S4210222211,Indonesian Journal of Political Studies (IJPS),0.036,keluar,otomatis,64
 S4210234296,The Avicenna Medical Journal,0.036,keluar,otomatis,52
-S4210238423,Jurnal Kajian Agama Hukum dan Pendidikan Islam (KAHPI),0.036,keluar,otomatis,32
 S4210238960,EL MUDHORIB: Jurnal Kajian Ekonomi dan Perbankan Syariah,0.036,keluar,otomatis,44
 S4387278613,Scientia,0.036,keluar,otomatis,222
 S4387281942,Ecobankers: Journal of Economy and Banking,0.036,keluar,otomatis,112
@@ -3784,7 +3787,6 @@ S4210174606,Journal of Islamic Economics Lariba,0.033,keluar,otomatis,412
 S4210177057,AKADEMIKA,0.033,keluar,otomatis,244
 S4210177616,MUQTASID: Jurnal Ekonomi dan Perbankan Syariah,0.033,keluar,otomatis,206
 S4210191520,Jurnal Manajemen Perbendaharaan,0.033,keluar,otomatis,61
-S4210192611,Santri: Journal of Pesantren and Fiqh Sosial,0.033,keluar,otomatis,95
 S4210195585,Jurnal Sains Komunikasi dan Pengembangan Masyarakat [JSKPM],0.033,keluar,otomatis,413
 S4210195839,Jurnal Ilmiah Tata Sejuta STIA Mataram,0.033,keluar,otomatis,175
 S4210200198,Santhet (Jurnal Sejarah Pendidikan Dan Humaniora),0.033,keluar,otomatis,994
@@ -4052,7 +4054,6 @@ S5407044373,Contemporary Public Administration Review,0.029,keluar,otomatis,37
 S5407045648,Journal of Ecotourism and Rural Planning,0.029,keluar,otomatis,13
 S5407051617,AKTIVITAS Jurnal Ilmiah Akuntansi,0.029,keluar,otomatis,50
 S5407052659,IKTIFAK: Journal of Child and Gender Studies,0.029,keluar,otomatis,31
-S5407052886,Ushul Al-Hukm Jurnal Syariah dan Hukum Islam,0.029,keluar,otomatis,26
 S7407056903,Interaksi Jurnal Pengabdian Kepada Masyarakat,0.029,keluar,otomatis,50
 S7407064770,Selaras: Jurnal Pengabdian Masyarakat,0.029,keluar,otomatis,13
 S7407077151,Jurnal Ilmiah Ekonomi Dan Pajak,0.029,keluar,otomatis,67
@@ -4118,7 +4119,6 @@ S5407049885,ABDI NUSANTARA: Jurnal Pengabdian Kepada Masyarakat,0.028,keluar,oto
 S5407051314,Journal of Community Engagement,0.028,keluar,otomatis,14
 S5407053416,Sociopolis,0.028,keluar,otomatis,12
 S5407056200,"VISIONER: Jurnal Komunikasi, Bisnis dan Konten Kreatif",0.028,keluar,otomatis,60
-S5407056479,Asian Journal of Law and Islamic Finance,0.028,keluar,otomatis,12
 S7407057484,"Indonesian Research of Sustainability Management, Business, & Administration",0.028,keluar,otomatis,12
 S7407057993,"MONETER: Jurnal Ilmu Ekonomi, Bisnis dan Akuntansi",0.028,keluar,otomatis,15
 S7407063593,Proceedings Annual Conference on Moderate Islamic Studies (AnCoMIS),0.028,keluar,otomatis,60
