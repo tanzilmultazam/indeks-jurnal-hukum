@@ -10,7 +10,8 @@ J = [2021, 2025]
 
 def karya(i, jurnal, tahun, sitasi, penulis, rujukan=()):
     return {"id": i, "jurnal": jurnal, "tahun": tahun, "sitasi": sitasi,
-            "penulis": {a: (a, None, None) for a in penulis}, "rujukan": set(rujukan)}
+            "penulis": {a: (a, None, None) for a in penulis}, "rujukan": set(rujukan),
+            "judul": f"Judul {i}", "n_penulis": len(penulis), "pertama": penulis[0] if penulis else None}
 
 
 KORPUS = {w["id"]: w for w in [
@@ -28,28 +29,60 @@ def test_jurnal_mengurangi_sitasi_dari_jurnal_sendiri():
     assert h["semua"]["S2"] == [1, 0, 0]
 
 
-def test_penulis_mengurangi_karya_sendiri_termasuk_di_luar_korpus(monkeypatch):
+def test_sitasi_dari_penulis_mana_pun_di_artikel_itu_dianggap_sendiri(monkeypatch):
     def w(i, a, r):
         return {"id": f"https://openalex.org/{i}", "referenced_works": [f"https://openalex.org/{x}" for x in r],
                 "authorships": [{"author": {"id": f"https://openalex.org/{x}"}} for x in a]}
-    data = [w("W2", ["A1"], ["W1"]), w("W50", ["A1", "A9"], ["W1", "W2"]), w("W51", ["A2"], ["W2"])]
+    data = [w("W2", ["A1"], ["W1"]), w("W50", ["A2", "A9"], ["W1", "W2"]), w("W51", ["A7"], ["W1", "W2"]), w("W51", ["A7"], ["W1"])]
     monkeypatch.setattr(p, "semua_karya", lambda *a: iter(data))
-    s = p.sendiri_penulis(["A1", "A2"], KORPUS, J)
-    assert s["semua", "A1"] == 3 and s["jendela", "A1"] == 1
-    assert s["semua", "A2"] == 0             # W51 merujuk W2, yang bukan tulisan A2
+    s = p.sendiri_karya(["W1", "W2"], KORPUS)
+    assert s["W1"] == 2                      # W2 (A1) dan W50 (A2, rekan penulis W1)
+    assert s["W2"] == 0                      # A2 bukan penulis W2
 
 
 def test_peringkat_penulis_tidak_melewatkan_kandidat():
-    kotor = {"A": [1, 100], "B": [1, 90], "C": [1, 80], "D": [1, 5]}
+    atas = {"A": 100, "B": 90, "C": 80, "D": 5}
     sendiri = collections.Counter({"A": 95, "B": 50})
     diminta = []
 
     def f(ids):
         diminta.extend(ids)
-        return {a: sendiri[a] for a in ids}
-    hasil = p.peringkat_penulis(kotor, f, n=2, langkah=1)
-    assert [a for a, _ in hasil] == ["C", "B"]
+        return {a: atas[a] - sendiri[a] for a in ids}
+    assert p.peringkat_penulis(atas, f, n=2, langkah=1) == ["C", "B"]
     assert "D" not in diminta
+
+
+def test_nilai_dibagi_tahun_dan_jumlah_penulis():
+    rata = {2022: 4, 2024: 2}
+    assert p.nilai_bagi(karya("W", "S", 2022, 8, ["A"]), 8, rata) == 2
+    assert p.nilai_bagi(karya("W", "S", 2024, 8, ["A", "B"]), 8, rata) == 2
+    assert p.nilai_bagi(karya("W", "S", 2030, 8, ["A"]), 8, rata) == 0
+
+
+def test_indeks_h():
+    assert p.indeks_h([10, 5, 3, 1]) == 3 and p.indeks_h([]) == 0 and p.indeks_h([0, 0]) == 0
+
+
+def test_daftar_penulis():
+    k = {}
+    for x in range(6):
+        k[f"P{x}"] = karya(f"P{x}", "S1", 2022, 6, ["SOLO"])
+        k[f"Q{x}"] = karya(f"Q{x}", "S1", 2022, 6, ["BERTIGA", "R1", "R2"])
+        k[f"Z{x}"] = karya(f"Z{x}", "S1", 2022, 0, ["NOL"])
+    k["L"] = karya("L", "S1", 2010, 3, ["SOLO"])
+    k["K"] = karya("K", "S2", 2023, 500, ["SATU"])
+    daftar, orang, rinci, _ = p.peringkat_semua_penulis(k, J, {"min_artikel": 5, "bootstrap": 100}, lambda ids: {"P0": 6})
+    nilai = {b[0]: b for b in daftar["bagi"]}
+    assert "SATU" not in nilai                                  # belum 5 artikel
+    assert daftar["semua"][0][0] == "SATU"                      # tetap ada di total sitasi
+    assert nilai["SOLO"][1:3] == [6, 7.5]                       # (36 - 6) / rata-rata 4
+    assert nilai["BERTIGA"][2] == 3.0                           # 36 / 4 / 3 penulis
+    assert nilai["SOLO"][3] <= 7.5 <= nilai["SOLO"][4]
+    baru = {b[0] for b in daftar["baru"]}
+    assert "BERTIGA" in baru and "SOLO" not in baru             # SOLO sudah menulis sejak 2010
+    assert orang["SOLO"]["h"] == 5 and orang["SOLO"]["awal"] == 2010
+    assert rinci["SOLO"]["semua"] == [7, 39, 6, 33] and rinci["SOLO"]["sendirian"] == 7
+    assert rinci["R1"]["pertama"] == [0, 0]
 
 
 def test_kelompok_jurnal_menghormati_batas():
@@ -103,3 +136,18 @@ def test_asal_sitasi_tanpa_jurnal_sendiri_dan_tanpa_dua_teratas():
     assert a["atas"] == [["SA", 180], ["SB", 120], ["SC", 60]]
     assert h["SU"]["atas"] == []
     assert a["tanpa2"][0] == round(1 / 1.5, 2) and h["SU"]["tanpa2"][0] == round(2 / 1.5, 2)
+
+
+def test_asal_sitasi_tanpa_penerbit_yang_sama():
+    k = {}
+    for i in range(60):
+        k[f"T{i}"] = karya(f"T{i}", "ST", 2022, 3, [])
+        k[f"U{i}"] = karya(f"U{i}", "SU", 2022, 2, [])
+    for s, n in [("SA", 2), ("SB", 1)]:
+        for x in range(n):
+            k[f"{s}{x}"] = karya(f"{s}{x}", s, 2026, 0, [], [f"T{i}" for i in range(60)])
+    cfg = {"min_artikel": 50, "bootstrap": 100, "batas_tinggi": 2}
+    h = p.hitung_asal(k, J, cfg, {"ST": 1, "SA": 1, "SB": 2, "SU": 3})
+    assert h["ST"]["sama"] == 120 and h["SU"]["sama"] == 0
+    assert h["ST"]["tanpaP"][0] == round(1 / 1.5, 2)
+    assert p.hitung_asal(k, J, cfg)["ST"]["sama"] == 0          # tanpa data penerbit tidak ada yang dikurangi

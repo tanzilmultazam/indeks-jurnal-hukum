@@ -2,8 +2,10 @@
 """Peringkat sitasi jurnal dan penulis tanpa sitasi sendiri.
 
 Jurnal : sitasi ke artikel jurnal, dikurangi sitasi dari artikel di jurnal yang sama.
-Penulis: sitasi ke artikelnya di jurnal terindeks, dikurangi sitasi dari karya mana pun
-         di OpenAlex yang juga ia tulis.
+Penulis: sitasi ke artikelnya di jurnal terindeks, dikurangi sitasi dari karya mana pun di
+         OpenAlex yang ditulis oleh salah satu penulis artikel itu (definisi Ioannidis dkk. 2019).
+         Ukuran utamanya membagi sitasi menurut tahun terbit dan jumlah penulis
+         (Waltman dan van Eck 2015).
 """
 import collections
 import json
@@ -15,9 +17,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR, NAMA_HUKUM_ISLAM, ambil, tulis_csv_jurnal  # noqa: E402
+from kelompok_penerbit import kelompokkan  # noqa: E402
 
 PERIODE = ("semua", "jendela")
-JUMLAH_PENULIS = 100
+JUMLAH_PENULIS = 200
 
 
 def pendek(u):
@@ -58,14 +61,14 @@ def kelompok_jurnal(jurnal, maks=8000):
 
 
 def ambil_korpus(jurnal):
-    kolom = "id,publication_year,cited_by_count,authorships,referenced_works,primary_location"
+    kolom = "id,display_name,publication_year,cited_by_count,authorships,referenced_works,primary_location"
 
     def satu(ids):
         keluar = []
         for w in semua_karya(f"primary_location.source.id:{'|'.join(ids)},type:article|review,"
                              "is_retracted:false,is_paratext:false", kolom):
-            penulis = {}
-            for a in w.get("authorships") or []:
+            penulis, daftar = {}, w.get("authorships") or []
+            for a in daftar:
                 if (a.get("author") or {}).get("id"):
                     inst = a.get("institutions") or []
                     penulis[pendek(a["author"]["id"])] = (
@@ -74,7 +77,10 @@ def ambil_korpus(jurnal):
             keluar.append({"id": pendek(w["id"]), "tahun": w.get("publication_year") or 0,
                            "sitasi": w["cited_by_count"],
                            "jurnal": pendek(w["primary_location"]["source"]["id"]),
-                           "penulis": penulis,
+                           "judul": " ".join((w.get("display_name") or "Tanpa judul").split()),
+                           "penulis": penulis, "n_penulis": len(daftar),
+                           "pertama": next((pendek(a["author"]["id"]) for a in daftar if a.get("author_position") == "first"
+                                            and (a.get("author") or {}).get("id")), None),
                            "rujukan": {pendek(r) for r in w.get("referenced_works") or []}})
         return keluar
 
@@ -140,7 +146,7 @@ def asal_sitasi(korpus):
     return asal
 
 
-def hitung_asal(korpus, jendela, cfg):
+def hitung_asal(korpus, jendela, cfg, penerbit=None):
     """Dari jurnal mana sitasi berasal, dan pengaruh jurnal tanpa dua penyitasi terbesarnya."""
     bersih, asal = bersih_per_karya(korpus), asal_sitasi(korpus)
     total, sumber = collections.Counter(), collections.defaultdict(collections.Counter)
@@ -153,11 +159,21 @@ def hitung_asal(korpus, jendela, cfg):
     # Pengurangan yang sama diterapkan pada semua jurnal, sehingga rata-ratanya tetap sebanding.
     sisa = {i: max(0, bersih[i] - sum(n for s, n in asal[i].items() if s in dua.get(w["jurnal"], ())))
             for i, w in korpus.items()}
+    penerbit = penerbit or {}
+    sama, lepas = collections.Counter(), {}
+    for i, w in korpus.items():
+        p = penerbit.get(w["jurnal"])
+        x = sum(n for s, n in asal[i].items() if p is not None and penerbit.get(s) == p)
+        lepas[i] = max(0, bersih[i] - x)
+        if jendela[0] <= w["tahun"] <= jendela[1]:
+            sama[w["jurnal"]] += x
+    luar = {b[0]: [b[2], b[3], b[4], b[6]] for b in hitung_pengaruh(korpus, jendela, cfg, lepas)}
     hasil = {}
     for b in hitung_pengaruh(korpus, jendela, cfg, sisa):
         j = b[0]
         hasil[j] = {"total": total[j], "indeks": sum(sumber[j].values()), "jumlah": len(sumber[j]),
-                    "atas": [list(x) for x in urut.get(j, [])[:5]], "tanpa2": [b[2], b[3], b[4], b[6]]}
+                    "atas": [list(x) for x in urut.get(j, [])[:5]], "tanpa2": [b[2], b[3], b[4], b[6]],
+                    "sama": sama[j], "tanpaP": luar[j]}
     return hasil
 
 
@@ -190,62 +206,144 @@ def hitung_pengaruh(korpus, jendela, cfg, bersih=None):
     return sorted(hasil, key=lambda b: (b[6], -b[2], b[0]))
 
 
-def kotor_penulis(korpus, jendela):
-    h = {p: collections.defaultdict(lambda: [0, 0]) for p in PERIODE}
-    for w in korpus.values():
-        for a in w["penulis"]:
-            for p in periode_dari(w["tahun"], jendela):
-                h[p][a][0] += 1
-                h[p][a][1] += w["sitasi"]
+def karya_penulis(korpus):
+    """ID artikel tiap penulis."""
+    h = collections.defaultdict(list)
+    for i in sorted(korpus):
+        for a in korpus[i]["penulis"]:
+            h[a].append(i)
     return h
 
 
-def sendiri_penulis(ids, korpus, jendela):
-    """Sitasi sendiri tiap penulis, dihitung dari seluruh karyanya di OpenAlex."""
-    ids = list(ids)
+def sendiri_karya(ids, korpus):
+    """Untuk tiap artikel: jumlah karya penyitasi di OpenAlex yang berbagi penulis dengannya."""
+    ids = sorted(ids)
 
     def satu(bagian):
-        cari, h, lihat = set(bagian), collections.Counter(), set()
-        for w in semua_karya(f"authorships.author.id:{'|'.join(bagian)},has_references:true",
-                             "id,authorships,referenced_works"):
+        target, h, lihat = set(bagian), collections.Counter(), set()
+        for w in semua_karya(f"cites:{'|'.join(bagian)}", "id,authorships,referenced_works"):
             if w["id"] in lihat:
                 continue
             lihat.add(w["id"])
-            punya = cari & {pendek(a["author"]["id"]) for a in w.get("authorships") or []
-                            if (a.get("author") or {}).get("id")}
-            for r in {pendek(r) for r in w.get("referenced_works") or []} - {pendek(w["id"])}:
-                t = korpus.get(r)
-                if t:
-                    for a in punya & t["penulis"].keys():
-                        for p in periode_dari(t["tahun"], jendela):
-                            h[p, a] += 1
+            penyitasi = {pendek(a["author"]["id"]) for a in w.get("authorships") or [] if (a.get("author") or {}).get("id")}
+            for r in {pendek(r) for r in w.get("referenced_works") or []} & target:
+                if penyitasi & korpus[r]["penulis"].keys():
+                    h[r] += 1
         return h
 
     total = collections.Counter()
     with ThreadPoolExecutor(4) as ex:
-        for h in ex.map(satu, [ids[i:i + 20] for i in range(0, len(ids), 20)]):
+        for h in ex.map(satu, [ids[i:i + 50] for i in range(0, len(ids), 50)]):
             total.update(h)
     return total
 
 
-def peringkat_penulis(kotor, ambil_sendiri, n=JUMLAH_PENULIS, langkah=150):
+def rata_tahun(korpus):
+    """Rata-rata sitasi artikel di jurnal terindeks per tahun terbit, sebagai pembanding."""
+    per = collections.defaultdict(list)
+    for w in korpus.values():
+        per[w["tahun"]].append(w["sitasi"])
+    return {t: sum(v) / len(v) for t, v in per.items()}
+
+
+def nilai_bagi(w, sitasi, rata):
+    """Sitasi sebuah artikel dibanding rata-rata tahunnya, lalu dibagi rata ke para penulisnya."""
+    return sitasi / rata[w["tahun"]] / max(1, w["n_penulis"]) if rata.get(w["tahun"]) else 0.0
+
+
+def peringkat_penulis(atas, hitung, n=JUMLAH_PENULIS, langkah=100):
     """N teratas yang pasti benar.
 
-    Sitasi bersih tidak pernah melebihi sitasi kotor, jadi pencarian berhenti ketika
-    kandidat berikutnya tidak mungkin lagi menyusul urutan ke-N.
+    `atas` berisi nilai sebelum sitasi sendiri dikurangkan. Nilai bersih tidak pernah melebihinya,
+    jadi pencarian berhenti ketika kandidat berikutnya tidak mungkin lagi menyusul urutan ke-N.
     """
-    urut = sorted(kotor, key=lambda a: (-kotor[a][1], a))
+    urut = sorted(atas, key=lambda a: (-atas[a], a))
     bersih, i = {}, 0
     while i < len(urut):
-        bagian = urut[i:i + langkah]
-        s = ambil_sendiri(bagian)
-        for a in bagian:
-            bersih[a] = (max(0, kotor[a][1] - s[a]), s[a])
+        bersih.update(hitung(urut[i:i + langkah]))
         i += langkah
-        batas = sorted((b[0] for b in bersih.values()), reverse=True)
-        if i >= len(urut) or (len(batas) >= n and batas[n - 1] >= kotor[urut[i]][1]):
+        batas = sorted(bersih.values(), reverse=True)
+        if i >= len(urut) or (len(batas) >= n and batas[n - 1] >= atas[urut[i]]):
             break
-    return sorted(bersih.items(), key=lambda x: (-x[1][0], x[0]))[:n]
+    return sorted(bersih, key=lambda a: (-bersih[a], a))[:n]
+
+
+def indeks_h(sitasi):
+    return sum(c >= i for i, c in enumerate(sorted(sitasi, reverse=True), 1))
+
+
+def rentang_jumlah(v, benih, b):
+    """Rentang bootstrap 95% untuk jumlah: seberapa bergantung nilai pada segelintir artikel."""
+    acak, n = random.Random(benih), len(v)
+    ulang = sorted(sum(acak.choices(v, k=n)) for _ in range(b))
+    return round(ulang[int(0.025 * b)], 1), round(ulang[int(0.975 * b)], 1)
+
+
+def peringkat_semua_penulis(korpus, jendela, cfg, ambil_sendiri, n=JUMLAH_PENULIS):
+    """Empat daftar: berbagi (utama), berbagi untuk penulis baru, dan dua daftar total sitasi."""
+    milik, rata = karya_penulis(korpus), rata_tahun(korpus)
+    dalam = {a: [i for i in k if jendela[0] <= korpus[i]["tahun"] <= jendela[1]] for a, k in milik.items()}
+    sendiri = {}
+
+    def bersih(i):
+        return max(0, korpus[i]["sitasi"] - sendiri[i])
+
+    def lengkapi(ids):
+        baru = {i for i in ids if i not in sendiri}
+        perlu = {i for i in baru if korpus[i]["sitasi"]}
+        h = ambil_sendiri(perlu) if perlu else {}
+        sendiri.update((i, h.get(i, 0)) for i in baru)
+
+    def daftar(pilih, nilai, jumlah=n):
+        """pilih: artikel yang dihitung tiap penulis; nilai: nilai artikel dari jumlah sitasinya."""
+        def hitung(bagian):
+            lengkapi({i for a in bagian for i in pilih[a]})
+            return {a: sum(nilai(korpus[i], bersih(i)) for i in pilih[a]) for a in bagian}
+        return peringkat_penulis({a: sum(nilai(korpus[i], korpus[i]["sitasi"]) for i in k) for a, k in pilih.items() if k}, hitung, jumlah)
+
+    def bagi(w, c):
+        return nilai_bagi(w, c, rata)
+
+    cukup = {a: k for a, k in dalam.items() if len(k) >= cfg["min_artikel"]}
+    baru = {a: k for a, k in cukup.items() if min(korpus[i]["tahun"] for i in milik[a]) >= jendela[0]}
+    atas = {"bagi": daftar(cukup, bagi), "baru": daftar(baru, bagi, n // 2),
+            "semua": daftar(milik, lambda w, c: c), "jendela": daftar(dalam, lambda w, c: c)}
+    siapa = sorted(set().union(*atas.values()))
+    lengkapi({i for a in siapa for i in milik[a]})
+
+    per_tahun = collections.defaultdict(list)
+    for w in korpus.values():
+        per_tahun[w["tahun"]].append(w["sitasi"])
+    atas10 = {t: bobot_teratas(v) for t, v in per_tahun.items()}
+    baris = {}
+    for a in siapa:
+        k, d = milik[a], dalam[a]
+        v = [bagi(korpus[i], bersih(i)) for i in d]
+        lo, hi = rentang_jumlah(v, a, cfg["bootstrap"]) if v else (0, 0)
+        # Kolom: artikel, nilai berbagi, batas bawah, batas atas, % di 10% teratas
+        nilai = [len(d), round(sum(v), 1), lo, hi,
+                 round(100 * sum(atas10[korpus[i]["tahun"]](korpus[i]["sitasi"]) for i in d) / len(d)) if d else 0]
+        baris[a] = {"nilai": nilai,
+                    "semua": [len(k), sum(korpus[i]["sitasi"] for i in k), sum(sendiri[i] for i in k), sum(bersih(i) for i in k)],
+                    "jendela": [len(d), sum(korpus[i]["sitasi"] for i in d), sum(sendiri[i] for i in d), sum(bersih(i) for i in d)]}
+    orang = identitas(korpus, set(siapa))
+    rinci = {}
+    for a in siapa:
+        k = milik[a]
+        pertama = [i for i in k if korpus[i]["pertama"] == a]
+        orang[a]["h"] = indeks_h([bersih(i) for i in k])
+        orang[a]["awal"] = min(korpus[i]["tahun"] for i in k)
+        rinci[a] = {
+            "pertama": [len(pertama), sum(bersih(i) for i in pertama)],
+            "sendirian": sum(korpus[i]["n_penulis"] == 1 for i in k),
+            "rata_penulis": round(sum(korpus[i]["n_penulis"] for i in k) / len(k), 1),
+            "tahun": sorted(collections.Counter(korpus[i]["tahun"] for i in k).items()),
+            "jurnal": collections.Counter(korpus[i]["jurnal"] for i in k).most_common(5),
+            "karya": [[i, korpus[i]["judul"][:220], korpus[i]["tahun"], korpus[i]["jurnal"], bersih(i), korpus[i]["n_penulis"]]
+                      for i in sorted(k, key=lambda i: (-bersih(i), i))[:5]],
+            **baris[a]}
+    return ({"bagi": [[a, *baris[a]["nilai"]] for a in atas["bagi"]], "baru": [[a, *baris[a]["nilai"]] for a in atas["baru"]],
+             **{p: [[a, *baris[a][p]] for a in atas[p]] for p in PERIODE}}, orang, rinci, len(sendiri))
 
 
 def identitas(korpus, ids):
@@ -284,8 +382,20 @@ def lapor_kelompok(korpus, jendela, islam):
               f"dari jurnal hukum Islam {arus[True, a]}, di luar indeks {kena[a] - dalam}")
 
 
+def periksa_kuota():
+    """Mencatat sisa kuota harian; berhenti lebih awal bila jelas tidak cukup."""
+    try:
+        r = ambil("rate-limit").get("rate_limit") or {}
+    except Exception as e:  # pemeriksaan ini tidak boleh menggagalkan perhitungan
+        print(f"::notice::Sisa kuota tidak terbaca ({type(e).__name__})")
+        return
+    angka = {k: v for k, v in r.items() if isinstance(v, (int, float)) and ("remaining" in k or "budget" in k or "used" in k)}
+    print(f"::notice::Kuota OpenAlex: {angka}")
+
+
 def main():
     print("::notice::Kunci OpenAlex " + ("terpasang" if os.environ.get("OPENALEX_API_KEY", "").strip() else "BELUM terpasang (secret OPENALEX_API_KEY kosong)"))
+    periksa_kuota()
     d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
     jendela = d["jendela"]
     jurnal = [j for j in d["jurnal"] if j["terindeks"]]
@@ -295,39 +405,33 @@ def main():
     if len(korpus) < 0.7 * harap:
         raise RuntimeError("Korpus tidak lengkap; peringkat lama dipertahankan.")
 
-    cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))["pengaruh"]
+    semua_cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))
+    cfg, cfg_penulis = semua_cfg["pengaruh"], semua_cfg["penulis"]
     pengaruh = hitung_pengaruh(korpus, jendela, cfg)
-    asal = hitung_asal(korpus, jendela, cfg)
+    asal = hitung_asal(korpus, jendela, cfg, kelompokkan(jurnal))
+    ubah = sum(asal[b[0]]["tanpaP"][3] != b[6] for b in pengaruh)
+    print(f"::notice::Tanpa penerbit yang sama: {ubah} dari {len(pengaruh)} jurnal berubah kelas, "
+          f"{sum(a['sama'] for a in asal.values())} dari {sum(a['total'] for a in asal.values())} sitasi")
     islam = {j["id"] for j in jurnal if NAMA_HUKUM_ISLAM.search(j["nama"])}
     lapor_kelompok(korpus, jendela, islam)
     hj = hitung_jurnal(korpus, jendela)
-    kotor = kotor_penulis(korpus, jendela)
-    ingat = {}
-
-    def pembuat(p):
-        def f(ids):
-            baru = [a for a in ids if a not in ingat]
-            s = sendiri_penulis(baru, korpus, jendela)
-            for a in baru:
-                ingat[a] = {q: s[q, a] for q in PERIODE}
-            return {a: ingat[a][p] for a in ids}
-        return f
-
-    atas = {p: peringkat_penulis(kotor[p], pembuat(p)) for p in PERIODE}
-    orang = identitas(korpus, {a for p in PERIODE for a, _ in atas[p]})
+    penulis, orang, rinci, periksa = peringkat_semua_penulis(korpus, jendela, cfg_penulis, lambda ids: sendiri_karya(ids, korpus))
     hasil = {
         "diperbarui": d["diperbarui"], "jendela": jendela, "artikel": len(korpus),
         "pengaruh": pengaruh, "pengaruh_cfg": cfg, "asal": asal,
         # Kolom: id, artikel, sitasi total, sitasi sendiri, sitasi bersih
         "jurnal": {p: sorted(([k, n, s, x, max(0, s - x)] for k, (n, s, x) in hj[p].items() if n),
                              key=lambda b: (-b[4], b[0])) for p in PERIODE},
-        "penulis": {p: [[a, *kotor[p][a], x, b] for a, (b, x) in atas[p]] for p in PERIODE},
-        "orang": orang,
+        # bagi dan baru: id, artikel, nilai, batas bawah, batas atas, % di 10% teratas
+        # semua dan jendela: kolom yang sama dengan jurnal
+        "penulis": penulis, "penulis_cfg": cfg_penulis, "orang": orang,
     }
     (AKAR / "site/data/peringkat.json").write_text(
         json.dumps(hasil, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (AKAR / "site/data/penulis.json").write_text(
+        json.dumps(rinci, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     tulis_csv_jurnal(d, hasil)
-    print(f"::notice::Peringkat selesai, {len(ingat)} penulis diperiksa")
+    print(f"::notice::Peringkat selesai, {len(orang)} penulis ditampilkan, {periksa} artikel diperiksa")
 
 
 if __name__ == "__main__":
