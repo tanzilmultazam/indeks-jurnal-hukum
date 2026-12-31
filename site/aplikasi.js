@@ -49,19 +49,39 @@ const TINGKAT = {
   4: ["Di bawah rata-rata", "Seluruh rentangnya di bawah rata-rata."]
 };
 const kali = x => x.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const saring = { q: "", status: "terindeks", lex: "", doaj: "", urut: "nama", hal: 1 };
+const saring = { q: "", status: "terindeks", lex: "", doaj: "", jenis: "", urut: "nama", hal: 1 };
 
 const batang = j => j.meta
   ? `<span class="batang" role="img" aria-label="Kelengkapan metadata: ${INDIKATOR.map(([k, n]) => `${n} ${j.meta[k]}%`).join(", ")}">${INDIKATOR.map(([k, n]) => `<i style="--p:${j.meta[k]}%" title="${n} ${j.meta[k]}%"></i>`).join("")}</span>`
   : `<span class="fakta">Belum ada data</span>`;
 
+const UJI = {
+  status: (j, v) => v === "semua" || (v === "terindeks") === j.terindeks,
+  lex: (j, v) => !v || !papan || (papan._nilai.get(j.id)?.[6] ?? 0) === +v,
+  doaj: (j, v) => !v || (v === "ya") === j.doaj,
+  jenis: (j, v) => !v || jenisDari(j) === v
+};
+
+// Angka di tiap pilihan: jumlah jurnal bila pilihan itu dipakai bersama pencarian dan filter lain yang aktif.
+function hitungPilihan(calon) {
+  for (const k of Object.keys(UJI)) {
+    const el = document.querySelector(`#alat select[name=${k}]`);
+    if (!el) continue;
+    const h = calon.filter(j => Object.keys(UJI).every(x => x === k || UJI[x](j, saring[x])));
+    for (const o of el.options) o.textContent = `${o.dataset.t} (${angka(h.filter(j => UJI[k](j, o.value)).length)})`;
+    if (k === "lex") document.querySelectorAll("#pita button").forEach(b => {
+      const n = h.filter(j => UJI.lex(j, b.dataset.lex)).length;
+      b.style.setProperty("--n", n);
+      b.querySelector("span").firstChild.data = angka(n);
+    });
+  }
+}
+
 function cocok() {
   const kata = lipat(saring.q).split(/\s+/).filter(Boolean);
-  const hasil = data.jurnal.filter(j =>
-    (saring.status === "semua" || (saring.status === "terindeks" ? j.terindeks : !j.terindeks)) &&
-    (!saring.lex || !papan || (papan._nilai.get(j.id)?.[6] ?? 0) === +saring.lex) &&
-    (!saring.doaj || (saring.doaj === "ya") === j.doaj) &&
-    kata.every(k => j._cari.includes(k)));
+  const calon = data.jurnal.filter(j => kata.every(k => j._cari.includes(k)));
+  const hasil = calon.filter(j => Object.keys(UJI).every(k => UJI[k](j, saring[k])));
+  hitungPilihan(calon);
   const rata = j => j.meta ? INDIKATOR.reduce((a, [k]) => a + j.meta[k], 0) : -1;
   const nilai = j => papan ? papan._nilai.get(j.id) : undefined;
   if (saring.urut === "tinggi" || saring.urut === "rendah") {
@@ -82,7 +102,7 @@ function gambarDaftar() {
   const h = cocok();
   document.querySelectorAll("#pita button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lex === saring.lex)));
   document.getElementById("jumlah").textContent = `${angka(h.length)} jurnal`;
-  document.getElementById("hapus").hidden = !(saring.q || saring.lex || saring.doaj || saring.status !== "terindeks");
+  document.getElementById("hapus").hidden = !(saring.q || saring.lex || saring.doaj || saring.jenis || saring.status !== "terindeks");
   const awal = halaman(h.length, saring.hal, n => { saring.hal = n; gambarDaftar(); });
   document.getElementById("daftar").innerHTML = h.slice(awal, awal + PER).map(j => `<li><div>
     <a class="nama" href="#/jurnal/${j.id}">${esc(j.nama)}</a>
@@ -100,13 +120,14 @@ function pitaLex() {
 
 function halDaftar() {
   document.title = "NusaLex: Indeks Jurnal Hukum Indonesia";
-  const op = (v, t, k) => `<option value="${v}"${saring[k] === v ? " selected" : ""}>${t}</option>`;
+  const op = (v, t, k) => `<option value="${v}" data-t="${t}"${saring[k] === v ? " selected" : ""}>${t}</option>`;
   const n = data.jurnal.filter(j => j.terindeks).length;
   const lebar = matchMedia("(min-width:48rem)");
   isi.innerHTML = `<h1>${angka(n)} jurnal hukum Indonesia, dan seberapa lengkap metadatanya</h1>
   <p>Cari jurnal, lihat pengaruh sitasinya, dan periksa metadata yang masih kosong.</p>
   <form class="alat" id="alat">
     <label class="cari">Cari jurnal<input type="search" name="q" value="${esc(saring.q)}" placeholder="Nama, penerbit, atau ISSN" autocomplete="off"></label>
+    <label>Jenis penerbit<select name="jenis">${op("", "Semua", "jenis")}${Object.entries(KELOMPOK).map(([k, [t, , p]]) => op(k, p || t, "jenis")).join("")}</select></label>
     <label class="urutkan">Urutkan<select name="urut">${op("nama", "Nama", "urut")}${papan ? op("tinggi", "Nilai tertinggi", "urut") + op("rendah", "Nilai terendah", "urut") : ""}${op("metadata", "Metadata terlengkap", "urut")}${op("artikel", "Artikel terbanyak", "urut")}${op("sitasi", "Sitasi terbanyak", "urut")}</select></label>
     <details class="filter" id="filter"${lebar.matches || saring.doaj || saring.status !== "terindeks" ? " open" : ""}><summary>Filter lainnya</summary><div>
     <label>Status<select name="status">${op("terindeks", "Terindeks", "status")}${op("tinjau", "Perlu ditinjau", "status")}${op("semua", "Semua", "status")}</select></label>
@@ -123,7 +144,7 @@ function halDaftar() {
   lebar.onchange = e => { const d = document.getElementById("filter"); if (d) d.open = e.matches; };
   const f = document.getElementById("alat");
   f.addEventListener("submit", e => { e.preventDefault(); document.activeElement.blur(); });
-  document.getElementById("hapus").addEventListener("click", () => { Object.assign(saring, { q: "", status: "terindeks", lex: "", doaj: "", hal: 1 }); halDaftar(); });
+  document.getElementById("hapus").addEventListener("click", () => { Object.assign(saring, { q: "", status: "terindeks", lex: "", doaj: "", jenis: "", hal: 1 }); halDaftar(); });
   document.getElementById("pita")?.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
@@ -279,19 +300,21 @@ function halPeringkat(jenis, kel = "") {
   if (!papan) { isi.innerHTML = `<h1>Peringkat belum tersedia</h1><p>Perhitungannya belum selesai. <a href="#/">Kembali ke daftar jurnal</a></p>`; return; }
   const penulis = jenis === "penulis", J = papan.jendela.join("–");
   const milik = id => jenisDari(penulis ? papan.orang[id] : peta.get(id)), masuk = b => !kel || milik(b[0]) === kel;
-  if (pilih.kel[jenis] !== kel) { pilih.kel[jenis] = kel; pilih.hal[jenis] = 1; }
-  document.title = `Peringkat ${jenis}${kel ? ` ${KELOMPOK[kel][0]}` : ""} | ${NAMA}`;
+  const pasang = () => {
+    if (pilih.kel[jenis] !== kel) { pilih.kel[jenis] = kel; pilih.hal[jenis] = 1; }
+    document.title = `Peringkat ${jenis}${kel ? ` ${KELOMPOK[kel][0]}` : ""} | ${NAMA}`;
+  };
+  pasang();
   isi.innerHTML = `<h1>${penulis ? "Penulis paling banyak disitasi, tanpa sitasi sendiri" : "Pengaruh sitasi jurnal hukum, tanpa sitasi sendiri"}</h1>
   ${tab(jenis)}
   <p><span id="uraian"></span> Angka ini bukan ukuran mutu. <a href="#/metode">Baca cara hitungnya</a></p>
-  <nav class="kelompok" id="kelompok" aria-label="${penulis ? "Afiliasi penulis" : "Jenis penerbit"}"></nav>
-  <p class="fakta" id="ringkas"></p>
-  <div class="pilihan"><label class="periode">Ukuran<select id="periode">${[...(penulis ? [] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+  <div class="pilihan"><label class="periode">${penulis ? "Jenis afiliasi" : "Jenis penerbit"}<select id="kelompok"></select></label><label class="periode">Ukuran<select id="periode">${[...(penulis ? [] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
   ${penulis ? "" : `<label class="periode" id="wadahUrut">Urutkan<select id="urutNilai">${[["tingkat", "Kelas Lex"], ["tinggi", "Nilai tertinggi"], ["rendah", "Nilai terendah"], ["top", "Porsi artikel di 10% teratas"], ["artikel", "Jumlah artikel"], ["nama", "Nama"]].map(([v, t]) => `<option value="${v}"${pilih.urutNilai === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`}</div>
+  <p class="fakta" id="ringkas"></p>
   <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}`;
   const ringkas = (ukuran, h) => {
     if (penulis) return `${kel ? `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}. ` : ""}Kelompok mengikuti afiliasi di profil OpenAlex. Yang tampil hanya mereka yang masuk 100 penulis teratas secara keseluruhan.`;
-    if (!kel) return "Pilih jenis penerbit untuk melihat peringkat di dalam kelompoknya.";
+    if (!kel) return "";
     const arti = `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}.`;
     if (ukuran !== "pengaruh" || !h.length) return arti;
     const v = h.map(b => b[2]).sort((a, b) => a - b), t = v.length >> 1;
@@ -308,7 +331,7 @@ function halPeringkat(jenis, kel = "") {
     const jumlah = {};
     seluruh.forEach(b => { const k = milik(b[0]); jumlah[k] = (jumlah[k] || 0) + 1; });
     document.getElementById("kelompok").innerHTML = [["", ["Semua"]], ...Object.entries(KELOMPOK)].filter(([k]) => !k || jumlah[k] || k === kel)
-      .map(([k, [t, , p]]) => `<a href="#/peringkat/${jenis}${k ? `/${k}` : ""}"${k === kel ? ' aria-current="page"' : ""}>${p || t} <span>${angka(k ? jumlah[k] || 0 : seluruh.length)}</span></a>`).join("");
+      .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : seluruh.length)})</option>`).join("");
     document.getElementById("ringkas").textContent = ringkas(ukuran, seluruh.filter(masuk));
     if (ukuran === "pengaruh") {
       const semua = seluruh.filter(masuk);
@@ -340,6 +363,12 @@ function halPeringkat(jenis, kel = "") {
       <span class="skor"><b>${angka(bersih)}</b> sitasi</span></li>`;
     }).join("")}</ol>`;
   };
+  document.getElementById("kelompok").addEventListener("change", e => {
+    kel = e.target.value;
+    history.replaceState(null, "", `#/peringkat/${jenis}${kel ? `/${kel}` : ""}`); // tautan tetap bisa dibagikan
+    pasang();
+    gambar();
+  });
   document.getElementById("periode").addEventListener("change", e => { pilih[jenis] = e.target.value; pilih.hal[jenis] = 1; gambar(); });
   document.getElementById("urutNilai")?.addEventListener("change", e => { pilih.urutNilai = e.target.value; pilih.hal.jurnal = 1; gambar(); });
   gambar();
