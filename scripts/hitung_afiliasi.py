@@ -84,8 +84,8 @@ def main():
         r = ambil("rate-limit").get("rate_limit") or {}
         sisa = r.get("daily_remaining_usd")
         print(f"::notice::Sisa kuota harian OpenAlex: {sisa} dolar, prabayar {r.get('prepaid_remaining_usd')}")
-        if isinstance(sisa, (int, float)) and sisa < KUOTA_MINIMAL:
-            raise KuotaHabis("Sisa kuota gratis hari ini tidak cukup; hitungan afiliasi ditunda.")
+        if isinstance(sisa, (int, float)) and sisa + (r.get("prepaid_remaining_usd") or 0) < KUOTA_MINIMAL:
+            raise KuotaHabis("Sisa kuota tidak cukup; hitungan afiliasi ditunda.")
     dari, sampai = d["jendela"]
     jurnal = [j for j in d["jurnal"] if j["terindeks"] and j.get("jenis") in JENIS]
     lembaga, cursor = [], "*"
