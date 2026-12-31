@@ -32,7 +32,6 @@ button:hover{background:var(--tinta);color:#fff}
 .batang{display:flex;align-items:flex-end;gap:3px;height:34px}
 .batang i{width:7px;height:100%;background:linear-gradient(to top,var(--biru) var(--p),var(--kabut) var(--p))}
 .legenda{font-size:.9rem;color:var(--redup);margin:.75rem 0 0}
-.lagi{margin-top:1.25rem}
 .isian{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.4rem 1.25rem}
 .isian dt{color:var(--redup)}.isian dd{margin:0;overflow-wrap:anywhere}
 .dua{display:grid;gap:0 3rem}
@@ -73,3 +72,10 @@ button:hover{background:var(--tinta);color:#fff}
 h3{font-size:1.1rem;margin:1.75rem 0 .5rem}
 .tab{flex-wrap:wrap}
 .skor{max-width:6.5rem}
+.halaman{display:block;margin-top:1.25rem}
+.halaman p{margin:0 0 .6rem;color:var(--redup);font-variant-numeric:tabular-nums}
+.halaman div{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.halaman button{min-width:2.75rem;padding:.4rem .7rem}
+.halaman button[aria-current]{background:var(--tinta);color:#fff}
+.halaman button:disabled{opacity:.4;cursor:default;background:#fff;color:var(--tinta)}
+.awalDaftar{scroll-margin-top:.75rem}.awalDaftar:focus{outline:0}

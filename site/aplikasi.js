@@ -10,13 +10,34 @@ const INDIKATOR = [
 ];
 const PER = 50;
 const isi = document.getElementById("isi");
+// Navigasi halaman bernomor. Mengembalikan indeks awal; "ganti" dipanggil dengan nomor halaman baru.
+function halaman(total, hal, ganti) {
+  const el = document.getElementById("halaman"), akhir = Math.max(1, Math.ceil(total / PER));
+  hal = Math.min(Math.max(1, hal), akhir);
+  const awal = (hal - 1) * PER;
+  const nomor = [...new Set([1, hal - 1, hal, hal + 1, akhir])].filter(n => n >= 1 && n <= akhir).sort((a, b) => a - b);
+  let lalu = 0;
+  const tombol = nomor.map(n => { const jeda = n - lalu > 1 ? "<span>…</span>" : ""; lalu = n; return `${jeda}<button type="button" data-hal="${n}" aria-label="Halaman ${n}"${n === hal ? ' aria-current="page"' : ""}>${n}</button>`; }).join("");
+  el.innerHTML = total > PER ? `<p>${angka(awal + 1)}–${angka(Math.min(total, awal + PER))} dari ${angka(total)}</p><div>
+    <button type="button" data-hal="${hal - 1}"${hal === 1 ? " disabled" : ""}>Sebelumnya</button>${tombol}
+    <button type="button" data-hal="${hal + 1}"${hal === akhir ? " disabled" : ""}>Berikutnya</button></div>` : "";
+  el.onclick = e => {
+    const b = e.target.closest("button[data-hal]");
+    if (!b || b.disabled) return;
+    ganti(+b.dataset.hal);
+    const d = document.querySelector(".awalDaftar");
+    d.scrollIntoView(); d.focus({ preventScroll: true });
+  };
+  return awal;
+}
+const NAV = '<nav class="halaman" id="halaman" aria-label="Halaman"></nav>';
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const angka = n => Number(n || 0).toLocaleString("id-ID");
 const web = u => /^https?:\/\//i.test(u || "") ? u : null;
 const tgl = s => new Date(s + "T00:00:00Z").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const lipat = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 let data, peta, papan = null;
-const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", tampil: PER };
+const pilih = { penulis: "semua", jurnal: "pengaruh", asal: "pengaruh", urutNilai: "tingkat", hal: { penulis: 1, jurnal: 1, asal: 1 } };
 const TINGKAT = {
   1: ["Jauh di atas rata-rata", "Sedikitnya dua kali rata-rata, bahkan pada batas bawah rentangnya."],
   2: ["Di atas rata-rata", "Seluruh rentangnya di atas rata-rata."],
@@ -24,7 +45,7 @@ const TINGKAT = {
   4: ["Di bawah rata-rata", "Seluruh rentangnya di bawah rata-rata."]
 };
 const kali = x => x.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const saring = { q: "", status: "terindeks", sinta: "", doaj: "", urut: "nama", tampil: PER };
+const saring = { q: "", status: "terindeks", sinta: "", doaj: "", urut: "nama", hal: 1 };
 
 const batang = j => j.meta
   ? `<span class="batang" role="img" aria-label="Kelengkapan metadata: ${INDIKATOR.map(([k, n]) => `${n} ${j.meta[k]}%`).join(", ")}">${INDIKATOR.map(([k, n]) => `<i style="--p:${j.meta[k]}%" title="${n} ${j.meta[k]}%"></i>`).join("")}</span>`
@@ -38,6 +59,11 @@ function cocok() {
     (!saring.doaj || (saring.doaj === "ya") === j.doaj) &&
     kata.every(k => j._cari.includes(k)));
   const rata = j => j.meta ? INDIKATOR.reduce((a, [k]) => a + j.meta[k], 0) : -1;
+  const nilai = j => papan ? papan._nilai.get(j.id) : undefined;
+  if (saring.urut === "tinggi" || saring.urut === "rendah") {
+    const arah = saring.urut === "tinggi" ? -1 : 1; // jurnal tanpa nilai selalu di akhir
+    return hasil.sort((a, b) => { const x = nilai(a), y = nilai(b); return !x || !y ? !x - !y : arah * (x[2] - y[2]); });
+  }
   const urut = { sitasi: (a, b) => b.sitasi - a.sitasi, artikel: (a, b) => b.n - a.n, sinta: (a, b) => (a.sinta || 9) - (b.sinta || 9), metadata: (a, b) => rata(b) - rata(a) }[saring.urut];
   return urut ? hasil.sort(urut) : hasil;
 }
@@ -45,14 +71,14 @@ function cocok() {
 function gambarDaftar() {
   const h = cocok();
   document.getElementById("jumlah").textContent = `${angka(h.length)} jurnal`;
-  document.getElementById("daftar").innerHTML = h.slice(0, saring.tampil).map(j => `<li><div>
+  const awal = halaman(h.length, saring.hal, n => { saring.hal = n; gambarDaftar(); });
+  document.getElementById("daftar").innerHTML = h.slice(awal, awal + PER).map(j => `<li><div>
     <a class="nama" href="#/jurnal/${j.id}">${esc(j.nama)}</a>
     <div class="fakta">${esc(j.penerbit || "Penerbit tidak tercatat")}</div>
     <div class="fakta">${[j.sinta && `<b>SINTA ${j.sinta}</b>`, j.doaj && "<b>DOAJ</b>", `${angka(j.n)} artikel`, `${angka(j.sitasi)} sitasi`].filter(Boolean).join(", ")}</div>
+    ${papan ? `<div class="fakta">Nilai pengaruh ${papan._nilai.has(j.id) ? `<b>${kali(papan._nilai.get(j.id)[2])}×</b>` : "tidak dihitung"}</div>` : ""}
     ${j.terindeks ? "" : `<div class="fakta tanda">${j.kategori === "terkait" ? "Hukum bukan bidang utama" : "Belum memenuhi syarat dasar"}</div>`}
     </div>${batang(j)}</li>`).join("") || `<li><p>Tidak ada jurnal yang cocok. Kurangi kata kunci atau ubah status menjadi Semua.</p></li>`;
-  const lagi = document.getElementById("lagi");
-  lagi.hidden = h.length <= saring.tampil;
 }
 
 function halDaftar() {
@@ -66,16 +92,14 @@ function halDaftar() {
     <label>Status<select name="status">${op("terindeks", "Terindeks", "status")}${op("tinjau", "Perlu ditinjau", "status")}${op("semua", "Semua", "status")}</select></label>
     <label>SINTA<select name="sinta">${op("", "Semua", "sinta")}${[1, 2, 3, 4, 5, 6].map(x => op(String(x), `SINTA ${x}`, "sinta")).join("")}${op("0", "Tidak tercatat", "sinta")}</select></label>
     <label>DOAJ<select name="doaj">${op("", "Semua", "doaj")}${op("ya", "Terdaftar", "doaj")}${op("tidak", "Tidak terdaftar", "doaj")}</select></label>
-    <label>Urutkan<select name="urut">${op("nama", "Nama", "urut")}${op("metadata", "Metadata terlengkap", "urut")}${op("sinta", "Peringkat SINTA", "urut")}${op("artikel", "Artikel terbanyak", "urut")}${op("sitasi", "Sitasi terbanyak", "urut")}</select></label>
+    <label>Urutkan<select name="urut">${op("nama", "Nama", "urut")}${papan ? op("tinggi", "Nilai tertinggi", "urut") + op("rendah", "Nilai terendah", "urut") : ""}${op("metadata", "Metadata terlengkap", "urut")}${op("sinta", "Peringkat SINTA", "urut")}${op("artikel", "Artikel terbanyak", "urut")}${op("sitasi", "Sitasi terbanyak", "urut")}</select></label>
   </form>
-  <p class="legenda">Enam batang di tiap baris, dari kiri: ${INDIKATOR.map(x => x[1]).join(", ")}. Batang penuh berarti semua artikel memilikinya.</p>
-  <div class="hitung"><p id="jumlah" aria-live="polite"></p><p><a href="data/jurnal.csv" download>Unduh CSV</a></p></div>
-  <ul class="daftar" id="daftar"></ul>
-  <button class="lagi" id="lagi" type="button">Tampilkan ${PER} lagi</button>`;
+  <p class="legenda">Enam batang di tiap baris, dari kiri: ${INDIKATOR.map(x => x[1]).join(", ")}. Batang penuh berarti semua artikel memilikinya.${papan ? ` Nilai pengaruh membandingkan sitasi per artikel dengan rata-rata jurnal hukum, dan hanya dihitung untuk jurnal terindeks dengan minimal ${papan.pengaruh_cfg.min_artikel} artikel.` : ""}</p>
+  <div class="hitung awalDaftar" tabindex="-1"><p id="jumlah" aria-live="polite"></p><p><a href="data/jurnal.csv" download>Unduh CSV</a></p></div>
+  <ul class="daftar" id="daftar"></ul>${NAV}`;
   const f = document.getElementById("alat");
   f.addEventListener("submit", e => e.preventDefault());
-  f.addEventListener("input", e => { saring[e.target.name] = e.target.value; saring.tampil = PER; gambarDaftar(); });
-  document.getElementById("lagi").addEventListener("click", () => { saring.tampil += PER; gambarDaftar(); });
+  f.addEventListener("input", e => { saring[e.target.name] = e.target.value; saring.hal = 1; gambarDaftar(); });
   gambarDaftar();
 }
 
@@ -158,30 +182,28 @@ const tautJurnal = id => peta.has(id) ? `<a href="#/jurnal/${id}">${esc(peta.get
 function halAsal() {
   if (!papan || !papan.asal) return halPeringkat("jurnal");
   document.title = `Asal sitasi | ${data.ambang.nama}`;
-  pilih.tampil = PER;
   const seluruh = papan.pengaruh.filter(b => peta.has(b[0]) && papan.asal[b[0]]);
   const op = (v, t) => `<option value="${v}"${pilih.asal === v ? " selected" : ""}>${t}</option>`;
   isi.innerHTML = `<h1>Dari jurnal mana sitasi berasal</h1>${tab("asal")}
   <p>Halaman ini menunjukkan berapa bagian sitasi sebuah jurnal yang datang dari dua jurnal penyitasi terbesarnya, dan nilai pengaruhnya bila sitasi dari keduanya dikeluarkan. Terbitan ${papan.jendela.join("–")}, tanpa sitasi sendiri.</p>
   <p>Porsi yang tinggi bukan bukti pelanggaran. Sebabnya bisa wajar, misalnya bidang yang sempit, penerbit yang sama, atau edisi khusus. <a href="#/metode">Baca cara hitungnya</a></p>
   <label class="periode">Urutkan<select id="urutAsal">${op("pengaruh", "Pengaruh sitasi")}${op("porsi", "Porsi dua penyitasi terbesar (min. 100 sitasi)")}${op("nama", "Nama")}</select></label>
-  <ul class="papan tanpa" id="papan"></ul><button class="lagi" id="lagi" type="button">Tampilkan ${PER} lagi</button>`;
+  <ul class="papan tanpa awalDaftar" id="papan" tabindex="-1"></ul>${NAV}`;
   const gambar = () => {
     const A = papan.asal, h = seluruh.filter(b => pilih.asal !== "porsi" || A[b[0]].total >= 100);
     if (pilih.asal === "porsi") h.sort((a, b) => porsiDua(A[b[0]]) - porsiDua(A[a[0]]));
     else if (pilih.asal === "nama") h.sort((a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id"));
     else h.sort((a, b) => b[2] - a[2]);
-    document.getElementById("papan").innerHTML = h.slice(0, pilih.tampil).map(b => {
+    const awal = halaman(h.length, pilih.hal.asal, n => { pilih.hal.asal = n; gambar(); });
+    document.getElementById("papan").innerHTML = h.slice(awal, awal + PER).map(b => {
       const a = A[b[0]], t2 = a.tanpa2;
       return `<li><div><a class="nama" href="#/jurnal/${b[0]}">${esc(peta.get(b[0]).nama)}</a>
       <div class="fakta">${a.atas.slice(0, 2).map(([s, n]) => `${tautJurnal(s)} (${angka(n)})`).join(", ") || "Belum ada penyitasi dari jurnal terindeks"}</div>
       <div class="fakta">${angka(a.total)} sitasi. Pengaruh ${kali(b[2])}×, tanpa keduanya ${kali(t2[0])}×${t2[3] !== b[6] ? ` <span class="tanda">(menjadi ${TINGKAT[t2[3]][0].toLowerCase()})</span>` : ""}</div></div>
       <span class="skor"><b>${persen(porsiDua(a), 1)}</b> dari dua jurnal</span></li>`;
     }).join("");
-    document.getElementById("lagi").hidden = h.length <= pilih.tampil;
   };
-  document.getElementById("urutAsal").addEventListener("change", e => { pilih.asal = e.target.value; pilih.tampil = PER; gambar(); });
-  document.getElementById("lagi").addEventListener("click", () => { pilih.tampil += PER; gambar(); });
+  document.getElementById("urutAsal").addEventListener("change", e => { pilih.asal = e.target.value; pilih.hal.asal = 1; gambar(); });
   gambar();
 }
 
@@ -189,34 +211,40 @@ function halPeringkat(jenis) {
   if (!papan) { isi.innerHTML = `<h1>Peringkat belum tersedia</h1><p>Perhitungannya belum selesai. <a href="#/">Kembali ke daftar jurnal</a></p>`; return; }
   const penulis = jenis === "penulis", J = papan.jendela.join("–");
   document.title = `Peringkat ${jenis} | ${data.ambang.nama}`;
-  pilih.tampil = PER;
   isi.innerHTML = `<h1>${penulis ? "Penulis paling banyak disitasi, tanpa sitasi sendiri" : "Pengaruh sitasi jurnal hukum, tanpa sitasi sendiri"}</h1>
   ${tab(jenis)}
   <p><span id="uraian"></span> Angka ini bukan ukuran mutu. <a href="#/metode">Baca cara hitungnya</a></p>
   <label class="periode">Ukuran<select id="periode">${[...(penulis ? [] : [["pengaruh", `Sitasi per artikel, ${J}`]]), ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih[jenis] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
-  <div id="papan"></div>
-  <button class="lagi" id="lagi" type="button">Tampilkan ${PER} lagi</button>`;
+  ${penulis ? "" : `<label class="periode" id="wadahUrut">Urutkan<select id="urutNilai">${[["tingkat", "Kelompok tingkat"], ["tinggi", "Nilai tertinggi"], ["rendah", "Nilai terendah"], ["top", "Porsi artikel di 10% teratas"], ["artikel", "Jumlah artikel"], ["nama", "Nama"]].map(([v, t]) => `<option value="${v}"${pilih.urutNilai === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`}
+  <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}`;
   const gambar = () => {
     const el = document.getElementById("papan"), ukuran = pilih[jenis];
+    const ganti = n => { pilih.hal[jenis] = n; gambar(); };
+    if (!penulis) document.getElementById("wadahUrut").hidden = ukuran !== "pengaruh";
     document.getElementById("uraian").textContent = penulis ? "Sitasi ke artikel penulis di jurnal terindeks, dikurangi sitasi dari karya yang juga ia tulis."
       : ukuran === "pengaruh" ? `Tiap artikel dibandingkan dengan rata-rata artikel hukum yang terbit pada tahun yang sama. Nilai 2,0× berarti dua kali rata-rata. Hanya jurnal dengan minimal ${papan.pengaruh_cfg.min_artikel} artikel.`
       : "Jumlah seluruh sitasi ke artikel jurnal. Ukuran ini menguntungkan jurnal yang terbit banyak dan sudah lama.";
     if (ukuran === "pengaruh") {
-      const semua = papan.pengaruh.filter(b => peta.has(b[0])), tampil = semua.slice(0, pilih.tampil);
-      el.innerHTML = [1, 2, 3, 4].map(t => {
-        const isiT = tampil.filter(b => b[6] === t);
-        return isiT.length ? `<h2>${TINGKAT[t][0]} <span class="jml">${semua.filter(b => b[6] === t).length} jurnal</span></h2><p class="fakta">${TINGKAT[t][1]}</p><ul class="papan tanpa">${isiT.map(([id, n, skor, lo, hi, top]) => { const jr = peta.get(id); return `<li><div><a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>
+      const semua = papan.pengaruh.filter(b => peta.has(b[0]));
+      const cara = { tinggi: (a, b) => b[2] - a[2], rendah: (a, b) => a[2] - b[2], top: (a, b) => b[5] - a[5], artikel: (a, b) => b[1] - a[1],
+        nama: (a, b) => peta.get(a[0]).nama.localeCompare(peta.get(b[0]).nama, "id") }[pilih.urutNilai];
+      if (cara) semua.sort(cara);
+      const awal = halaman(semua.length, pilih.hal.jurnal, ganti), tampil = semua.slice(awal, awal + PER);
+      const baris = ([id, n, skor, lo, hi, top, t]) => { const jr = peta.get(id); return `<li><div><a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>
         <div class="fakta">${esc(jr.penerbit || "Penerbit tidak tercatat")}${jr.sinta ? `, <b>SINTA ${jr.sinta}</b>` : ""}</div>
-        <div class="fakta">${angka(n)} artikel, ${Math.round(top)}% di antaranya masuk 10% tersitasi teratas</div></div>
-        <span class="skor"><b>${kali(skor)}×</b> ${kali(lo)}–${kali(hi)}</span></li>`; }).join("")}</ul>` : "";
+        <div class="fakta">${angka(n)} artikel, ${Math.round(top)}% di antaranya masuk 10% tersitasi teratas</div>${cara ? `<div class="fakta">${TINGKAT[t][0]}</div>` : ""}</div>
+        <span class="skor"><b>${kali(skor)}×</b> ${kali(lo)}–${kali(hi)}</span></li>`; };
+      el.innerHTML = cara ? `<ul class="papan tanpa">${tampil.map(baris).join("")}</ul>` : [1, 2, 3, 4].map(t => {
+        const isiT = tampil.filter(b => b[6] === t);
+        return isiT.length ? `<h2>${TINGKAT[t][0]} <span class="jml">${semua.filter(b => b[6] === t).length} jurnal</span></h2><p class="fakta">${TINGKAT[t][1]}</p><ul class="papan tanpa">${isiT.map(baris).join("")}</ul>` : "";
       }).join("");
-      document.getElementById("lagi").hidden = semua.length <= pilih.tampil;
       return;
     }
     const semua = papan[jenis][ukuran].filter(b => penulis || peta.has(b[0]));
     let no = 0, lalu = null;
     const baris = semua.map((b, i) => { if (b[4] !== lalu) { no = i + 1; lalu = b[4]; } return [no, b]; });
-    el.innerHTML = `<ol class="papan">${baris.slice(0, pilih.tampil).map(([no, [id, n, total, sendiri, bersih]]) => {
+    const awal = halaman(semua.length, pilih.hal[jenis], ganti);
+    el.innerHTML = `<ol class="papan">${baris.slice(awal, awal + PER).map(([no, [id, n, total, sendiri, bersih]]) => {
       const o = penulis ? papan.orang[id] : null, jr = penulis ? null : peta.get(id);
       const nama = penulis ? `<a class="nama" href="https://openalex.org/${id}" rel="noopener">${esc(o.nama)}</a>` : `<a class="nama" href="#/jurnal/${id}">${esc(jr.nama)}</a>`;
       const orcid = penulis && web(o.orcid) ? `, <a href="${esc(o.orcid)}" rel="noopener">ORCID</a>` : "";
@@ -225,10 +253,9 @@ function halPeringkat(jenis) {
       <div class="fakta">${angka(n)} artikel, ${angka(total)} sitasi total, ${total ? Math.round(100 * sendiri / total) : 0}% sitasi sendiri</div>${penulis && new Set(o.nama.toLowerCase().split(/\s+/)).size === 1 ? `<div class="fakta tanda">Nama tunggal, profil bisa memuat lebih dari satu orang</div>` : ""}</div>
       <span class="skor"><b>${angka(bersih)}</b> sitasi</span></li>`;
     }).join("")}</ol>`;
-    document.getElementById("lagi").hidden = semua.length <= pilih.tampil;
   };
-  document.getElementById("periode").addEventListener("change", e => { pilih[jenis] = e.target.value; pilih.tampil = PER; gambar(); });
-  document.getElementById("lagi").addEventListener("click", () => { pilih.tampil += PER; gambar(); });
+  document.getElementById("periode").addEventListener("change", e => { pilih[jenis] = e.target.value; pilih.hal[jenis] = 1; gambar(); });
+  document.getElementById("urutNilai")?.addEventListener("change", e => { pilih.urutNilai = e.target.value; pilih.hal.jurnal = 1; gambar(); });
   gambar();
 }
 
@@ -292,6 +319,7 @@ Promise.all([
   fetch("data/peringkat.json").then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([d, p]) => {
   data = d; papan = p && p.pengaruh ? p : null;
+  if (papan) papan._nilai = new Map(papan.pengaruh.map(b => [b[0], b]));
   document.getElementById("navPeringkat").hidden = !papan;
   d.jurnal.forEach(j => { j._cari = lipat([j.nama, j.penerbit, ...j.issn].join(" ")); });
   peta = new Map(d.jurnal.map(j => [j.id, j]));
