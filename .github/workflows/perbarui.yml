@@ -59,6 +59,8 @@ jobs:
         run: python scripts/pasang_sinta.py
       - name: Kelompokkan jenis penerbit
         run: python scripts/jenis_penerbit.py
+      - name: Susun daftar penerbit
+        run: python scripts/susun_penerbit.py
       - name: Hitung porsi penulis dari penerbit sendiri
         continue-on-error: true # bila gagal, angka lama tetap dipakai
         env:

@@ -28,6 +28,8 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/bangun_peringkat.py
       - run: python scripts/jenis_penerbit.py
+      - name: Susun daftar penerbit
+        run: python scripts/susun_penerbit.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

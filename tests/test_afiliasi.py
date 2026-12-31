@@ -16,7 +16,12 @@ def test_peta_rumah_dari_nama_dan_domain():
     r = peta_rumah([{"id": "A", "penerbit": "Universitas Muhammadiyah Sidoarjo", "situs": None},
                     {"id": "B", "penerbit": "Airlangga University Press", "situs": "https://e-journal.unair.ac.id/x"},
                     {"id": "C", "penerbit": None, "situs": "https://x.com"}], L)
-    assert r["A"][0] == {"I1"} and r["B"][0] == {"I2"} and r["C"] == (set(), "")
+    assert r["A"][0] == {"I1"} and r["B"][0] == {"I2"} and r["C"] == (set(), set())
+
+
+def test_nama_lama_dan_baru_satu_penerbit():
+    r = peta_rumah([{"id": "A", "pn": "x", "penerbit": "IAIN Metro", "situs": None}, {"id": "B", "pn": "x", "penerbit": "Universitas Airlangga", "situs": None}], L)
+    assert r["A"] == r["B"] and r["A"][0] == {"I2"} and "institut agama islam negeri metro" in r["A"][1]
 
 
 def test_hitung():
@@ -24,4 +29,4 @@ def test_hitung():
         return {"institutions": [{"id": f"https://openalex.org/{i}"} for i in ids], "raw_affiliation_strings": list(teks)}
     w = [{"primary_location": {"source": {"id": "https://openalex.org/A"}},
           "authorships": [a(["I1"]), a(["I2"]), a(teks=["Fakultas Hukum, Universitas Muhammadiyah Sidoarjo, Indonesia"]), a()]}]
-    assert hitung(w, {"A": ({"I1"}, "universitas muhammadiyah sidoarjo")})["A"] == [2, 3, 4]
+    assert hitung(w, {"A": ({"I1"}, {"universitas muhammadiyah sidoarjo"})})["A"] == [2, 3, 4]
