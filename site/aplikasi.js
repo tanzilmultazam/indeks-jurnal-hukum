@@ -55,13 +55,13 @@ const batang = j => j.meta
   ? `<span class="batang" role="img" aria-label="Kelengkapan metadata: ${INDIKATOR.map(([k, n]) => `${n} ${j.meta[k]}%`).join(", ")}">${INDIKATOR.map(([k, n]) => `<i style="--p:${j.meta[k]}%" title="${n} ${j.meta[k]}%"></i>`).join("")}</span>`
   : `<span class="fakta">Belum ada data</span>`;
 
-// Scopus dan keanggotaan berasal dari data APJHI (scripts/pasang_apjhi.py), jadi hanya mencakup jurnal anggota.
-const PILIHAN_SCOPUS = [["", "Semua"], ["ya", "Scopus"], ["Q1", "Q1"], ["Q2", "Q2"], ["Q3", "Q3"], ["Q4", "Q4"], ["baru", "Belum berkuartil"]];
+// Scopus: Scopus Source List dan SCImago; keanggotaan: data APJHI (scripts/pasang_apjhi.py).
+const PILIHAN_SCOPUS = [["", "Semua"], ["ya", "Terindeks"], ["Q1", "Q1"], ["Q2", "Q2"], ["Q3", "Q3"], ["Q4", "Q4"], ["baru", "Belum berkuartil"], ["terima", "Diterima, belum tayang"]];
 const PILIHAN_SINTA = [["", "Semua"], ...[1, 2, 3, 4, 5, 6].map(n => [`${n}`, `SINTA ${n}`]), ["lewat", "Masanya sudah lewat"], ["tidak", "Tidak tercatat"]];
 // [peringkat, tahun akhir bila masa akreditasinya sudah lewat] (scripts/pasang_sinta.py)
 const namaSinta = j => `SINTA ${j.akreditasi[0]}${j.akreditasi[1] ? `, s.d. ${j.akreditasi[1]}` : ""}`;
 const PILIHAN_APJHI = [["", "Semua"], ["ya", "Anggota"]];
-const namaScopus = j => `Scopus${j.scopus[1] === "baru" ? "" : ` ${j.scopus[1]}`}`;
+const namaScopus = j => j.scopus[1] === "terima" ? "Diterima Scopus" : `Scopus${j.scopus[1] === "baru" ? "" : ` ${j.scopus[1]}`}`;
 const tanda = j => j.apjhi || j.scopus || j.akreditasi ? `<div class="cap">${j.apjhi ? `<span class="capApjhi">Anggota APJHI</span>` : ""}${j.scopus ? `<span class="capScopus">${namaScopus(j)}</span>` : ""}${j.akreditasi ? `<span class="capSinta">${namaSinta(j)}</span>` : ""}</div>` : "";
 // Volume terbit: dibaca pada tahun berjalan dan dua tahun sebelumnya, karena catatan tahun terakhir di OpenAlex sering belum lengkap.
 const VOLUME = { kali: 2, tambah: 20, dasar: 5, ratus: 100 };
@@ -86,7 +86,7 @@ function barisVolume(j) {
 }
 const sitasiBersih = j => papan?._sitasi.get(j.id) ?? j.sitasi; // tanpa sitasi sendiri bila sudah dihitung
 const UJI = {
-  scopus: (j, v) => !v || (v === "ya" ? !!j.scopus : j.scopus?.[1] === v),
+  scopus: (j, v) => !v || (v === "ya" ? !!j.scopus && j.scopus[1] !== "terima" : j.scopus?.[1] === v),
   apjhi: (j, v) => !v || !!j.apjhi,
   sinta: (j, v) => !v || (v === "tidak" ? !j.akreditasi : v === "lewat" ? !!j.akreditasi?.[1] : j.akreditasi?.[0] === +v),
   volume: (j, v) => !v || ((v === "ratus" || volume(j).lonjak.length > 0) && (v === "lonjak" || volume(j).ratus.length > 0)),
@@ -222,7 +222,8 @@ function halDaftar(jenis) {
   <p>Jumlah artikel dan metadata mencakup terbitan ${data.jendela.join("–")}. Sitasi mencakup semua tahun, tanpa sitasi sendiri.</p>
   <p><b>Volume melonjak.</b> Jumlah artikel setahun minimal ${VOLUME.kali} kali biasanya dan bertambah minimal ${VOLUME.tambah}, pada ${tahunVolume()[0]}–${tahunVolume()[2]}. Sebabnya bisa wajar. <a href="#/metode/volume">Penjelasan lengkap</a></p>
   <p><b>SINTA.</b> Peringkat akreditasi nasional, terpisah dari kelas Lex. Keterangan "s.d. 2025" berarti masa akreditasinya tercatat sampai 2025. Jurnal tanpa tanda belum tentu tidak terakreditasi. <a href="#/metode/sinta">Sumber datanya</a></p>
-  <p><b>Scopus dan Anggota APJHI.</b> Data dari APJHI, hanya untuk jurnal anggotanya. Jurnal tanpa tanda Scopus belum tentu tidak terindeks Scopus.</p></details>
+  <p><b>Scopus.</b> Dicocokkan menurut ISSN dengan daftar Scopus November 2026. Kuartilnya SJR 2025. <a href="#/metode/scopus">Sumber datanya</a></p>
+  <p><b>Anggota APJHI.</b> Jurnal yang tercatat di data APJHI.</p></details>
   ${papan ? `<div class="tabLex" id="tabLex" role="group" aria-label="Kelas Lex"></div><p class="artiLex" id="artiLex" aria-live="polite"></p>` : ""}
   <div class="hitung awalDaftar" tabindex="-1"><p><span id="jumlah" aria-live="polite"></span> <button type="button" class="tautan" id="hapus" hidden>Hapus filter</button></p><a class="tombol" href="data/jurnal.csv" download>Unduh CSV</a></div>
   ${papan?.asal ? `<div class="judulKolom"><span>Jurnal</span><span><a href="#/metode/asal">Asal sitasi</a></span><span>Nilai</span></div>` : ""}
@@ -272,7 +273,7 @@ function halJurnal(id) {
     ${j.jenis === undefined ? "" : `<dt>Jenis penerbit</dt><dd>${j.jenis ? `<a href="#/jenis/${j.jenis}">${KELOMPOK[j.jenis][0]}</a>` : KELOMPOK.belum[0]}</dd>`}
     <dt>Akreditasi</dt><dd>${j.akreditasi ? `SINTA ${j.akreditasi[0]}${j.akreditasi[1] ? `, masa akreditasi tercatat sampai ${j.akreditasi[1]}` : ""}` : "Tidak tercatat di data kami"}<br><a href="https://sinta.kemdiktisaintek.go.id/journals${j.issn.length ? `?q=${esc(j.issn[0].replace("-", ""))}` : ""}" rel="noopener">Periksa di situs SINTA</a></dd>
     ${j.apjhi ? `<dt>Keanggotaan</dt><dd>Anggota APJHI</dd>` : ""}
-    ${j.scopus ? `<dt>Scopus</dt><dd><a href="https://www.scopus.com/sourceid/${esc(j.scopus[0])}" rel="noopener">Terindeks</a>, ${j.scopus[1] === "baru" ? "belum berkuartil SJR" : `<a href="https://www.scimagojr.com/journalsearch.php?q=${esc(j.scopus[0])}&amp;tip=sid&amp;clean=0" rel="noopener">SJR ${j.scopus[1]}</a>`}<br><span class="fakta">Menurut data APJHI, Desember 2026</span></dd>` : ""}
+    <dt>Scopus</dt><dd>${!j.scopus ? "Tidak ditemukan" : j.scopus[1] === "terima" ? "Diterima, sedang dalam proses masuk" : `<a href="https://www.scopus.com/sourceid/${esc(j.scopus[0])}" rel="noopener">Terindeks</a>, ${j.scopus[1] === "baru" ? "belum berkuartil SJR" : `<a href="https://www.scimagojr.com/journalsearch.php?q=${esc(j.scopus[0])}&amp;tip=sid&amp;clean=0" rel="noopener">SJR ${j.scopus[1]}</a>`}`}<br><span class="fakta">Menurut daftar Scopus, November 2026</span></dd>
     <dt>DOAJ</dt><dd>${j.doaj ? "Terdaftar" : "Tidak terdaftar"}</dd>
     <dt>Biaya terbit</dt><dd>${j.apc ? `${esc(j.apc[1])} ${angka(j.apc[0])}` : "Tidak tercatat"}</dd>
     <dt>Karya tercatat</dt><dd>${angka(j.karya)} (${j.awal ?? "?"}–${j.terakhir ?? "?"})</dd>
@@ -479,7 +480,7 @@ function halMetode() {
   const kurasi = data.jurnal.filter(j => j.terindeks && j.kurasi?.keputusan === "inti").sort((x, y) => x.nama.localeCompare(y.nama, "id"));
   const J = data.jendela.join("–");
   const bagian = [["masuk", "Cara jurnal masuk indeks"], ["metadata", "Kelengkapan metadata"], ...(papan ? [["lex", "Nilai dan kelas Lex"], ["asal", "Asal sitasi"], ["penulis", "Peringkat penulis"]] : []),
-    ["sinta", "Peringkat SINTA"], ["volume", "Volume terbit"], ["kelompok", "Jenis penerbit, Scopus, dan APJHI"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]];
+    ["sinta", "Peringkat SINTA"], ["scopus", "Scopus dan keanggotaan APJHI"], ["volume", "Volume terbit"], ["kelompok", "Jenis penerbit"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]];
   const h2 = k => `<h2 id="metode-${k}">${bagian.find(b => b[0] === k)[1]}</h2>`;
   isi.innerHTML = `<h1>Metode</h1>
   <p>NusaLex mengukur pengaruh sitasi dan kelengkapan metadata jurnal hukum Indonesia dari data terbuka OpenAlex. Hasilnya bukan akreditasi dan bukan penilaian mutu.</p>
@@ -551,6 +552,13 @@ function halMetode() {
   <li>Masa yang sudah lewat tidak selalu berarti peringkatnya dicabut. Jurnal bisa sedang menunggu hasil akreditasi ulang.</li>
   <li>"Tidak tercatat" berarti kami tidak menemukan peringkatnya, bukan berarti jurnal itu tidak terakreditasi. ISSN yang berbeda di OpenAlex dan SINTA bisa menjadi sebabnya.</li>
   <li>Untuk keperluan resmi, periksa <a href="https://sinta.kemdiktisaintek.go.id/journals">situs SINTA</a>.</li></ul>
+  ${h2("scopus")}
+  <ul><li>Status Scopus dicocokkan menurut ISSN dengan Scopus Source List edisi November 2026. Jurnal yang baru diterima dan belum tayang diberi tanda "Diterima Scopus".</li>
+  <li>Kuartil adalah kuartil terbaik SJR 2025 dari SCImago. Jurnal yang baru masuk Scopus belum memilikinya.</li>
+  <li>Jurnal yang ISSN-nya berbeda di OpenAlex dan Scopus bisa terlewat.</li>
+  <li>Data ini diperbarui manual saat daftar Scopus yang baru tersedia, bukan tiap bulan.</li>
+  <li>Tanda anggota berarti jurnal tercatat di data APJHI per Desember 2026, bukan keterangan masa berlaku keanggotaannya.</li>
+  <li>Scopus dan keanggotaan APJHI tidak dipakai dalam perhitungan nilai atau kelas Lex.${kurasi.length ? " Keduanya menjadi alasan kurasi untuk jurnal yang disebut di bagian pertama." : ""}</li></ul>
   ${h2("volume")}
   <p>Jumlah karya per tahun diperiksa untuk ${tahunVolume()[0]}–${tahunVolume()[2]}. Tahun terakhir bisa belum lengkap di OpenAlex, jadi dua tahun sebelumnya ikut dilihat.</p>
   <ul><li>Volume melonjak: jumlahnya minimal ${VOLUME.kali} kali nilai tengah tiga tahun sebelumnya dan bertambah minimal ${VOLUME.tambah} karya.</li>
@@ -559,17 +567,11 @@ function halMetode() {
   <li>Keduanya bukan bukti pelanggaran dan tidak mengubah nilai atau kelas Lex. Sebabnya bisa wajar, misalnya frekuensi terbit bertambah, atau hanya karena tahun-tahun sebelumnya belum tercatat lengkap di OpenAlex.</li>
   <li>OpenAlex bisa mencatat satu artikel lebih dari sekali atau ikut menghitung karya selain artikel, sehingga angkanya bisa berbeda dari situs jurnal.</li></ul>
   ${h2("kelompok")}
-  <h3>Jenis penerbit</h3>
   <ul>${Object.values(KELOMPOK).map(([t, d]) => `<li>${t}: ${d}.</li>`).join("")}
   <li>OpenAlex tidak menyediakan pengelompokan ini. Indeks menentukannya dari nama penerbit, lalu dari domain situs (.go.id, .ac.id, .or.id, .co.id), dengan koreksi manual.</li>
   <li>Nilai dan kelas Lex tidak berubah. Tiap kelompok hanya menyaring peringkat yang sama, sehingga angka antarkelompok tetap dapat dibandingkan.</li>
   <li>Status hukum lembaga nonpemerintah dan penerbit swasta tidak diperiksa ke akta atau data perusahaan.</li>
   <li>Penulis dikelompokkan menurut afiliasi yang tercatat di profil OpenAlex, yang bisa tertinggal bila penulis pindah lembaga.</li></ul>
-  <h3>Scopus dan keanggotaan APJHI</h3>
-  <ul><li>Keduanya berasal dari data APJHI per Desember 2026 dan hanya mencakup jurnal anggota. Jurnal tanpa tanda Scopus bisa saja terindeks Scopus.</li>
-  <li>Tanda anggota berarti jurnal tercatat di data APJHI, bukan keterangan masa berlaku keanggotaannya.</li>
-  <li>Kuartil adalah kuartil SJR yang tercatat di data itu.</li>
-  <li>Keduanya tidak dipakai dalam perhitungan nilai atau kelas Lex.${kurasi.length ? " Keduanya menjadi alasan kurasi untuk jurnal yang disebut di bagian pertama." : ""}</li></ul>
   ${h2("batas")}
   <ul><li>Jurnal yang belum masuk OpenAlex, atau tidak tercatat berasal dari Indonesia, tidak muncul di sini.</li>
   <li>Metadata yang kosong dapat berarti jurnal belum mengirimkannya ke Crossref, atau OpenAlex belum memprosesnya.</li>
@@ -588,7 +590,9 @@ const SUMBER = [
   ["OpenAlex", "https://openalex.org", "Daftar jurnal, artikel, penulis, sitasi, topik, metadata, dan sebagian besar peringkat SINTA. Berlisensi CC0."],
   ["SINTA", "https://sinta.kemdiktisaintek.go.id/journals", "Peringkat dan tahun akreditasi jurnal yang tidak ada di daftar OpenAlex, diperiksa 1 Januari 2027."],
   ["DOAJ", "https://doaj.org", "Alamat situs jurnal yang terdaftar di sana. Metadata jurnalnya berlisensi CC BY-SA 4.0."],
-  ["APJHI", "https://www.apjhi.org/", "Data anggota, ID Scopus, dan kuartil SJR jurnal anggota per Desember 2026."],
+  ["APJHI", "https://www.apjhi.org/", "Daftar jurnal anggota per Desember 2026."],
+  ["Scopus", "https://www.scopus.com/sources", "Status jurnal di Scopus Source List edisi November 2026. Scopus adalah milik Elsevier B.V."],
+  ["SCImago", "https://www.scimagojr.com", "Kuartil SJR 2025."],
   ["Crossref", "https://www.crossref.org", "Nama penerbit yang kosong di OpenAlex."],
   ["Situs jurnal", "", "Nama penerbit dan alamat terbaru, dari halaman jurnal masing-masing."]
 ];
