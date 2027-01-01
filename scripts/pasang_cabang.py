@@ -16,7 +16,7 @@ from bangun_indeks import AKAR, NAMA_HUKUM_ISLAM, ambil  # noqa: E402
 
 CABANG = {"islam", "umum"}
 BUKAN_CABANG = re.compile(r"\buniversitas islam\b|\bfakultas syari\W?ah( dan hukum)?\b", re.I)  # nama lembaga, bukan bidang
-NAMA_LAIN = re.compile(r"\b(kes)?yari\W?ah?a?n?\b|\bsyar\W?iah\b|\bsyariah\b|\bsharia\b|\bmazhab\b|\bislam\w*\b|\bwakaf\b", re.I)
+NAMA_LAIN = re.compile(r"\b(?:ke)?syari\W?ah\w*|\bsyar\W?iah\b|\bsharia\w*|\bmazhab\b|\bislam\w*|\bwakaf\b", re.I)
 
 
 def bernama_islam(nama):
