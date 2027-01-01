@@ -46,6 +46,7 @@ function catatan(t) {
     "ISSN tidak tercatat di OpenAlex": "No ISSN recorded in OpenAlex",
     "Terindeks Scopus pada bidang hukum (ASJC 3308); porsi topik hukum di OpenAlex di bawah ambang": "Indexed in Scopus under Law (ASJC 3308); its share of law topics in OpenAlex is below the threshold",
     "Jurnal hukum anggota APJHI dan terindeks Scopus; porsi topik hukum di OpenAlex di bawah ambang": "Law journal, APJHI member, and indexed in Scopus; its share of law topics in OpenAlex is below the threshold",
+    "Nama dan lingkupnya hukum; porsi topik hukum di OpenAlex di bawah ambang": "Its name and scope are law; its share of law topics in OpenAlex is below the threshold",
     "Bidang utamanya hukum persaingan usaha; porsi topik hukum di OpenAlex di bawah ambang": "Its main field is competition law; its share of law topics in OpenAlex is below the threshold"
   }[t] || t;
 }
