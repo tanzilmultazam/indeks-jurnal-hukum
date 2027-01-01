@@ -43,6 +43,10 @@ Peringkat sitasi memerlukan kunci API OpenAlex. Daftar jurnal dapat dibangun tan
 
 `scripts/buat_badge.py` membuat badge SVG tiap jurnal saat situs diterbitkan (`badge/<id>.svg` dan `badge/<id>-terindeks.svg`). Kode pasangnya tersedia di halaman profil jurnal. Berkasnya tidak disimpan di repositori.
 
+## Memasang di tempat lain
+
+Lihat [PANDUAN_PASANG.md](PANDUAN_PASANG.md). `scripts/pindah_alamat.py` mengganti alamat situs dan repositori, dan `scripts/perbarui_semua.sh` memperbarui data tanpa GitHub Actions.
+
 ## Kurasi
 
 Tambahkan satu baris ke `data/kurasi.csv`:
