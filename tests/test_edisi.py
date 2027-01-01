@@ -37,3 +37,7 @@ def test_provinsi_penerbit(tmp_path):
 
 def test_data_provinsi_sah():
     assert provinsi_penerbit([], Path(__file__).resolve().parents[1] / "data/provinsi_penerbit.csv") == {}
+
+
+def test_batam_di_kepulauan_riau():
+    assert peta_provinsi([{"id": "x/I1", "geo": {"city": "Batam", "region": "Riau"}}]) == {"I1": "Kepulauan Riau"}

@@ -18,6 +18,7 @@ PROVINSI = {
     "south papua": "Papua Selatan", "central papua": "Papua Tengah", "highland papua": "Papua Pegunungan"}
 # Wilayah yang masih dicatat di provinsi lama.
 KOTA = {k: "Banten" for k in ("ciputat", "tangerang", "south tangerang", "tangerang selatan", "serang", "cilegon", "pandeglang", "rangkasbitung", "pamulang", "serpong")}
+KOTA |= {k: "Kepulauan Riau" for k in ("batam", "tanjungpinang", "tanjung pinang")}
 KOTA |= {"sorong": "Papua Barat Daya", "merauke": "Papua Selatan", "nabire": "Papua Tengah", "timika": "Papua Tengah", "wamena": "Papua Pegunungan",
          "tarakan": "Kalimantan Utara", "tanjung selor": "Kalimantan Utara", "majene": "Sulawesi Barat", "mamuju": "Sulawesi Barat", "polewali": "Sulawesi Barat"}
 

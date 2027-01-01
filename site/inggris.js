@@ -51,7 +51,7 @@ function catatan(t) {
 }
 
 const BULAN_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const JUDUL_METODE_EN = { masuk: "How journals enter the index", periode: "Period behind each figure", metadata: "Metadata completeness", lex: "Scores and Lex classes", cabang: "Score within the same branch of law", asal: "Citation sources", penulis: "Author ranking", sinta: "SINTA rank", scopus: "Scopus and APJHI membership", volume: "Publication volume", sendiri: "Authors from the journal's own publisher", edisi: "Author diversity by issue", afiliasi: "Author affiliations", negara: "Author countries", penerbit: "Publisher pages", kelompok: "Publisher types", batas: "Data limitations", badge: "Badge for journal websites", koreksi: "Corrections and updates" };
+const JUDUL_METODE_EN = { masuk: "How journals enter the index", periode: "Period behind each figure", metadata: "Metadata completeness", lex: "Scores and Lex classes", cabang: "Score within the same branch of law", asal: "Citation sources", penulis: "Author ranking", sinta: "SINTA rank", scopus: "Scopus and APJHI membership", volume: "Publication volume", sendiri: "Authors from the journal's own publisher", edisi: "Author diversity by issue", afiliasi: "Author affiliations", negara: "Author countries", penerbit: "Publisher pages", peta: "Map", kelompok: "Publisher types", batas: "Data limitations", badge: "Badge for journal websites", koreksi: "Corrections and updates" };
 
 function metodeInggris(bagian, h2, kurasi) {
   const a = data.ambang, p = x => `${Math.round(x * 100)}%`, J = data.jendela.join("–");
@@ -192,6 +192,12 @@ function metodeInggris(bagian, h2, kurasi) {
   <ul><li>Journals are grouped together if their publisher name is the same, or if their websites share the same university or government domain. Former names, university presses, and subordinate units are placed under the parent institution.</li>
   <li>The combined score is the average score of the publisher's scored journals, weighted by number of articles. Publishers are not given a Lex class.</li>
   <li>Only journals indexed here are counted. A publisher may have other law journals that are not yet included.</li></ul>
+  ${afil?.provinsi ? `${h2("peta")}
+  <ul><li>Journals are placed in the province of their publisher, not the province of their authors or article content.</li>
+  <li>A university's province comes from the institution's location in OpenAlex. If missing, it comes from the address on the journal's website, Garuda, or the institution's name. National-level state institutions are treated as located in Jakarta unless another address is recorded.</li>
+  <li>A university with many campuses is recorded in only one province.</li>
+  <li>A high number of journals mostly reflects how many universities the province has, not their quality.</li>
+  <li>Province boundaries on the map are simplified and for illustration only. They are not a reference for official boundaries.</li></ul>` : ""}
   ${h2("kelompok")}
   <ul>${Object.values(KELOMPOK).map(([t, d]) => `<li>${t}: ${d}.</li>`).join("")}
   <li>OpenAlex does not provide this grouping. The index determines it from the publisher name, then from the website domain (.go.id, .ac.id, .or.id, .co.id), with manual corrections.</li>
@@ -220,6 +226,7 @@ const SUMBER_EN = {
   SCImago: "SJR 2025 quartiles.",
   Crossref: "Publisher names missing from OpenAlex.",
   Garuda: "Addresses of some non-university publishers, used to determine their province.",
+  "indonesia-geodata": "Shapes of the 38 provinces on the map, simplified. Licensed MIT.",
   "Situs jurnal": "Publisher names and latest addresses, from each journal's own pages."
 };
 function tentangInggris() {

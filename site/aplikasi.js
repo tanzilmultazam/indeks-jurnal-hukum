@@ -318,6 +318,7 @@ function halDaftar(jenis) {
   const lebar = matchMedia("(min-width:48rem)");
   isi.innerHTML = `${EN ? `<h1>${angka(n)} Indonesian law journals</h1>` : `<h1>${angka(n)} jurnal hukum Indonesia</h1>`}
   <p>${EN ? `Compare their citation impact and metadata completeness. A score of 2.0× means twice the average, without self-citations. It is not a measure of quality. <a href="#/metode/lex">Read how it is calculated</a>` : `Bandingkan pengaruh sitasi dan kelengkapan metadatanya. Nilai 2,0× berarti dua kali rata-rata, tanpa sitasi sendiri. Angka ini bukan ukuran mutu. <a href="#/metode/lex">Baca cara hitungnya</a>`}</p>
+  ${afil?.provinsi ? `<p class="tautPeta"><a class="tombol" href="#/peta">${EN ? "View the map" : "Lihat peta sebaran"}</a></p>` : ""}
   <form class="alat" id="alat">
     <label class="cari">${EN ? `Search journals<input` : `Cari jurnal<input`} type="search" name="q" value="${esc(saring.q)}" ${EN ? `placeholder="Name, publisher, or ISSN"` : `placeholder="Nama, penerbit, atau ISSN"`} autocomplete="off"></label>
     ${EN ? `<label>Publisher type<` : `<label>Jenis penerbit<`}select name="jenis">${op("", (EN ? "All" : "Semua"), "jenis")}${Object.entries(KELOMPOK).map(([k, [t, , p]]) => op(k, p || t, "jenis")).join("")}</select></label>
@@ -419,6 +420,7 @@ function halJurnal(id) {
     <dt>ISSN</dt><dd>${esc(j.issn.join(", ") || (EN ? "Not recorded" : "Tidak tercatat"))}</dd>
     ${EN ? `<dt>Website</dt>` : `<dt>Situs</dt>`}<dd>${web(j.situs) ? `<a href="${esc(j.situs)}" rel="noopener nofollow">${esc(j.situs.replace(/^https?:\/\//, "").replace(/\/$/, "")).replace(/\//g, "/<wbr>")}</a>` : (EN ? "Not recorded" : "Tidak tercatat")}${web(j.situs) && (j.situs_sumber || "openalex") === "openalex" ? `<br><span class="fakta">${EN ? `According to OpenAlex; it may have moved` : `Menurut OpenAlex, mungkin sudah pindah`}</span>` : ""}</dd>
     ${j.jenis === undefined ? "" : `${EN ? `<dt>Publisher type</dt>` : `<dt>Jenis penerbit</dt>`}<dd>${j.jenis ? `<a href="#/jenis/${j.jenis}">${KELOMPOK[j.jenis][0]}</a>` : KELOMPOK.belum[0]}</dd>`}
+    ${provinsiDari(j) ? `<dt>${EN ? "Province" : "Provinsi"}</dt><dd><a href="#/peta/${kodeProvinsi(provinsiDari(j))}">${esc(provinsi(provinsiDari(j)))}</a></dd>` : ""}
     ${EN ? `<dt>Accreditation</dt>` : `<dt>Akreditasi</dt>`}<dd>${j.akreditasi ? `SINTA ${j.akreditasi[0]}${j.akreditasi[1] ? `${EN ? `, accreditation period recorded until ${j.akreditasi[1]}` : `, masa akreditasi tercatat sampai ${j.akreditasi[1]}`}` : ""}` : (EN ? "Not recorded in our data" : "Tidak tercatat di data kami")}<br><a href="https://sinta.kemdiktisaintek.go.id/journals${j.issn.length ? `?q=${esc(j.issn[0].replace("-", ""))}` : ""}" rel="noopener">${EN ? `Check on the SINTA website` : `Periksa di situs SINTA`}</a></dd>
     ${j.apjhi ? `${EN ? `<dt>Membership</dt><dd>APJHI member</dd>` : `<dt>Keanggotaan</dt><dd>Anggota APJHI</dd>`}` : ""}
     <dt>Scopus</dt><dd>${!j.scopus ? (EN ? "Not found" : "Tidak ditemukan") : j.scopus[1] === "terima" ? (EN ? "Accepted, being added" : "Diterima, sedang dalam proses masuk") : `<a href="https://www.scopus.com/sourceid/${esc(j.scopus[0])}" ${EN ? `rel="noopener">Indexed</a>` : `rel="noopener">Terindeks</a>`}, ${j.scopus[1] === "baru" ? (EN ? "no SJR quartile yet" : "belum berkuartil SJR") : `<a href="https://www.scimagojr.com/journalsearch.php?q=${esc(j.scopus[0])}&amp;tip=sid&amp;clean=0" rel="noopener">SJR ${j.scopus[1]}</a>`}`}<br><span class="fakta">${EN ? `According to the Scopus list, November 2026` : `Menurut daftar Scopus, November 2026`}</span></dd>
@@ -728,6 +730,77 @@ function halPenerbit(k) {
   <ul class="papan berpita">${penulis.map(([no, b]) => `<li><span class="no">${no}</span><div><a class="nama" href="#/penulis/${b[0]}">${esc(papan.orang[b[0]].nama)}</a><span class="rel"><i style="width:${100 * b[2] / penulis[0][1][2]}%"></i></span></div><span class="skor"><b>${kali(b[2])}${EN ? `</b> shared citations</span>` : `</b> sitasi berbagi</span>`}</li>`).join("")}</ul>` : ""}</div>`;
 }
 
+// Peta sebaran: provinsi penerbit tiap jurnal (scripts/hitung_afiliasi.py) di atas batas provinsi (scripts/susun_peta.py).
+const UKURAN_PETA = {
+  semua: [EN ? "All indexed journals" : "Semua jurnal terindeks", () => true, [1, 10, 25, 50, 100]],
+  lex: [EN ? "Lex A and B" : "Lex A dan B", j => papan?._nilai.get(j.id)?.[6] < 3, [1, 3, 6, 11, 21]],
+  sinta: [EN ? "SINTA 1 and 2" : "SINTA 1 dan 2", j => j.akreditasi?.[0] < 3, [1, 3, 6, 11, 21]],
+  scopus: ["Scopus", j => UJI.scopus(j, "ya"), [1, 3, 6, 11, 21]]
+};
+// Angka provinsi kecil ditaruh di laut terdekat agar tidak menutupi bentuknya: [geser x, geser y].
+const GESER = { "DKI Jakarta": [6, -18], "DI Yogyakarta": [0, 27], Banten: [-24, 4], Bali: [8, 22], "Kepulauan Bangka Belitung": [26, -14], "Kepulauan Riau": [16, -18], "Nusa Tenggara Barat": [0, 24], "Nusa Tenggara Timur": [0, 30], "Jawa Barat": [-4, 1], "Jawa Tengah": [0, -2], "Jawa Timur": [-6, 1], Gorontalo: [0, 15], "Sulawesi Utara": [4, -16], "Sulawesi Barat": [-18, 2], "Maluku Utara": [26, 0], Maluku: [0, 24], "Papua Barat Daya": [-4, 2], "Sulawesi Selatan": [-5, 4], "Sumatera Barat": [6, 2], Bengkulu: [-20, 10] };
+let dataPeta = null;
+const kodeProvinsi = p => p.toLowerCase().replace(/\s+/g, "-");
+const provinsiDari = j => { const i = afil?.provinsi?.jurnal[j.id]; return i === undefined ? null : afil.provinsi.nama[i]; };
+const saringPeta = { ukuran: "semua", buka: false };
+function halPeta(kode) {
+  document.title = `${EN ? "Map of journals" : "Peta sebaran jurnal"} | ${NAMA}`;
+  const gagal = `<h1>${EN ? "The map could not be loaded" : "Peta tidak dapat dimuat"}</h1><p>${EN ? "Check your connection, then reload the page." : "Periksa koneksi, lalu muat ulang halaman."}</p>`;
+  if (!afil?.provinsi) { isi.innerHTML = gagal; return; }
+  isi.innerHTML = `<p class="muat">${EN ? "Loading the map…" : "Memuat peta…"}</p>`;
+  const nomor = urutan;
+  dataPeta ??= fetch("data/peta.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  dataPeta.then(d => { if (nomor === urutan) gambarPeta(d.provinsi, kode); }, () => { dataPeta = null; if (nomor === urutan) isi.innerHTML = gagal; });
+}
+function gambarPeta(bentuk, kode) {
+  const terindeks = data.jurnal.filter(j => j.terindeks), nama = Object.keys(bentuk), tanpa = terindeks.filter(j => !provinsiDari(j));
+  const isiProvinsi = new Map(nama.map(p => [p, []]));
+  terindeks.forEach(j => isiProvinsi.get(provinsiDari(j))?.push(j));
+  const ada = nama.filter(p => isiProvinsi.get(p).length), kosong = nama.filter(p => !isiProvinsi.get(p).length);
+  const JAWA = ["Banten", "DKI Jakarta", "Jawa Barat", "Jawa Tengah", "DI Yogyakarta", "Jawa Timur"], diJawa = JAWA.reduce((n, p) => n + isiProvinsi.get(p).length, 0), total = terindeks.length - tanpa.length;
+  let pilihan = nama.find(p => kodeProvinsi(p) === kode) || "";
+  isi.innerHTML = `<h1>${EN ? "Where Indonesian law journals are published" : "Peta sebaran jurnal hukum Indonesia"}</h1>
+  <p>${EN ? `${angka(ada.length)} of 38 provinces have an indexed law journal. ${persen(diJawa, total)} of the journals are published on Java.` : `${angka(ada.length)} dari 38 provinsi memiliki jurnal hukum terindeks. ${persen(diJawa, total)} jurnalnya terbit di Pulau Jawa.`} ${kosong.length ? (EN ? `None yet in ${kosong.map(provinsi).join(", ")}.` : `Belum ada di ${kosong.join(", ")}.`) : ""} <a href="#/metode/peta">${EN ? "How it is calculated" : "Cara hitung"}</a></p>
+  <div class="tabPeta" role="group" aria-label="${EN ? "Journals shown" : "Jurnal yang ditampilkan"}">${Object.entries(UKURAN_PETA).map(([k, [t]]) => `<button type="button" data-ukuran="${k}">${t}</button>`).join("")}</div>
+  <div class="peta"><svg viewBox="0 0 1112 426" role="group" aria-label="${EN ? "Map of Indonesia by province" : "Peta Indonesia per provinsi"}"><g id="wilayah"></g><g id="angkaPeta" aria-hidden="true"></g></svg><p class="kunciPeta fakta" id="kunciPeta"></p></div>
+  <section id="rincianPeta" class="awalDaftar" tabindex="-1" aria-live="polite"></section>
+  <h2>${EN ? "Journals by province" : "Jurnal per provinsi"}</h2><ul class="ukur daftarProvinsi" id="daftarProvinsi"></ul>
+  ${tanpa.length ? `<p class="fakta">${EN ? `${angka(tanpa.length)} journal${jamak(tanpa.length)} not on the map because the publisher's province is not known: ` : `${angka(tanpa.length)} jurnal tidak ada di peta karena provinsi penerbitnya belum diketahui: `}${tanpa.map(j => tautJurnal(j.id)).join(", ")}.</p>` : ""}`;
+  const rincian = () => {
+    const el = document.getElementById("rincianPeta");
+    if (!pilihan) { el.innerHTML = `<p class="redup">${EN ? "Choose a province on the map or in the list below to see its journals." : "Pilih provinsi di peta atau di daftar bawah untuk melihat jurnalnya."}</p>`; return; }
+    const uji = UKURAN_PETA[saringPeta.ukuran], nilai = j => papan?._nilai.get(j.id)?.[2] ?? -1;
+    const h = isiProvinsi.get(pilihan).filter(uji[1]).sort((a, b) => nilai(b) - nilai(a) || b.n - a.n), lex = [1, 2, 3, 4].map(t => h.filter(j => papan?._nilai.get(j.id)?.[6] === t).length);
+    const penerbit = new Set(h.map(j => j.pn || j.penerbit)).size, batas = saringPeta.buka ? h.length : 10;
+    el.innerHTML = `<div class="kepalaPeta"><h2>${esc(provinsi(pilihan))}</h2><a href="#/peta">${EN ? "Close" : "Tutup"}</a></div>
+    <p class="fakta">${saringPeta.ukuran === "semua" ? "" : `${uji[0]}: `}${EN ? `<b>${angka(h.length)}</b> journal${jamak(h.length)} from <b>${angka(penerbit)}</b> publisher${jamak(penerbit)}` : `<b>${angka(h.length)}</b> jurnal dari <b>${angka(penerbit)}</b> penerbit`}</p>
+    ${h.length ? `${susunanLex(lex, h.length - lex.reduce((a, b) => a + b, 0))}${judulKolom()}<ul class="daftar${papan?.asal ? " tiga" : ""}">${h.slice(0, batas).map(barisJurnal).join("")}</ul>${h.length > batas ? `<p class="aksi"><button type="button" id="semuaPeta">${EN ? `Show all ${angka(h.length)} journals` : `Tampilkan semua ${angka(h.length)} jurnal`}</button></p>` : ""}` : ""}`;
+    document.getElementById("semuaPeta")?.addEventListener("click", () => { saringPeta.buka = true; rincian(); });
+  };
+  const gambar = () => {
+    const [, uji, batas] = UKURAN_PETA[saringPeta.ukuran], jumlah = new Map(nama.map(p => [p, isiProvinsi.get(p).filter(uji).length]));
+    const tingkat = n => batas.filter(b => n >= b).length, teks = p => EN ? `${provinsi(p)}: ${angka(jumlah.get(p))} journal${jamak(jumlah.get(p))}` : `${p}: ${angka(jumlah.get(p))} jurnal`;
+    document.querySelectorAll("[data-ukuran]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ukuran === saringPeta.ukuran)));
+    // Provinsi terpilih digambar terakhir agar garis tepinya tidak tertutup tetangganya.
+    document.getElementById("wilayah").innerHTML = [...nama].sort((a, b) => (a === pilihan) - (b === pilihan)).map(p => `<a href="#/peta/${kodeProvinsi(p)}" aria-label="${esc(teks(p))}"${p === pilihan ? ' aria-current="true"' : ""}><path class="p${tingkat(jumlah.get(p))}" d="${bentuk[p].d}"><title>${esc(teks(p))}</title></path></a>`).join("");
+    document.getElementById("angkaPeta").innerHTML = nama.filter(p => jumlah.get(p)).map(p => { const g = GESER[p], [x, y] = bentuk[p].p, laut = g && Math.hypot(...g) > 12; return `<text x="${(x + (g?.[0] || 0)).toFixed(1)}" y="${(y + (g?.[1] || 0) + 5).toFixed(1)}"${!laut && tingkat(jumlah.get(p)) > 2 ? ' class="terang"' : ""}>${angka(jumlah.get(p))}</text>`; }).join("");
+    document.getElementById("kunciPeta").innerHTML = `${EN ? "Journals:" : "Jumlah jurnal:"} ${[0, ...batas].map((b, i) => `<span><i class="p${i}"></i>${!i ? 0 : i === batas.length ? `≥${b}` : batas[i] - 1 === b ? b : `${b}–${batas[i] - 1}`}</span>`).join(" ")}`;
+    const urut = nama.filter(p => jumlah.get(p)).sort((a, b) => jumlah.get(b) - jumlah.get(a) || a.localeCompare(b, "id")), maks = jumlah.get(urut[0]), jml = [...jumlah.values()].reduce((a, b) => a + b, 0);
+    document.getElementById("daftarProvinsi").innerHTML = urut.map(p => `<li><span><a href="#/peta/${kodeProvinsi(p)}">${esc(provinsi(p))}</a></span><b>${angka(jumlah.get(p))}</b><span class="rel"><i style="width:${100 * jumlah.get(p) / maks}%"></i></span><span class="fakta">${persen(jumlah.get(p), jml)}</span></li>`).join("");
+    rincian();
+  };
+  document.querySelector(".tabPeta").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { saringPeta.ukuran = b.dataset.ukuran; saringPeta.buka = false; gambar(); } });
+  // Berpindah provinsi cukup menggambar ulang, tanpa menggulung halaman ke atas.
+  pilihProvinsi = k => {
+    pilihan = nama.find(p => kodeProvinsi(p) === k) || ""; saringPeta.buka = false; gambar();
+    const el = document.getElementById("rincianPeta"); el.focus({ preventScroll: true });
+    if (pilihan) el.scrollIntoView({ block: "nearest" });
+    if (pilihan && el.getBoundingClientRect().top > innerHeight - 200 || el.getBoundingClientRect().top < 0) el.scrollIntoView();
+  };
+  gambar();
+}
+let pilihProvinsi = null;
+
 const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 function halMetode() {
   document.title = `${EN ? `Methods |` : `Metode |`} ${NAMA}`;
@@ -735,7 +808,7 @@ function halMetode() {
   const kurasi = data.jurnal.filter(j => j.terindeks && j.kurasi?.keputusan === "inti").sort((x, y) => x.nama.localeCompare(y.nama, "id"));
   const J = data.jendela.join("–");
   const bagian = [["masuk", "Cara jurnal masuk indeks"], ["periode", "Periode tiap angka"], ["metadata", "Kelengkapan metadata"], ...(papan ? [["lex", "Nilai dan kelas Lex"], ...(papan.nilai_cabang && a.cabang ? [["cabang", "Nilai sesama cabang hukum"]] : []), ["asal", "Asal sitasi"], ["penulis", "Peringkat penulis"]] : []),
-    ["sinta", "Peringkat SINTA"], ["scopus", "Scopus dan keanggotaan APJHI"], ["volume", "Volume terbit"], ...(afil ? [["sendiri", "Penulis dari penerbit sendiri"]] : []), ...(afil?.negara ? [...(afil.edisi ? [["edisi", "Keberagaman penulis per edisi"]] : []), ...(afil.lembaga ? [["afiliasi", "Afiliasi penulis"]] : []), ["negara", "Asal negara penulis"]] : []), ["penerbit", "Halaman penerbit"], ["kelompok", "Jenis penerbit"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]].map(([k, t]) => [k, EN ? JUDUL_METODE_EN[k] : t]);
+    ["sinta", "Peringkat SINTA"], ["scopus", "Scopus dan keanggotaan APJHI"], ["volume", "Volume terbit"], ...(afil ? [["sendiri", "Penulis dari penerbit sendiri"]] : []), ...(afil?.negara ? [...(afil.edisi ? [["edisi", "Keberagaman penulis per edisi"]] : []), ...(afil.lembaga ? [["afiliasi", "Afiliasi penulis"]] : []), ["negara", "Asal negara penulis"]] : []), ["penerbit", "Halaman penerbit"], ...(afil?.provinsi ? [["peta", "Peta sebaran"]] : []), ["kelompok", "Jenis penerbit"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]].map(([k, t]) => [k, EN ? JUDUL_METODE_EN[k] : t]);
   const h2 = k => `<h2 id="metode-${k}">${bagian.find(b => b[0] === k)[1]}</h2>`;
   if (EN) { isi.innerHTML = metodeInggris(bagian, h2, kurasi); return; }
   isi.innerHTML = `<h1>Metode</h1>
@@ -875,6 +948,12 @@ function halMetode() {
   <ul><li>Jurnal disatukan bila nama penerbitnya sama, atau situsnya berada di domain kampus atau pemerintah yang sama. Nama lama, percetakan kampus, dan unit di bawahnya ikut ke lembaga induknya.</li>
   <li>Nilai gabungan adalah rata-rata nilai jurnalnya yang sudah dinilai, dibobot jumlah artikel. Penerbit tidak diberi kelas Lex.</li>
   <li>Hanya jurnal terindeks di sini yang dihitung. Penerbit bisa saja punya jurnal hukum lain yang belum masuk.</li></ul>
+  ${afil?.provinsi ? `${h2("peta")}
+  <ul><li>Jurnal ditempatkan di provinsi penerbitnya, bukan provinsi asal penulis atau isi artikelnya.</li>
+  <li>Provinsi kampus diambil dari lokasi lembaga di OpenAlex. Bila kosong, dari alamat di situs jurnal, Garuda, atau nama lembaganya. Lembaga negara tingkat pusat dianggap berada di DKI Jakarta kecuali alamatnya tercatat lain.</li>
+  <li>Kampus dengan banyak lokasi hanya dicatat di satu provinsi.</li>
+  <li>Jumlah jurnal yang banyak lebih mencerminkan banyaknya perguruan tinggi di provinsi itu, bukan mutunya.</li>
+  <li>Batas provinsi di peta disederhanakan dan hanya untuk ilustrasi, bukan rujukan batas wilayah resmi.</li></ul>` : ""}
   ${h2("kelompok")}
   <ul>${Object.values(KELOMPOK).map(([t, d]) => `<li>${t}: ${d}.</li>`).join("")}
   <li>OpenAlex tidak menyediakan pengelompokan ini. Indeks menentukannya dari nama penerbit, lalu dari domain situs (.go.id, .ac.id, .or.id, .co.id), dengan koreksi manual.</li>
@@ -904,6 +983,7 @@ const SUMBER = [
   ["SCImago", "https://www.scimagojr.com", "Kuartil SJR 2025."],
   ["Crossref", "https://www.crossref.org", "Nama penerbit yang kosong di OpenAlex."],
   ["Garuda", "https://garuda.kemdiktisaintek.go.id", "Alamat sebagian penerbit nonkampus, untuk menentukan provinsinya."],
+  ["indonesia-geodata", "https://github.com/stoikal/indonesia-geodata", "Bentuk 38 provinsi pada peta sebaran, disederhanakan. Berlisensi MIT."],
   ["Situs jurnal", "", "Nama penerbit dan alamat terbaru, dari halaman jurnal masing-masing."]
 ];
 function halTentang() {
@@ -936,14 +1016,17 @@ function rute(awal) {
   let h = alamatBaru(location.hash);
   if (h === "#/asal") { h = "#/"; Object.assign(saring, { urut: "dua", lex: "", hal: 1 }); } // dulu halaman tersendiri
   if (h !== location.hash) history.replaceState(null, "", h);
+  const petaKini = h.match(/^#\/peta(?:\/([\w-]+))?$/);
+  if (petaKini && pilihProvinsi && awal !== true && document.getElementById("rincianPeta")) { pilihProvinsi(petaKini[1]); return; }
   urutan++;
-  const bagian = /^#\/penulis/.test(h) ? "penulis" : /^#\/penerbit/.test(h) ? "penerbit" : /^#\/metode/.test(h) ? "metode" : h === "#/tentang" ? "tentang" : "jurnal";
+  const bagian = petaKini ? "peta" : /^#\/penulis/.test(h) ? "penulis" : /^#\/penerbit/.test(h) ? "penerbit" : /^#\/metode/.test(h) ? "metode" : h === "#/tentang" ? "tentang" : "jurnal";
   document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === bagian ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const [, hal, isiHal] = h.match(/^#\/(\w+)(?:\/([\w-]+))?$/) || [], jenis = new RegExp(`^(${JENIS})$`).test(isiHal) ? isiHal : "";
   if (hal === "jurnal" && /^S\d+$/.test(isiHal)) halJurnal(isiHal);
   else if (hal === "penulis" && /^A\d+$/.test(isiHal)) halPenulis(isiHal);
   else if (hal === "penulis") halDaftarPenulis(jenis);
   else if (hal === "penerbit") isiHal ? halPenerbit(isiHal) : halDaftarPenerbit();
+  else if (hal === "peta") halPeta(isiHal);
   else if (hal === "metode") halMetode();
   else if (hal === "tentang") halTentang();
   else halDaftar(hal === "jenis" ? jenis : "");
@@ -964,6 +1047,7 @@ Promise.all([
     papan._sendiri = new Map(papan.jurnal.semua.map(b => [b[0], b[3]]));
   }
   document.getElementById("navPenulis").hidden = !papan;
+  document.getElementById("navPeta").hidden = !afil?.provinsi;
   d.jurnal.forEach(j => { j._cari = lipat([j.nama, j.penerbit, lembaga(j.penerbit), d.penerbit?.[j.pn], ...j.issn].join(" ")); });
   peta = new Map(d.jurnal.map(j => [j.id, j]));
   document.getElementById("tanggal").textContent = `${EN ? `Updated ${tgl(d.diperbarui)}.` : `Diperbarui ${tgl(d.diperbarui)}.`}`;

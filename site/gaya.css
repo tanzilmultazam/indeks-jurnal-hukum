@@ -330,3 +330,22 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 @media(max-width:37.49rem){.spandukIsi{padding-top:3.1rem}.bahasa{top:.55rem}}
 /* Nama menu Inggris lebih panjang daripada nama Indonesianya. */
 @media(max-width:26rem){:lang(en) .utama{gap:0}:lang(en) .utama a{padding-inline:.15rem;font-size:clamp(.72rem,3.45vw,.88rem)}}
+/* Peta sebaran jurnal. */
+.p0{fill:#e6e9ef;background:#e6e9ef}.p1{fill:#cfe5e1;background:#cfe5e1}.p2{fill:#94c6be;background:#94c6be}.p3{fill:#4b978d;background:#4b978d}.p4{fill:#1d6f66;background:#1d6f66}.p5{fill:#0b4640;background:#0b4640}
+.peta{margin-top:.75rem;padding:1rem;border-radius:18px;background:#f4f8fb}
+.peta svg{display:block;width:100%;height:auto}
+.peta path{stroke:#fff;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.peta a{outline:0;cursor:pointer}.peta a:hover path,.peta a:focus-visible path{stroke:var(--tinta);stroke-width:1.5}
+.peta a[aria-current] path{stroke:var(--merah);stroke-width:2.5}
+.peta text{font-size:13px;font-weight:700;text-anchor:middle;fill:var(--tinta);pointer-events:none}.peta text.terang{fill:#fff}
+.kunciPeta{display:flex;flex-wrap:wrap;gap:.25rem .9rem;margin:.75rem 0 0}.kunciPeta span{white-space:nowrap}.kunciPeta i{display:inline-block;width:1.1rem;height:.8rem;border-radius:3px;margin-right:.35rem;vertical-align:-.05em}
+.tabPeta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}.tabPeta button{min-height:2.5rem;padding:.3rem .9rem}.tabPeta button[aria-pressed=true]{background:var(--merah);color:#fff}
+.kepalaPeta{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.kepalaPeta h2{margin-top:1.75rem}
+#rincianPeta:focus{outline:0}#rincianPeta .susunan{margin:.75rem 0 1rem}
+.daftarProvinsi .rel i{background:#1d6f66}
+.tautPeta{margin:1rem 0 0}
+@media(max-width:47.99rem){.peta{margin-inline:-1.25rem;border-radius:0;padding:.75rem .5rem}.peta text{display:none}.kunciPeta{padding-inline:.75rem}}
+@media(min-width:48rem){.daftarProvinsi{columns:2;column-gap:3.5rem}.daftarProvinsi li{break-inside:avoid}}
+/* Di ponsel menu Peta diganti tombol di halaman depan, agar lima menu lain tetap terbaca. */
+@media(max-width:37.49rem){#navPeta{display:none}}
+@media(min-width:75rem){.utama a{min-width:5.9rem;padding-inline:.8rem}}

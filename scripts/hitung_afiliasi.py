@@ -200,8 +200,9 @@ def main():
     LUARAN_EDISI.write_text(json.dumps({"provinsi": list(nama_provinsi), "jurnal": dict(sorted(edisi.items()))}, ensure_ascii=False,
                                        separators=(",", ":")), encoding="utf-8")
     LUARAN.write_text(json.dumps({"diperbarui": d["diperbarui"], "jendela": [dari, sampai], "jurnal": dict(sorted(hasil.items())),
-                                  "negara": dict(sorted(negara.items())), "lembaga": True, "edisi": True},
-                                 separators=(",", ":")), encoding="utf-8")
+                                  "negara": dict(sorted(negara.items())), "lembaga": True, "edisi": True,
+                                  "provinsi": {"nama": list(nama_provinsi), "jurnal": {i: x["p"] for i, x in sorted(edisi.items()) if x["p"] >= 0}}},
+                                 ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     LUARAN_LEMBAGA.write_text(json.dumps({"jendela": [dari, sampai], **ringkas_lembaga(asal)}, ensure_ascii=False,
                                          separators=(",", ":")), encoding="utf-8")
     tanpa = [j["nama"] + " | " + (j["penerbit"] or "-") for j in jurnal if not rumah[j["id"]][0]]
