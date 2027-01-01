@@ -102,15 +102,6 @@ h2 .lex{font-size:1rem}
  .spandukIsi{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:2rem}
  .merek img{height:5rem}
 }
-.kepala{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start;margin-top:1.75rem}
-.kepala h1{margin-top:0}
-.kepala p{margin-bottom:0}
-.blokLex{display:grid;justify-items:center;align-content:center;width:5.25rem;min-height:6.25rem;padding:.5rem;border-radius:14px;text-align:center;text-decoration:none;line-height:1.1}
-.blokLex b{font-size:2.9rem;font-weight:800;line-height:1}
-.blokLex .kecil{font-size:.95rem;font-weight:650}
-.blokLex.lexA:hover{color:#2b1d00}.blokLex.lexB:hover,.blokLex.lexC:hover{color:#fff}.blokLex.lexD:hover{color:#2f3646}
-.blokLex.kosong{border:1.5px dashed #858da0;color:var(--redup)}
-@media(min-width:48rem){.blokLex{width:7rem;min-height:8rem}.blokLex b{font-size:3.9rem}.blokLex .kecil{font-size:1.1rem}}
 .badge fieldset{border:0;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.75rem}
 .badge legend{font-size:.875rem;font-weight:600;margin-bottom:.4rem;padding:0}
 .badge fieldset label{display:grid;grid-template-columns:auto 1fr;gap:.5rem;align-items:center;padding:.75rem;border:1.5px solid var(--garis);border-radius:14px;cursor:pointer;max-width:100%}
@@ -139,7 +130,6 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .penuh{background:var(--merah);color:#fff}.penuh:hover{background:var(--marunTua)}
 .kembali{margin:1.1rem 0 0}.kembali a{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem}
 .kembali a::before{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg)}
-.kembali+.kepala{margin-top:.75rem}
 .pilihan{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin:1.25rem 0}
 .pilihan .periode{margin:0;flex:1 1 15rem}
 @media(max-width:30rem){.aksi .tombol,.aksi button{flex:1 1 auto}}
@@ -186,7 +176,6 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .cap span{padding:.08rem .5rem;border:1.5px solid;border-radius:999px;font-size:.8rem;font-weight:650;line-height:1.45;white-space:nowrap}
 .capApjhi{color:var(--merah);background:#fff}
 .cap .capScopus{color:#1d5b3a;background:#e8f3ec;border-color:#1d5b3a}
-.kepala .cap{margin-top:.75rem}
 @media(max-width:47.99rem){.pilihan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pilihan .periode{max-width:none}}
 @media(min-width:48rem){.pilihan .periode{flex:1 1 12rem}}
 .daftar{border-top:1px solid var(--garis)}
@@ -220,7 +209,6 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .barisLex{display:inline-flex;flex-wrap:wrap;gap:.3rem;justify-content:flex-end}
 .isian .barisLex{justify-content:flex-start}
 @media(max-width:30rem){.isian{grid-template-columns:fit-content(8.5rem) minmax(0,1fr)}}
-@media(min-width:48rem){.ukur.negara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}}
 .totalEdisi{background:var(--kabut);border-radius:14px;padding:.9rem 1.1rem;margin:1rem 0 0}.totalEdisi p{margin:0}.totalEdisi .angkaEdisi{margin-top:.5rem}.totalEdisi .angkaEdisi+.fakta{margin-top:.5rem}
 .daftarEdisi{list-style:none;margin:.75rem 0 0;padding:0;display:grid;grid-auto-flow:dense;gap:.6rem;align-items:start}
 .daftarEdisi>li{min-width:0;border:1px solid var(--garis);border-radius:var(--sudut)}
@@ -236,3 +224,45 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .tahunLain{margin-top:.9rem}
 @media(min-width:40rem){.daftarEdisi{grid-template-columns:repeat(2,minmax(0,1fr))}.daftarEdisi>li:has([open]){grid-column:1/-1}}
 @media(min-width:64rem){.daftarEdisi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Profil jurnal: warnanya mengikuti kelas Lex jurnal itu. */
+.warnaA{--k:#e9b949;--kt:#2b1d00;--muda:#fdf5dd;--kuat:#a66f00}
+.warnaB{--k:#9b1430;--kt:#fff;--muda:#fbecef;--kuat:#9b1430}
+.warnaC{--k:#28527a;--kt:#fff;--muda:#e8f0f8;--kuat:#28527a}
+.warnaD,.warnaKosong{--k:#d3d9e3;--kt:#2f3646;--muda:#f1f3f7;--kuat:#6b7488}
+.muka{margin-top:.75rem;border-radius:18px;overflow:hidden;background:var(--muda);display:grid}
+.isiMuka{padding:1.4rem 1.25rem 1.3rem}.isiMuka h1{margin:0 0 .5rem}.isiMuka p{margin:0}.isiMuka .cap{margin-top:.8rem}
+.blokLex{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1.25rem;background:var(--k);color:var(--kt);text-decoration:none;line-height:1.15}
+.blokLex:hover{color:var(--kt)}.blokLex:hover .artiBlok{text-decoration:underline;text-underline-offset:.2em}
+.hurufLex{display:flex;align-items:baseline;gap:.45rem;font-size:1.15rem;font-weight:650}.hurufLex b{font-size:2.6rem;font-weight:800;line-height:1}
+.artiBlok{text-align:right;font-size:.95rem}.artiBlok b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.pokok{margin:1.25rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1rem}
+.pokok div{min-width:0;border-top:3px solid var(--k);padding-top:.5rem;display:flex;flex-direction:column}
+.pokok dt{font-size:.9rem;font-weight:600}.pokok dd{margin:0}.pokok dd b{display:block;font-size:1.9rem;font-weight:750;font-stretch:88%;line-height:1.15;font-variant-numeric:tabular-nums}.pokok .fakta{display:block;font-size:.82rem;line-height:1.35}.pokok .fakta a{color:inherit}
+.barisSkala{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:baseline;margin-top:1.1rem}.barisSkala p{margin:0}.barisSkala p b{font-weight:600}
+.nilaiSkala{text-align:right;font-variant-numeric:tabular-nums}.nilaiSkala>b{font-size:1.25rem;font-weight:750!important}
+.relSkala{grid-column:1/-1;position:relative;height:1.6rem;border-radius:6px;background:linear-gradient(to right,#e9ecf2 50%,#f8e7c0 50%,#f8e7c0 66.667%,#f0cf80 66.667%)}
+.relSkala::before{content:"";position:absolute;left:50%;top:-.25rem;bottom:-.25rem;border-left:2px solid var(--tinta)}
+.relSkala i{position:absolute;top:.5rem;height:.6rem;border-radius:.3rem;background:var(--redup)}
+.relSkala u{position:absolute;top:.3rem;width:1rem;height:1rem;margin-left:-.5rem;border-radius:50%;background:var(--redup);border:3px solid #fff;box-shadow:0 0 0 1px var(--redup)}
+.utamaSkala i,.utamaSkala u{background:var(--kuat)}.utamaSkala u{box-shadow:0 0 0 1px var(--kuat)}
+.tandaSkala{position:relative;height:1.5rem;margin-top:.35rem;font-size:.82rem;color:var(--redup)}.tandaSkala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.jajar{display:grid;gap:0 3.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}.jajar>section{min-width:0}.jajar>:empty{display:none}
+.profil .rel{height:7px;border-radius:4px;overflow:hidden}.profil .rel i{border-radius:4px}
+.hijau .rel i{background:#1f7a6d}.merahan .rel i{background:var(--merah)}
+.lengkap .baik .rel i{background:#1f7a6d}.lengkap .sedang .rel i{background:#d99a1c}.lengkap .rendah .rel i{background:var(--merah)}
+.lengkap li{margin-bottom:1rem}
+.profil .tahun i{border-radius:4px 4px 0 0}.profil .luarJendela i{background:#aebfd1}.profil .lonjak i{background:var(--merah)}
+.ketTahun{margin-top:.75rem}.ketTahun i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:var(--biru);margin-right:.4rem;vertical-align:-.08em}.ketTahun .lonjakKet{background:var(--merah);margin-left:.9rem}
+.profil .totalEdisi{background:#1f4467;color:#fff}.profil .totalEdisi .fakta,.profil .totalEdisi .angkaEdisi{color:#d5e1ee}.profil .totalEdisi b{color:#fff}
+.profil .badge{margin-top:3rem;padding:1.25rem;border-radius:18px;background:var(--kabut)}.profil .badge h2{margin-top:0}.profil .badge fieldset label,.profil .badge textarea{background:#fff}.profil .badge fieldset label:has(:checked){background:#fff}
+@media(min-width:48rem){
+ .muka{grid-template-columns:minmax(0,1fr) 13rem}
+ .isiMuka{padding:2rem 2rem 1.9rem}
+ .blokLex{flex-direction:column;justify-content:center;gap:.6rem;padding:1.25rem;text-align:center}
+ .hurufLex{display:block;font-size:1.25rem}.hurufLex b{display:block;font-size:5rem;line-height:.95}.artiBlok{text-align:center}.artiBlok b{font-size:1.5rem}
+ .pokok{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1.1rem 1.25rem;margin-top:1.75rem}
+ .profil .badge{padding:1.75rem 2rem}
+}
+.jajar .ukur li{grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:.2rem .75rem}.jajar .ukur .fakta{grid-row:1;grid-column:2;white-space:nowrap;font-size:.85rem}.jajar .ukur b{grid-row:1;grid-column:3;min-width:2.5rem}
+.blokLex.kosong .artiBlok{text-align:left}
+@media(min-width:48rem){.blokLex.kosong .artiBlok{text-align:center}}
