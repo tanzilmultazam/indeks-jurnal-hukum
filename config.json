@@ -31,7 +31,7 @@
   },
   "pengaruh": {
     "min_artikel": 50,
-    "bootstrap": 1000,
+    "bootstrap": 10000,
     "batas_tinggi": 2.0
   },
   "penulis": {
