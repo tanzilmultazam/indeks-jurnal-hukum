@@ -198,9 +198,12 @@ function muatEdisi(j) {
       <div class="isiEdisi">${beda < 0 ? "" : `<p class="fakta"><b>Lembaga.</b> ${angka(beda)} dari provinsi lain</p>`}${prov.length ? `<p class="fakta"><b>Provinsi.</b> ${prov.map(p => esc(d.provinsi[p])).sort().join(", ")}</p>` : ""}${neg.length ? `<p class="fakta"><b>Negara.</b> ${neg.map(c => esc(namaNegara(c))).join(", ")}${asean ? ` (${angka(asean)} di Asia Tenggara selain Indonesia)` : ""}</p>` : ""}
       <ol class="daftar artikel"><li>Memuat artikel…</li></ol></div></details>`;
     };
-    const baris = x.e.map((b, i) => `<li>${daftar(b, i)}</li>`);
+    // Keluarga warna menurut tahun, nadanya berganti tiap edisi. Dihitung dari edisi terlama agar warna tidak bergeser saat edisi baru masuk.
+    const urut = {}, warna = [];
+    for (let i = x.e.length - 1; i >= 0; i--) { const t = x.e[i][2]; urut[t] = (urut[t] ?? -1) + 1; warna[i] = `th${t % 3} nada${urut[t] % 3}`; }
+    const baris = x.e.map((b, i) => `<li class="${warna[i]}">${daftar(b, i)}</li>`);
     el.innerHTML = `<h2>Edisi 3 tahun terakhir</h2>
-    <p class="redup">Keberagaman penulis di ${angka(x.e.length)} edisi, ${rentang}.${x.p >= 0 ? ` Penerbitnya berada di ${esc(d.provinsi[x.p])}.` : ""} Buka kartunya untuk melihat artikel dan asal penulisnya. <a href="#/metode/edisi">Cara hitung</a></p>
+    <p class="redup">Keberagaman penulis di ${angka(x.e.length)} edisi, ${rentang}.${x.p >= 0 ? ` Penerbitnya berada di ${esc(d.provinsi[x.p])}.` : ""} Buka kartunya untuk melihat artikel dan asal penulisnya. Warna kartu menandai tahun terbit, dan nadanya berganti tiap edisi. <a href="#/metode/edisi">Cara hitung</a></p>
     <div class="totalEdisi"><p><b>Seluruh ${rentang}</b> <span class="fakta">${angka(x.t[0])} artikel, ${angka(x.t[1])} penulis</span></p>${angkaEdisi(x.t)}${rincianTotal(x.t) ? `<p class="fakta">${rincianTotal(x.t)}</p>` : ""}</div>
     <ul class="daftarEdisi">${baris.slice(0, 6).join("")}</ul>${baris.length > 6 ? `<details class="legenda"><summary>${angka(baris.length - 6)} edisi sebelumnya</summary><ul class="daftarEdisi">${baris.slice(6).join("")}</ul></details>` : ""}
     <p class="fakta tahunLain">Artikel dari tahun lain: <a href="https://openalex.org/works?filter=primary_location.source.id:${j.id}" rel="noopener">lihat di OpenAlex</a></p>`;
