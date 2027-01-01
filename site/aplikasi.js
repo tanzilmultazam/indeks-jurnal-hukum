@@ -804,6 +804,7 @@ let pilihProvinsi = null;
 
 // Peta penulis: negara afiliasi penulis di semua jurnal terindeks (scripts/hitung_afiliasi.py), bentuk negara dari scripts/susun_peta_dunia.mjs.
 const BATAS_DUNIA = [1, 5, 25, 100, 400], PASTI = 5;
+const KAWASAN = EN ? { asia: "Asia", afrika: "Africa", eropa: "Europe", amerika: "Americas", oseania: "Oceania" } : { asia: "Asia", afrika: "Afrika", eropa: "Eropa", amerika: "Amerika", oseania: "Oseania" };
 let dataDunia = null, pilihNegara = null;
 function halPetaDunia(kode) {
   document.title = `${EN ? "Map of authors" : "Peta penulis"} | ${NAMA}`;
@@ -825,6 +826,7 @@ function gambarDunia(bentuk, kode) {
   const pasti = asing.filter(k => jumlah.get(k) >= PASTI), adaLuar = data.jurnal.filter(j => j.terindeks && afil.negara[j.id]?.[1]).length, J = afil.jendela.join("–");
   const teks = k => `${namaNegara(k)}: ${angka(jumlah.get(k) || 0)} ${EN ? `author${jamak(jumlah.get(k) || 0)}` : "penulis"}`, kelas = k => k === "ID" ? "pID" : `u${BATAS_DUNIA.filter(b => (jumlah.get(k) || 0) >= b).length}`, tautan = k => `#/peta/negara-${k.toLowerCase()}`;
   const persenLuar = kali(100 * luar / tercatat);
+  const anggota = Object.values(bentuk.pbb).flat(), belum = anggota.filter(k => !jumlah.has(k));
   let pilihan = "", buka = false;
   const setel = k => { const n = (k || "").replace(/^negara-|^dunia$/, "").toUpperCase(); pilihan = jumlah.has(n) ? n : ""; buka = false; };
   setel(kode);
@@ -838,6 +840,9 @@ function gambarDunia(bentuk, kode) {
   <details class="legenda"><summary>${EN ? `${angka(asing.length - 20)} more countries` : `${angka(asing.length - 20)} negara lainnya`}</summary>
   <p>${EN ? `Countries with fewer than ${PASTI} authors are uncertain, because OpenAlex sometimes confuses institutions with similar names.` : `Negara dengan kurang dari ${PASTI} penulis belum pasti, karena OpenAlex kadang tertukar antara lembaga yang namanya mirip.`}</p>
   <p class="negaraLain">${asing.slice(20).map(k => `<a href="${tautan(k)}">${esc(namaNegara(k))}</a> ${angka(jumlah.get(k))}`).join(", ")}</p></details>
+  ${belum.length ? `<h2>${EN ? "Countries without authors yet" : "Negara yang belum ada penulisnya"}</h2>
+  <p class="redup">${EN ? `${angka(belum.length)} of ${angka(anggota.length)} UN member states have no recorded author in ${J}. Authors whose country is not recorded may come from them.` : `${angka(belum.length)} dari ${angka(anggota.length)} negara anggota PBB belum tercatat pada ${J}. Penulis yang negaranya tidak tercatat bisa saja berasal dari sana.`}</p>
+  <dl class="isian negaraKosong">${Object.entries(bentuk.pbb).map(([w, v]) => [w, v.filter(k => !jumlah.has(k)).map(namaNegara).sort((a, b) => a.localeCompare(b))]).filter(([, v]) => v.length).sort((a, b) => b[1].length - a[1].length).map(([w, v]) => `<dt>${KAWASAN[w]} (${angka(v.length)})</dt><dd>${v.map(esc).join(", ")}</dd>`).join("")}</dl>` : ""}
   <p class="fakta">${EN ? `The country comes from the author's affiliation, not nationality. It is recorded for ${persen(tercatat, semua)} of authors.` : `Negara diambil dari afiliasi penulis, bukan kewarganegaraannya, dan tercatat untuk ${persen(tercatat, semua)} penulis.`}</p>`;
   const gambar = () => {
     const isiNegara = k => { const b = bentuk.negara[k], c = kelas(k); return `${b.d ? `<path class="${c}" d="${b.d}"><title>${esc(teks(k))}</title></path>` : ""}${b.t ? `<circle class="${c}" cx="${b.t[0]}" cy="${b.t[1]}" r="4.5"><title>${esc(teks(k))}</title></circle>` : ""}`; };
