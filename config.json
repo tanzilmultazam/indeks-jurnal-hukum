@@ -25,6 +25,10 @@
     "T12651": "Halal products and consumer behavior",
     "T10794": "Islamic Studies and History"
   },
+  "cabang": {
+    "porsi": 0.3,
+    "porsi_bernama": 0.1
+  },
   "pengaruh": {
     "min_artikel": 50,
     "bootstrap": 1000,
