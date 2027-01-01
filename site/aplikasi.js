@@ -171,13 +171,15 @@ function asalNegara(j) {
 const ASEAN = new Set(["BN", "KH", "LA", "MY", "MM", "PH", "SG", "TH", "TL", "VN"]);
 let dataEdisi = null;
 const namaEdisi = ([v, n, t]) => `${[v && `Vol. ${esc(v)}`, n && `No. ${esc(n)}`].filter(Boolean).join(" ") || "Tanpa nomor edisi"} (${t})`;
-function ubinEdisi([, , tercatat, internal, luar, beda, prov, neg]) {
+// Empat angka pokok sebuah edisi atau totalnya, dalam satu baris.
+function angkaEdisi([, , tercatat, internal, luar, , prov, neg]) {
+  const a = (n, t) => `<span><b>${n}</b> ${t}</span>`;
+  return `<span class="angkaEdisi">${internal < 0 || !tercatat ? "" : a(persen(internal, tercatat), "internal")}${a(angka(luar), internal < 0 ? "lembaga" : "lembaga luar")}${a(angka(prov.length), "provinsi")}${a(angka(neg.length), "negara")}</span>`;
+}
+function rincianTotal([, , , , , beda, , neg]) {
   const asean = neg.filter(c => ASEAN.has(c)).length, jauh = neg.filter(c => c !== "ID" && !ASEAN.has(c)).length;
-  const kotak = (b, t, k) => `<div><dt>${t}</dt><dd><b>${b}</b>${k ? `<span class="fakta">${k}</span>` : ""}</dd></div>`;
-  return `<dl class="ubin">${internal < 0 || !tercatat ? "" : kotak(persen(internal, tercatat), "Penulis internal")}
-    ${kotak(angka(luar), internal < 0 ? "Lembaga asal" : "Lembaga luar penerbit", beda < 0 ? "" : `${angka(beda)} dari provinsi lain`)}
-    ${kotak(angka(prov.length), "Provinsi")}
-    ${kotak(angka(neg.length), "Negara", [asean && `${asean} Asia Tenggara`, jauh && `${jauh} kawasan lain`].filter(Boolean).join(", ") || (neg.length ? "hanya Indonesia" : ""))}</dl>`;
+  const n = [asean && `${asean} negara Asia Tenggara lain`, jauh && `${jauh} negara kawasan lain`].filter(Boolean).join(" dan ");
+  return [beda > 0 && `${angka(beda)} lembaga dari provinsi lain.`, n && `Selain Indonesia: ${n}.`].filter(Boolean).join(" ");
 }
 // Jurnal terindeks menampilkan artikelnya per edisi; daftar artikel biasa hanya untuk jurnal yang belum terindeks.
 const adaEdisi = j => j.terindeks && !!afil?.edisi;
@@ -188,16 +190,20 @@ function muatEdisi(j) {
     const el = document.getElementById("edisi"), x = d.jurnal[j.id];
     if (!el || el.dataset.id !== j.id || !x?.e.length) return;
     const tahun = x.e.map(b => b[2]), t1 = Math.max(...tahun), t0 = Math.max(t1 - 2, Math.min(...tahun)), rentang = t0 === t1 ? t1 : `${t0}–${t1}`;
-    const daftar = (b, i) => `<p class="judulEdisi"><b>${namaEdisi(b)}</b> <span class="fakta">${angka(b[3])} artikel, ${angka(b[4])} penulis</span></p>${ubinEdisi(b.slice(3))}
-      <details class="edisi" data-i="${i}"><summary>Lihat artikel dan asal penulisnya</summary>
-      ${b[9].length ? `<p class="fakta">Provinsi: ${b[9].map(p => esc(d.provinsi[p])).sort().join(", ")}</p>` : ""}${b[10].length > 1 ? `<p class="fakta">Negara: ${b[10].map(c => esc(namaNegara(c))).join(", ")}</p>` : ""}
-      <ol class="daftar artikel"><li>Memuat artikel…</li></ol></details>`;
+    // Kartu ringkas: angka pokok di muka, rincian asal dan artikelnya saat dibuka.
+    const daftar = (b, i) => {
+      const [, , , , , , , , beda, prov, neg] = b, asean = neg.filter(c => ASEAN.has(c)).length;
+      return `<details class="edisi" data-i="${i}"><summary><span class="judulEdisi"><b>${namaEdisi(b)}</b> <span class="fakta">${angka(b[3])} artikel, ${angka(b[4])} penulis</span></span>
+      ${angkaEdisi(b.slice(3))}</summary>
+      <div class="isiEdisi">${beda < 0 ? "" : `<p class="fakta"><b>Lembaga.</b> ${angka(beda)} dari provinsi lain</p>`}${prov.length ? `<p class="fakta"><b>Provinsi.</b> ${prov.map(p => esc(d.provinsi[p])).sort().join(", ")}</p>` : ""}${neg.length ? `<p class="fakta"><b>Negara.</b> ${neg.map(c => esc(namaNegara(c))).join(", ")}${asean ? ` (${angka(asean)} di Asia Tenggara selain Indonesia)` : ""}</p>` : ""}
+      <ol class="daftar artikel"><li>Memuat artikel…</li></ol></div></details>`;
+    };
     const baris = x.e.map((b, i) => `<li>${daftar(b, i)}</li>`);
-    el.innerHTML = `<h2>Edisi ${rentang}</h2>
-    <p class="redup">Keberagaman penulis di ${angka(x.e.length)} edisi.${x.p >= 0 ? ` Penerbitnya berada di ${esc(d.provinsi[x.p])}.` : ""} <a href="#/metode/edisi">Cara hitung</a></p>
-    <div class="totalEdisi"><p><b>Seluruh ${rentang}</b> <span class="fakta">${angka(x.t[0])} artikel, ${angka(x.t[1])} penulis</span></p>${ubinEdisi(x.t)}</div>
+    el.innerHTML = `<h2>Edisi 3 tahun terakhir</h2>
+    <p class="redup">Keberagaman penulis di ${angka(x.e.length)} edisi, ${rentang}.${x.p >= 0 ? ` Penerbitnya berada di ${esc(d.provinsi[x.p])}.` : ""} Buka kartunya untuk melihat artikel dan asal penulisnya. <a href="#/metode/edisi">Cara hitung</a></p>
+    <div class="totalEdisi"><p><b>Seluruh ${rentang}</b> <span class="fakta">${angka(x.t[0])} artikel, ${angka(x.t[1])} penulis</span></p>${angkaEdisi(x.t)}${rincianTotal(x.t) ? `<p class="fakta">${rincianTotal(x.t)}</p>` : ""}</div>
     <ul class="daftarEdisi">${baris.slice(0, 6).join("")}</ul>${baris.length > 6 ? `<details class="legenda"><summary>${angka(baris.length - 6)} edisi sebelumnya</summary><ul class="daftarEdisi">${baris.slice(6).join("")}</ul></details>` : ""}
-    <p class="fakta">Artikel dari tahun lain: <a href="https://openalex.org/works?filter=primary_location.source.id:${j.id}" rel="noopener">lihat di OpenAlex</a></p>`;
+    <p class="fakta tahunLain">Artikel dari tahun lain: <a href="https://openalex.org/works?filter=primary_location.source.id:${j.id}" rel="noopener">lihat di OpenAlex</a></p>`;
     el.querySelectorAll("details.edisi").forEach(k => k.addEventListener("toggle", () => {
       if (!k.open || k.dataset.muat) return;
       k.dataset.muat = "1";
@@ -210,7 +216,7 @@ function muatEdisi(j) {
   }).catch(() => {
     dataEdisi = null;
     const el = document.getElementById("edisi");
-    if (el) el.innerHTML = `<h2>Edisi terbaru</h2><p>Data edisi tidak dapat dimuat. Periksa koneksi, lalu muat ulang halaman.</p>`;
+    if (el) el.innerHTML = `<h2>Edisi 3 tahun terakhir</h2><p>Data edisi tidak dapat dimuat. Periksa koneksi, lalu muat ulang halaman.</p>`;
   });
 }
 

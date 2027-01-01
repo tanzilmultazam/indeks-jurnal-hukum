@@ -221,10 +221,18 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .isian .barisLex{justify-content:flex-start}
 @media(max-width:30rem){.isian{grid-template-columns:fit-content(8.5rem) minmax(0,1fr)}}
 @media(min-width:48rem){.ukur.negara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}}
-.ubin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem;margin:.6rem 0 0}
-.ubin div{min-width:0}.ubin dt{font-size:.85rem;color:var(--redup)}.ubin dd{margin:0}.ubin dd b{font-size:1.15rem;font-variant-numeric:tabular-nums}.ubin dd span{display:block}
-.totalEdisi{background:var(--kabut);border-radius:14px;padding:.9rem 1.1rem;margin:1rem 0 0}.totalEdisi p{margin:0}
-.daftarEdisi{list-style:none;margin:0;padding:0}.daftarEdisi>li{padding:.9rem 0;border-bottom:1px solid var(--garis)}
-.judulEdisi{margin:0}.edisi{margin-top:.4rem}.edisi summary{cursor:pointer;font-size:.9rem;font-weight:600;min-height:2rem;color:var(--biru)}.edisi summary:hover{color:var(--merah)}.edisi>p{margin:.3rem 0}.edisi .daftar{margin:.5rem 0 1rem}
-@media(min-width:48rem){.ubin{grid-template-columns:repeat(4,minmax(0,1fr))}.totalEdisi .ubin,.daftarEdisi .ubin{column-gap:1.5rem}}
-.edisi .artikel>li{display:block}.edisi .artikel p{margin:.15rem 0 0}
+.totalEdisi{background:var(--kabut);border-radius:14px;padding:.9rem 1.1rem;margin:1rem 0 0}.totalEdisi p{margin:0}.totalEdisi .angkaEdisi{margin-top:.5rem}.totalEdisi .angkaEdisi+.fakta{margin-top:.5rem}
+.daftarEdisi{list-style:none;margin:.75rem 0 0;padding:0;display:grid;grid-auto-flow:dense;gap:.6rem;align-items:start}
+.daftarEdisi>li{min-width:0;border:1px solid var(--garis);border-radius:var(--sudut)}
+.daftarEdisi>li:hover{border-color:var(--biru)}
+.edisi>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem .6rem;align-items:center;padding:.7rem .85rem;cursor:pointer;font-weight:400;color:var(--tinta)}
+.edisi>summary:hover{color:var(--tinta)}
+.edisi>summary::after{grid-column:2;grid-row:1;margin-right:.2rem}
+.judulEdisi>*{display:block}.judulEdisi .fakta{margin-top:-.1rem}
+.angkaEdisi{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.25rem .5rem;max-width:26rem;font-size:.8rem;line-height:1.25;color:var(--redup)}
+.angkaEdisi b{display:block;font-size:1.1rem;color:var(--tinta);font-variant-numeric:tabular-nums}
+.isiEdisi{padding:.1rem .85rem .85rem;border-top:1px solid var(--garis)}.isiEdisi>p{margin:.5rem 0 0}
+.edisi .artikel{margin-top:.6rem}.edisi .artikel>li{display:block}.edisi .artikel>li:last-child{border-bottom:0}.edisi .artikel p{margin:.15rem 0 0}
+.tahunLain{margin-top:.9rem}
+@media(min-width:40rem){.daftarEdisi{grid-template-columns:repeat(2,minmax(0,1fr))}.daftarEdisi>li:has([open]){grid-column:1/-1}}
+@media(min-width:64rem){.daftarEdisi{grid-template-columns:repeat(3,minmax(0,1fr))}}
