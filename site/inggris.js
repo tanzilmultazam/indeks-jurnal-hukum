@@ -187,7 +187,8 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>Authors are counted per article, for articles published in ${afil.jendela.join("–")}. Authors with affiliations in two countries are counted in both, so the percentages can add up to more than 100%.</li>
   <li>Foreign authors are those without any affiliation in Indonesia.</li>
   <li>Shown when the country of at least ${MIN_AFIL} authors is recorded, covering at least ${p(BATAS_AFIL)} of all the journal's authors.</li>
-  <li>OpenAlex sometimes confuses universities with similar names, so a country that appears only once or twice is best checked in the article itself.</li></ul>` : ""}
+  <li>OpenAlex sometimes confuses universities with similar names, so a country that appears only once or twice is best checked in the article itself.</li>
+  <li>The <a href="#/peta/dunia">author map</a> adds up all indexed journals, with no minimum per journal. Countries with fewer than ${PASTI} authors are treated as uncertain. Country shapes and borders on the map are for illustration only.</li></ul>` : ""}
   ${h2("penerbit")}
   <ul><li>Journals are grouped together if their publisher name is the same, or if their websites share the same university or government domain. Former names, university presses, and subordinate units are placed under the parent institution.</li>
   <li>The combined score is the average score of the publisher's scored journals, weighted by number of articles. Publishers are not given a Lex class.</li>
@@ -227,6 +228,7 @@ const SUMBER_EN = {
   Crossref: "Publisher names missing from OpenAlex.",
   Garuda: "Addresses of some non-university publishers, used to determine their province.",
   "indonesia-geodata": "Shapes of the 38 provinces on the map, simplified. Licensed MIT.",
+  "Natural Earth": "Country shapes on the author map, via the world-atlas package. Public domain.",
   "Situs jurnal": "Publisher names and latest addresses, from each journal's own pages."
 };
 function tentangInggris() {

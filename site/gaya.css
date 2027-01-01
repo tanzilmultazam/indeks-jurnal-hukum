@@ -349,3 +349,10 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 /* Di ponsel menu Peta diganti tombol di halaman depan, agar lima menu lain tetap terbaca. */
 @media(max-width:37.49rem){#navPeta{display:none}}
 @media(min-width:75rem){.utama a{min-width:5.9rem;padding-inline:.8rem}}
+/* Peta penulis: ungu seperti halaman penulis, Indonesia dibedakan karena jumlahnya jauh lebih besar. */
+.u0{fill:#e6e9ef;background:#e6e9ef}.u1{fill:#dccfea;background:#dccfea}.u2{fill:#bda3d6;background:#bda3d6}.u3{fill:#9472ba;background:#9472ba}.u4{fill:#6b4496;background:#6b4496}.u5{fill:#3f2260;background:#3f2260}.pID{fill:var(--marun);background:var(--marun)}
+.dunia path{stroke-width:.6}.dunia circle{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+.dunia a:hover circle,.dunia a:focus-visible circle{stroke:var(--tinta);stroke-width:1.5}.dunia a[aria-current] :is(path,circle){stroke:#e08a00;stroke-width:2.5}
+.daftarNegara .rel i{background:#8a6bb0}
+.duaPeta{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:1.25rem;border-bottom:1px solid var(--garis)}.duaPeta a{padding:.6rem .1rem;font-weight:650;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}.duaPeta a[aria-current]{color:var(--merah);border-color:var(--merah)}
+.peta .kunciPeta{max-width:none}

@@ -598,6 +598,7 @@ function halDaftarPenulis(kel = "") {
   pasang();
   isi.innerHTML = `${EN ? `<h1>Impact of law authors, without self-citations</h1>` : `<h1>Pengaruh penulis hukum, tanpa sitasi sendiri</h1>`}
   <p><span id="uraian"></span>${EN ? ` These figures are not a measure of quality. <a href="#/metode/penulis">Read how they are calculated</a>` : ` Angka ini bukan ukuran mutu. <a href="#/metode/penulis">Baca cara hitungnya</a>`}</p>
+  ${afil?.negara ? `<p class="tautPeta"><a class="tombol" href="#/peta/dunia">${EN ? "View the world map of authors" : "Lihat peta asal penulis"}</a></p>` : ""}
   <div class="alat alatPenulis">${kotakCari("penulis", ...(EN ? ["Search authors", "Name or affiliation"] : ["Cari penulis", "Nama atau afiliasi"]))}<label class="periode">${EN ? `Affiliation type<select` : `Jenis afiliasi<select`} id="kelompok"></select></label><label class="periode">${EN ? `Measure<select` : `Ukuran<select`} id="periode">${[["bagi", `${EN ? `Shared citations, ${J}` : `Sitasi berbagi, ${J}`}`], ["baru", `${EN ? `New authors since ${papan.jendela[0]}` : `Penulis baru sejak ${papan.jendela[0]}`}`], ["semua", (EN ? "Total citations, all years" : "Total sitasi, semua tahun")], ["jendela", `${EN ? `Total citations, published ${J}` : `Total sitasi, terbitan ${J}`}`]].map(([v, t]) => `<option value="${v}"${pilih.penulis === v ? " selected" : ""}>${t}</option>`).join("")}</select></label></div>
   <p class="fakta" id="ringkas"></p>
   <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}`;
@@ -743,7 +744,9 @@ let dataPeta = null;
 const kodeProvinsi = p => p.toLowerCase().replace(/\s+/g, "-");
 const provinsiDari = j => { const i = afil?.provinsi?.jurnal[j.id]; return i === undefined ? null : afil.provinsi.nama[i]; };
 const saringPeta = { ukuran: "semua", buka: false };
+const pilihanPeta = dunia => `<nav class="duaPeta" aria-label="${EN ? "Choose a map" : "Pilih peta"}"><a href="#/peta"${dunia ? "" : ' aria-current="page"'}>${EN ? "Journals in Indonesia" : "Jurnal di Indonesia"}</a>${afil?.negara ? `<a href="#/peta/dunia"${dunia ? ' aria-current="page"' : ""}>${EN ? "Authors worldwide" : "Penulis di dunia"}</a>` : ""}</nav>`;
 function halPeta(kode) {
+  if (afil?.negara && /^(dunia|negara-[a-z]{2})$/.test(kode || "")) return halPetaDunia(kode);
   document.title = `${EN ? "Map of journals" : "Peta sebaran jurnal"} | ${NAMA}`;
   const gagal = `<h1>${EN ? "The map could not be loaded" : "Peta tidak dapat dimuat"}</h1><p>${EN ? "Check your connection, then reload the page." : "Periksa koneksi, lalu muat ulang halaman."}</p>`;
   if (!afil?.provinsi) { isi.innerHTML = gagal; return; }
@@ -759,7 +762,7 @@ function gambarPeta(bentuk, kode) {
   const ada = nama.filter(p => isiProvinsi.get(p).length), kosong = nama.filter(p => !isiProvinsi.get(p).length);
   const JAWA = ["Banten", "DKI Jakarta", "Jawa Barat", "Jawa Tengah", "DI Yogyakarta", "Jawa Timur"], diJawa = JAWA.reduce((n, p) => n + isiProvinsi.get(p).length, 0), total = terindeks.length - tanpa.length;
   let pilihan = nama.find(p => kodeProvinsi(p) === kode) || "";
-  isi.innerHTML = `<h1>${EN ? "Where Indonesian law journals are published" : "Peta sebaran jurnal hukum Indonesia"}</h1>
+  isi.innerHTML = `${pilihanPeta(false)}<h1>${EN ? "Where Indonesian law journals are published" : "Peta sebaran jurnal hukum Indonesia"}</h1>
   <p>${EN ? `${angka(ada.length)} of 38 provinces have an indexed law journal. ${persen(diJawa, total)} of the journals are published on Java.` : `${angka(ada.length)} dari 38 provinsi memiliki jurnal hukum terindeks. ${persen(diJawa, total)} jurnalnya terbit di Pulau Jawa.`} ${kosong.length ? (EN ? `None yet in ${kosong.map(provinsi).join(", ")}.` : `Belum ada di ${kosong.join(", ")}.`) : ""} <a href="#/metode/peta">${EN ? "How it is calculated" : "Cara hitung"}</a></p>
   <div class="tabPeta" role="group" aria-label="${EN ? "Journals shown" : "Jurnal yang ditampilkan"}">${Object.entries(UKURAN_PETA).map(([k, [t]]) => `<button type="button" data-ukuran="${k}">${t}</button>`).join("")}</div>
   <div class="peta"><svg viewBox="0 0 1112 426" role="group" aria-label="${EN ? "Map of Indonesia by province" : "Peta Indonesia per provinsi"}"><g id="wilayah"></g><g id="angkaPeta" aria-hidden="true"></g></svg><p class="kunciPeta fakta" id="kunciPeta"></p></div>
@@ -793,13 +796,71 @@ function gambarPeta(bentuk, kode) {
   // Berpindah provinsi cukup menggambar ulang, tanpa menggulung halaman ke atas.
   pilihProvinsi = k => {
     pilihan = nama.find(p => kodeProvinsi(p) === k) || ""; saringPeta.buka = false; gambar();
-    const el = document.getElementById("rincianPeta"); el.focus({ preventScroll: true });
-    if (pilihan) el.scrollIntoView({ block: "nearest" });
-    if (pilihan && el.getBoundingClientRect().top > innerHeight - 200 || el.getBoundingClientRect().top < 0) el.scrollIntoView();
+    keRincian(pilihan);
   };
   gambar();
 }
 let pilihProvinsi = null;
+
+// Peta penulis: negara afiliasi penulis di semua jurnal terindeks (scripts/hitung_afiliasi.py), bentuk negara dari scripts/susun_peta_dunia.mjs.
+const BATAS_DUNIA = [1, 5, 25, 100, 400], PASTI = 5;
+let dataDunia = null, pilihNegara = null;
+function halPetaDunia(kode) {
+  document.title = `${EN ? "Map of authors" : "Peta penulis"} | ${NAMA}`;
+  isi.innerHTML = `<p class="muat">${EN ? "Loading the map…" : "Memuat peta…"}</p>`;
+  const nomor = urutan;
+  dataDunia ??= fetch("data/peta_dunia.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  dataDunia.then(d => { if (nomor === urutan) gambarDunia(d, kode); }, () => { dataDunia = null; if (nomor === urutan) isi.innerHTML = `<h1>${EN ? "The map could not be loaded" : "Peta tidak dapat dimuat"}</h1><p>${EN ? "Check your connection, then reload the page." : "Periksa koneksi, lalu muat ulang halaman."}</p>`; });
+}
+function gambarDunia(bentuk, kode) {
+  const per = new Map(); // negara → [[jurnal, penulis], …]
+  let tercatat = 0, luar = 0, semua = 0;
+  for (const j of data.jurnal) {
+    const x = j.terindeks && afil.negara[j.id];
+    if (!x) continue;
+    tercatat += x[0]; luar += x[1]; semua += x[2];
+    for (const [k, n] of x[3]) per.has(k) ? per.get(k).push([j, n]) : per.set(k, [[j, n]]);
+  }
+  const jumlah = new Map([...per].map(([k, v]) => [k, v.reduce((a, [, n]) => a + n, 0)])), asing = [...jumlah.keys()].filter(k => k !== "ID").sort((a, b) => jumlah.get(b) - jumlah.get(a) || namaNegara(a).localeCompare(namaNegara(b)));
+  const pasti = asing.filter(k => jumlah.get(k) >= PASTI), adaLuar = data.jurnal.filter(j => j.terindeks && afil.negara[j.id]?.[1]).length, J = afil.jendela.join("–");
+  const teks = k => `${namaNegara(k)}: ${angka(jumlah.get(k) || 0)} ${EN ? `author${jamak(jumlah.get(k) || 0)}` : "penulis"}`, kelas = k => k === "ID" ? "pID" : `u${BATAS_DUNIA.filter(b => (jumlah.get(k) || 0) >= b).length}`, tautan = k => `#/peta/negara-${k.toLowerCase()}`;
+  const persenLuar = kali(100 * luar / tercatat);
+  let pilihan = "", buka = false;
+  const setel = k => { const n = (k || "").replace(/^negara-|^dunia$/, "").toUpperCase(); pilihan = jumlah.has(n) ? n : ""; buka = false; };
+  setel(kode);
+  isi.innerHTML = `${pilihanPeta(true)}<h1>${EN ? "Where the authors come from" : "Peta asal penulis"}</h1>
+  <p>${EN ? `${angka(luar)} of ${angka(tercatat)} authors (${persenLuar}%) are affiliated outside Indonesia. They come from ${angka(asing.length)} countries, ${angka(pasti.length)} of them with at least ${PASTI} authors. ${angka(adaLuar)} journals have foreign authors. Authors are counted per article, for articles published in ${J}.` : `${angka(luar)} dari ${angka(tercatat)} penulis (${persenLuar}%) berafiliasi di luar Indonesia. Asalnya ${angka(asing.length)} negara, ${angka(pasti.length)} di antaranya dengan minimal ${PASTI} penulis. ${angka(adaLuar)} jurnal memiliki penulis luar negeri. Penulis dihitung per artikel, untuk terbitan ${J}.`} <a href="#/metode/negara">${EN ? "How it is calculated" : "Cara hitung"}</a></p>
+  <div class="peta dunia"><svg viewBox="0 0 ${bentuk.ukuran.join(" ")}" role="group" aria-label="${EN ? "World map of authors by country" : "Peta dunia penulis per negara"}"><path class="u0" d="${bentuk.lain.join("")}"></path><g id="wilayah"></g></svg><p class="kunciPeta fakta">${EN ? "Authors:" : "Jumlah penulis:"} ${[0, ...BATAS_DUNIA].map((b, i) => `<span><i class="u${i}"></i>${!i ? 0 : i === BATAS_DUNIA.length ? `≥${angka(b)}` : `${b}–${BATAS_DUNIA[i] - 1}`}</span>`).join(" ")} <span><i class="pID"></i>Indonesia, ${angka(jumlah.get("ID"))}</span></p></div>
+  <section id="rincianPeta" class="awalDaftar" tabindex="-1" aria-live="polite"></section>
+  <h2>${EN ? "Countries with the most authors" : "Negara dengan penulis terbanyak"}</h2>
+  <p class="redup">${EN ? "Besides Indonesia. Authors with affiliations in two countries are counted in both." : "Selain Indonesia. Penulis dengan afiliasi di dua negara dihitung di keduanya."}</p>
+  <ul class="ukur daftarProvinsi daftarNegara">${asing.slice(0, 20).map(k => `<li><span><a href="${tautan(k)}">${esc(namaNegara(k))}</a></span><b>${angka(jumlah.get(k))}</b><span class="rel"><i style="width:${100 * jumlah.get(k) / jumlah.get(asing[0])}%"></i></span><span class="fakta">${EN ? `in ${angka(per.get(k).length)} journals` : `di ${angka(per.get(k).length)} jurnal`}</span></li>`).join("")}</ul>
+  <details class="legenda"><summary>${EN ? `${angka(asing.length - 20)} more countries` : `${angka(asing.length - 20)} negara lainnya`}</summary>
+  <p>${EN ? `Countries with fewer than ${PASTI} authors are uncertain, because OpenAlex sometimes confuses institutions with similar names.` : `Negara dengan kurang dari ${PASTI} penulis belum pasti, karena OpenAlex kadang tertukar antara lembaga yang namanya mirip.`}</p>
+  <p class="negaraLain">${asing.slice(20).map(k => `<a href="${tautan(k)}">${esc(namaNegara(k))}</a> ${angka(jumlah.get(k))}`).join(", ")}</p></details>
+  <p class="fakta">${EN ? `The country comes from the author's affiliation, not nationality. It is recorded for ${persen(tercatat, semua)} of authors.` : `Negara diambil dari afiliasi penulis, bukan kewarganegaraannya, dan tercatat untuk ${persen(tercatat, semua)} penulis.`}</p>`;
+  const gambar = () => {
+    const isiNegara = k => { const b = bentuk.negara[k], c = kelas(k); return `${b.d ? `<path class="${c}" d="${b.d}"><title>${esc(teks(k))}</title></path>` : ""}${b.t ? `<circle class="${c}" cx="${b.t[0]}" cy="${b.t[1]}" r="4.5"><title>${esc(teks(k))}</title></circle>` : ""}`; };
+    // Urutan gambar: negara berbentuk, negara kecil berupa titik, lalu yang sedang dipilih.
+    const urut = Object.keys(bentuk.negara).filter(k => bentuk.negara[k].d || jumlah.has(k)).sort((a, b) => (a === pilihan) - (b === pilihan) || !!bentuk.negara[a].t - !!bentuk.negara[b].t);
+    document.getElementById("wilayah").innerHTML = urut.map(k => jumlah.has(k) ? `<a href="${tautan(k)}" aria-label="${esc(teks(k))}"${k === pilihan ? ' aria-current="true"' : ""}>${isiNegara(k)}</a>` : isiNegara(k)).join("");
+    const el = document.getElementById("rincianPeta");
+    if (!pilihan) { el.innerHTML = `<p class="redup">${EN ? "Choose a country on the map or in the list below to see the journals its authors publish in." : "Pilih negara di peta atau di daftar bawah untuk melihat jurnal tempat penulisnya menulis."}</p>`; return; }
+    const h = [...per.get(pilihan)].sort((a, b) => b[1] - a[1] || b[0].n - a[0].n), total = jumlah.get(pilihan), b = buka ? h.length : 10;
+    el.innerHTML = `<div class="kepalaPeta"><h2>${esc(namaNegara(pilihan))}</h2><a href="#/peta/dunia">${EN ? "Close" : "Tutup"}</a></div>
+    <p class="fakta"><b>${angka(total)}</b> ${EN ? `author${jamak(total)} in <b>${angka(h.length)}</b> journal${jamak(h.length)}` : `penulis di <b>${angka(h.length)}</b> jurnal`}${total < PASTI ? (EN ? ". The number is small, so check the affiliation in the article itself." : ". Jumlahnya kecil, jadi periksa afiliasinya di artikelnya.") : ""}</p>
+    <ul class="ukur daftarProvinsi daftarNegara">${h.slice(0, b).map(([j, n]) => `<li><span>${tautJurnal(j.id)}</span><b>${angka(n)}</b><span class="rel"><i style="width:${100 * n / h[0][1]}%"></i></span><span class="fakta">${EN ? `${persen(n, afil.negara[j.id][0])} of its authors` : `${persen(n, afil.negara[j.id][0])} penulisnya`}</span></li>`).join("")}</ul>${h.length > b ? `<p class="aksi"><button type="button" id="semuaPeta">${EN ? `Show all ${angka(h.length)} journals` : `Tampilkan semua ${angka(h.length)} jurnal`}</button></p>` : ""}`;
+    document.getElementById("semuaPeta")?.addEventListener("click", () => { buka = true; gambar(); });
+  };
+  pilihNegara = k => { setel(k); gambar(); keRincian(pilihan); };
+  gambar();
+}
+// Setelah memilih di peta: fokus ke rinciannya, dan gulung hanya bila rinciannya belum terlihat.
+function keRincian(ada) {
+  const el = document.getElementById("rincianPeta"), atas = el.getBoundingClientRect().top;
+  el.focus({ preventScroll: true });
+  if (ada && (atas > innerHeight - 200 || atas < 0)) el.scrollIntoView();
+}
 
 const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 function halMetode() {
@@ -943,7 +1004,8 @@ function halMetode() {
   <li>Penulis dihitung per artikel, untuk artikel terbitan ${afil.jendela.join("–")}. Penulis dengan afiliasi di dua negara dihitung di keduanya, sehingga jumlah persentasenya bisa melebihi 100%.</li>
   <li>Penulis luar negeri adalah yang tidak punya satu pun afiliasi di Indonesia.</li>
   <li>Ditampilkan bila negara minimal ${MIN_AFIL} penulis tercatat dan mencakup sedikitnya ${p(BATAS_AFIL)} dari semua penulis jurnal itu.</li>
-  <li>OpenAlex kadang salah mengenali kampus yang namanya mirip, sehingga negara yang hanya muncul satu atau dua kali sebaiknya diperiksa di artikelnya.</li></ul>` : ""}
+  <li>OpenAlex kadang salah mengenali kampus yang namanya mirip, sehingga negara yang hanya muncul satu atau dua kali sebaiknya diperiksa di artikelnya.</li>
+  <li><a href="#/peta/dunia">Peta penulis</a> menjumlahkan semua jurnal terindeks, tanpa batas minimal per jurnal. Negara dengan kurang dari ${PASTI} penulis dianggap belum pasti. Bentuk dan batas negara di peta hanya untuk ilustrasi.</li></ul>` : ""}
   ${h2("penerbit")}
   <ul><li>Jurnal disatukan bila nama penerbitnya sama, atau situsnya berada di domain kampus atau pemerintah yang sama. Nama lama, percetakan kampus, dan unit di bawahnya ikut ke lembaga induknya.</li>
   <li>Nilai gabungan adalah rata-rata nilai jurnalnya yang sudah dinilai, dibobot jumlah artikel. Penerbit tidak diberi kelas Lex.</li>
@@ -984,6 +1046,7 @@ const SUMBER = [
   ["Crossref", "https://www.crossref.org", "Nama penerbit yang kosong di OpenAlex."],
   ["Garuda", "https://garuda.kemdiktisaintek.go.id", "Alamat sebagian penerbit nonkampus, untuk menentukan provinsinya."],
   ["indonesia-geodata", "https://github.com/stoikal/indonesia-geodata", "Bentuk 38 provinsi pada peta sebaran, disederhanakan. Berlisensi MIT."],
+  ["Natural Earth", "https://www.naturalearthdata.com", "Bentuk negara pada peta penulis, lewat paket world-atlas. Domain publik."],
   ["Situs jurnal", "", "Nama penerbit dan alamat terbaru, dari halaman jurnal masing-masing."]
 ];
 function halTentang() {
@@ -1017,7 +1080,11 @@ function rute(awal) {
   if (h === "#/asal") { h = "#/"; Object.assign(saring, { urut: "dua", lex: "", hal: 1 }); } // dulu halaman tersendiri
   if (h !== location.hash) history.replaceState(null, "", h);
   const petaKini = h.match(/^#\/peta(?:\/([\w-]+))?$/);
-  if (petaKini && pilihProvinsi && awal !== true && document.getElementById("rincianPeta")) { pilihProvinsi(petaKini[1]); return; }
+  // Berpindah wilayah di peta yang sama cukup menggambar ulang.
+  if (petaKini && awal !== true && document.getElementById("rincianPeta")) {
+    const dunia = /^(dunia|negara-[a-z]{2})$/.test(petaKini[1] || ""), kini = !!document.querySelector(".peta.dunia");
+    if (dunia === kini) { (dunia ? pilihNegara : pilihProvinsi)(petaKini[1]); return; }
+  }
   urutan++;
   const bagian = petaKini ? "peta" : /^#\/penulis/.test(h) ? "penulis" : /^#\/penerbit/.test(h) ? "penerbit" : /^#\/metode/.test(h) ? "metode" : h === "#/tentang" ? "tentang" : "jurnal";
   document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === bagian ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
