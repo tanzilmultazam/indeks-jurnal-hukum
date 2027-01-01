@@ -63,7 +63,7 @@ const PILIHAN_SINTA = [["", "Semua"], ...[1, 2, 3, 4, 5, 6].map(n => [`${n}`, `S
 const namaSinta = j => `SINTA ${j.akreditasi[0]}${j.akreditasi[1] ? `, s.d. ${j.akreditasi[1]}` : ""}`;
 const PILIHAN_APJHI = [["", "Semua"], ["ya", "Anggota"]];
 const namaScopus = j => j.scopus[1] === "terima" ? "Diterima Scopus" : `Scopus${j.scopus[1] === "baru" ? "" : ` ${j.scopus[1]}`}`;
-const tanda = j => j.apjhi || j.scopus || j.akreditasi ? `<div class="cap">${j.apjhi ? `<span class="capApjhi">Anggota APJHI</span>` : ""}${j.scopus ? `<span class="capScopus">${namaScopus(j)}</span>` : ""}${j.akreditasi ? `<span class="capSinta">${namaSinta(j)}</span>` : ""}</div>` : "";
+const tanda = j => j.apjhi || j.scopus || j.akreditasi || j.doaj ? `<div class="cap">${j.apjhi ? `<span class="capApjhi">Anggota APJHI</span>` : ""}${j.scopus ? `<span class="capScopus">${namaScopus(j)}</span>` : ""}${j.akreditasi ? `<span class="capSinta">${namaSinta(j)}</span>` : ""}${j.doaj ? `<span class="capDoaj">DOAJ</span>` : ""}</div>` : "";
 // Volume terbit: dibaca pada tahun berjalan dan dua tahun sebelumnya, karena catatan tahun terakhir di OpenAlex sering belum lengkap.
 const VOLUME = { kali: 2, tambah: 20, dasar: 5, ratus: 100 };
 // Cabang hukum (scripts/pasang_cabang.py) dan nilai terhadap jurnal secabang: [cabang, nilai, bawah, atas].
@@ -139,10 +139,10 @@ function cocok() {
 }
 
 const kurang = j => j.terindeks && j.n < papan.pengaruh_cfg.min_artikel ? `${angka(j.n)} dari ${papan.pengaruh_cfg.min_artikel} artikel` : "";
-const nilaiBaris = id => {
-  if (!papan) return "";
-  const b = papan._nilai.get(id);
-  return b ? `<span class="nilai">${lencana(b[6])} <b>${kali(b[2])}×</b></span><span class="fakta">${kali(b[3])}–${kali(b[4])}</span>` : `<span class="fakta">Belum dinilai${kurang(peta.get(id)) ? `<br>${kurang(peta.get(id))}` : ""}</span>`;
+// Blok kelas di awal baris, serupa dengan badge.
+const blokBaris = j => {
+  const b = papan?._nilai.get(j.id);
+  return b ? `<div class="kiri"><div class="blokBaris lex${LEX[b[6]]}"><span class="sr">Lex </span><b>${LEX[b[6]]}</b><span>${kali(b[2])}×</span></div><span class="rentang" title="Rentang 95%">${kali(b[3])}–${kali(b[4])}</span></div>` : `<div class="kiri"><div class="blokBaris kosong"><span>Belum dinilai</span></div></div>`;
 };
 
 // Asal sitasi, terbitan pada jendela penilaian. Di bawah 100 sitasi, beberapa sitasi saja sudah mengubah persentasenya.
@@ -238,10 +238,6 @@ function muatLembaga(j) {
     <ul class="ukur">${baris.slice(0, 6).join("")}</ul>${baris.length > 6 ? `<details class="legenda"><summary>${angka(baris.length - 6)} lembaga berikutnya</summary><ul class="ukur">${baris.slice(6).join("")}</ul></details>` : ""}`;
   }).catch(() => { lembagaPenulis = null; });
 }
-const barisSendiri = j => {
-  const x = sendiriDari(j);
-  return x === null ? "" : `<div class="fakta">${persen(x, 1)} penulis dari penerbit sendiri</div>`;
-};
 const kolomAsal = j => {
   if (!papan?._nilai.has(j.id)) return `<div class="asal"></div>`;
   const a = asalSitasi(j);
@@ -256,12 +252,23 @@ const asalPonsel = j => {
 };
 
 const tautPenerbit = j => j.pn ? `<a class="halus" href="#/penerbit/${j.pn}">${esc(data.penerbit[j.pn])}</a>` : esc(lembaga(j.penerbit) || "Penerbit tidak tercatat");
-const barisJurnal = j => `<li><div>
+const barisJurnal = j => {
+  const b = papan?._nilai.get(j.id), q = sendiriDari(j);
+  return `<li>${blokBaris(j)}<div>
     <a class="nama" href="#/jurnal/${j.id}">${esc(j.nama)}</a>
     <div class="fakta">${tautPenerbit(j)}</div>
-    <div class="fakta">${[j.doaj && "<b>DOAJ</b>", `${angka(j.n)} artikel`, `${angka(sitasiBersih(j))} sitasi`, papan?._nilai.has(j.id) && `${Math.round(papan._nilai.get(j.id)[5])}% di 10% teratas`].filter(Boolean).join(", ")}</div>${asalPonsel(j)}${barisSendiri(j)}${barisVolume(j)}${tanda(j)}
+    <div class="fakta">${[`<b>${angka(j.n)}</b> artikel`, `<b>${angka(sitasiBersih(j))}</b> sitasi`, b && `<b>${Math.round(b[5])}%</b> di 10% teratas`, q !== null && `<b>${persen(q, 1)}</b> penulis internal`].filter(Boolean).join(", ")}</div>
+    ${!b && papan && kurang(j) ? `<div class="fakta">Baru ${kurang(j)} untuk dinilai</div>` : ""}${asalPonsel(j)}${barisVolume(j)}${tanda(j)}
     ${j.terindeks ? "" : `<div class="fakta tanda">${j.kategori === "terkait" ? "Hukum bukan bidang utama" : "Belum memenuhi syarat dasar"}</div>`}
-    </div>${kolomAsal(j)}<div class="sisi">${nilaiBaris(j.id)}${batang(j)}</div></li>`;
+    </div>${kolomAsal(j)}<div class="sisi">${batang(j)}</div></li>`;
+};
+const judulKolom = () => papan?.asal ? `<div class="judulKolom"><span>Nilai</span><span>Jurnal</span><span><a href="#/metode/asal">Asal sitasi</a></span><span>Metadata</span></div>` : "";
+// Batang bertumpuk: susunan kelas Lex sekelompok jurnal. Huruf dan jumlahnya tertulis, jadi tidak hanya mengandalkan warna.
+const susunanLex = (lex, belum, teks = true) => {
+  const isi = [...lex.map((n, i) => [LEX[i + 1], n]), ["Belum", belum]].filter(([, n]) => n);
+  return `<div class="susunan${teks ? "" : " tipis"}"${teks ? "" : ' aria-hidden="true"'}>${isi.map(([h, n]) => `<span class="lex${h}" style="flex-grow:${n}" title="${h === "Belum" ? "Belum dinilai" : `Lex ${h}`}: ${angka(n)}">${teks ? `<b>${h === "Belum" ? "?" : h}</b> ${angka(n)}` : ""}</span>`).join("")}</div>`;
+};
+const ubinPokok = daftar => `<dl class="pokok">${daftar.filter(Boolean).map(([x, t, k]) => `<div><dt>${t}</dt><dd><b>${x}</b><span class="fakta">${k}</span></dd></div>`).join("")}</dl>`;
 
 function gambarDaftar() {
   const h = cocok();
@@ -281,6 +288,8 @@ function gambarTab(calon) {
     const n = calon.filter(j => UJI.lex(j, v)).length, kini = v === saring.lex;
     return `<button type="button" class="lex${LEX[v] || (v ? "Belum" : "Semua")}" data-lex="${v}" aria-pressed="${kini}"${n || kini ? "" : " disabled"}><b>${LEX[v] ? `Lex ${LEX[v]}` : v ? "Belum dinilai" : "Semua"}</b> ${angka(n)}</button>`;
   }).join("");
+  const hitung = v => calon.filter(j => UJI.lex(j, v)).length;
+  document.getElementById("susunan").innerHTML = calon.length ? susunanLex(["1", "2", "3", "4"].map(hitung), hitung("0"), false) : "";
   if (fokus) el.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
   const t = TINGKAT[saring.lex];
   document.getElementById("artiLex").innerHTML = t ? `<b>${t[0]}.</b> ${t[1]}`
@@ -321,19 +330,19 @@ function halDaftar(jenis) {
   </form>
   <p class="fakta" id="ringkas"></p>
   <details class="legenda"><summary>Cara membaca daftar</summary>
-  ${papan ? `<p><b>Kelas dan nilai.</b> Nilai membandingkan sitasi per artikel dengan rata-rata jurnal hukum. Nilai 2,0× berarti dua kali rata-rata. Angka kecil di bawahnya adalah rentang 95%. Hanya jurnal terindeks dengan minimal ${papan.pengaruh_cfg.min_artikel} artikel yang dinilai.</p>
+  ${papan ? `<p><b>Kelas dan nilai.</b> Blok berwarna di kiri memuat kelas Lex dan nilainya. Nilai membandingkan sitasi per artikel dengan rata-rata jurnal hukum. Nilai 2,0× berarti dua kali rata-rata. Angka kecil di bawah blok adalah rentang 95%. Hanya jurnal terindeks dengan minimal ${papan.pengaruh_cfg.min_artikel} artikel yang dinilai.</p>
   <p><b>Di 10% teratas.</b> Porsi artikel jurnal yang masuk 10% paling banyak disitasi pada tahun terbitnya.</p>` : ""}
   ${papan?.asal ? `<p><b>Asal sitasi.</b> Porsi sitasi yang datang dari dua jurnal penyitasi terbesar, dan dari jurnal lain milik penerbit yang sama. Porsi yang tinggi bukan bukti pelanggaran, karena sebabnya bisa wajar. Di ponsel, angkanya hanya muncul bila menonjol. <a href="#/metode/asal">Penjelasan lengkap</a></p>` : ""}
   <p><b>Enam batang.</b> Dari kiri: ${INDIKATOR.map(x => x[1]).join(", ")}. Batang penuh berarti semua artikel memilikinya.</p>
   <p>Jumlah artikel dan metadata mencakup terbitan ${data.jendela.join("–")}. Sitasi mencakup semua tahun, tanpa sitasi sendiri.</p>
-  ${afil ? `<p><b>Penulis dari penerbit sendiri.</b> Porsi penulis yang afiliasinya sama dengan lembaga penerbit jurnal. Hanya untuk jurnal kampus dan lembaga negara. <a href="#/metode/sendiri">Penjelasan lengkap</a></p>` : ""}
+  ${afil ? `<p><b>Penulis internal.</b> Porsi penulis yang afiliasinya sama dengan lembaga penerbit jurnal. Hanya untuk jurnal kampus dan lembaga negara. <a href="#/metode/sendiri">Penjelasan lengkap</a></p>` : ""}
   <p><b>Volume melonjak.</b> Jumlah artikel setahun minimal ${VOLUME.kali} kali biasanya dan bertambah minimal ${VOLUME.tambah}, pada ${tahunVolume()[0]}–${tahunVolume()[2]}. Sebabnya bisa wajar. <a href="#/metode/volume">Penjelasan lengkap</a></p>
   <p><b>SINTA.</b> Peringkat akreditasi nasional, terpisah dari kelas Lex. Keterangan "s.d. 2025" berarti masa akreditasinya tercatat sampai 2025. Jurnal tanpa tanda belum tentu tidak terakreditasi. <a href="#/metode/sinta">Sumber datanya</a></p>
   <p><b>Scopus.</b> Dicocokkan menurut ISSN dengan daftar Scopus November 2026. Kuartilnya SJR 2025. <a href="#/metode/scopus">Sumber datanya</a></p>
   <p><b>Anggota APJHI.</b> Jurnal yang tercatat di data APJHI.</p></details>
-  ${papan ? `<div class="tabLex" id="tabLex" role="group" aria-label="Kelas Lex"></div><p class="artiLex" id="artiLex" aria-live="polite"></p>` : ""}
+  ${papan ? `<div id="susunan"></div><div class="tabLex" id="tabLex" role="group" aria-label="Kelas Lex"></div><p class="artiLex" id="artiLex" aria-live="polite"></p>` : ""}
   <div class="hitung awalDaftar" tabindex="-1"><p><span id="jumlah" aria-live="polite"></span> <button type="button" class="tautan" id="hapus" hidden>Hapus filter</button></p><a class="tombol" href="data/jurnal.csv" download>Unduh CSV</a></div>
-  ${papan?.asal ? `<div class="judulKolom"><span>Jurnal</span><span><a href="#/metode/asal">Asal sitasi</a></span><span>Nilai</span></div>` : ""}
+  ${judulKolom()}
   <ul class="daftar${papan?.asal ? " tiga" : ""}" id="daftar"></ul>${NAV}`;
   lebar.onchange = e => { const d = document.getElementById("filter"); if (d) d.open = e.matches; };
   const f = document.getElementById("alat");
@@ -373,14 +382,14 @@ function skalaNilai(j, b) {
 // Angka pokok di bawah kepala profil.
 function angkaPokok(j, b) {
   const n = afil?.negara?.[j.id], cukup = n && n[0] >= MIN_AFIL && n[0] >= BATAS_AFIL * n[2], q = sendiriDari(j);
-  return `<dl class="pokok">${[
+  return ubinPokok([
     [angka(j.n), "Artikel", data.jendela.join("–")],
     [angka(sitasiBersih(j)), "Sitasi", papan?._sitasi.has(j.id) ? `tanpa ${angka(sitasiSendiri(j))} sitasi sendiri` : "semua tahun"],
     b && [`${Math.round(b[5])}%`, "Di 10% teratas", "artikel paling banyak disitasi"],
     j.h === null || j.h === undefined ? null : [angka(j.h), "Indeks h", "menurut OpenAlex"],
     q === null ? null : [persen(q, 1), "Penulis internal", `<a href="#/metode/sendiri">${angka(afil.jurnal[j.id][0])} dari ${angka(afil.jurnal[j.id][1])} penulis</a>`],
     cukup ? [persen(n[1], n[0]), "Penulis luar negeri", `<a href="#/metode/negara">${angka(n[1])} dari ${angka(n[0])} penulis</a>`] : null
-  ].filter(Boolean).map(([x, t, k]) => `<div><dt>${t}</dt><dd><b>${x}</b><span class="fakta">${k}</span></dd></div>`).join("")}</dl>`;
+  ]);
 }
 
 function halJurnal(id) {
@@ -547,30 +556,30 @@ function gambarPenulis(id, o, d) {
   const t0 = d.tahun[0][0], t1 = d.tahun.at(-1)[0], per = new Map(d.tahun), maks = Math.max(...d.tahun.map(t => t[1]));
   const deret = Array.from({ length: Math.min(10, t1 - t0 + 1) }, (_, i) => t1 - Math.min(9, t1 - t0) + i);
   const koreksi = `${REPO}/issues/new?title=${encodeURIComponent(`Koreksi penulis: ${o.nama}`)}&body=${encodeURIComponent(`ID OpenAlex: ${id}\n\nYang perlu dikoreksi (misalnya artikel milik orang lain, profil ganda, afiliasi, atau permintaan agar tidak ditampilkan):\n\nBukti (tautan):\n`)}`;
-  isi.innerHTML = `<p class="kembali"><a href="#/penulis">Kembali ke daftar penulis</a></p><h1>${esc(o.nama)}</h1>
-  <p class="redup">${esc(lembaga(o.afiliasi) || "Afiliasi tidak tercatat")}</p>
+  const urutan = papan.penulis.bagi.findIndex(b => b[0] === id) + 1;
+  isi.innerHTML = `<p class="kembali"><a href="#/penulis">Kembali ke daftar penulis</a></p>
+  <div class="profil warnaPenulis"><div class="muka"><div class="isiMuka"><h1>${esc(o.nama)}</h1>
+  <p>${esc(lembaga(o.afiliasi) || "Afiliasi tidak tercatat")}</p>
+  ${web(o.orcid) ? `<div class="cap"><a class="capOrcid" href="${esc(o.orcid)}" rel="noopener">ORCID ${esc(o.orcid.replace(/^https?:\/\/orcid\.org\//, ""))}</a></div>` : ""}</div>
+  <a class="blokLex" href="#/metode/penulis" title="Lihat cara hitung">${cukup ? `<span class="hurufLex angkaBesar"><b>${kali(nilai)}</b></span><span class="artiBlok">sitasi berbagi${urutan ? `<b>peringkat ${urutan}</b>` : ""}</span>` : `<span class="artiBlok"><b>Belum dinilai</b> baru ${angka(n)} dari ${papan.penulis_cfg.min_artikel} artikel</span>`}</a></div>
   ${ragu(o) ? `<div class="catatan"><strong>Identitas perlu dicek</strong><p>${ragu(o)}. OpenAlex menggabungkan artikel ke profil secara otomatis.</p></div>` : ""}
-  <div class="dua"><section><h2>Pengaruh, ${J}</h2><dl class="isian">
-    <dt>Sitasi berbagi</dt><dd>${cukup ? `<b>${kali(nilai)}</b> (rentang ${kali(lo)}–${kali(hi)}). <a href="#/metode/penulis">Cara hitung</a>` : `Belum dinilai, baru ${angka(n)} dari ${papan.penulis_cfg.min_artikel} artikel`}</dd>
-    <dt>Artikel</dt><dd>${angka(n)}</dd>
-    <dt>Masuk 10% teratas</dt><dd>${angka(top)}% artikelnya</dd>
-    <dt>Sitasi</dt><dd>${angka(d.jendela[3])}, tanpa sitasi sendiri</dd></dl></section>
-  <section><h2>Seluruh tahun</h2><dl class="isian">
-    <dt>Artikel</dt><dd>${angka(nk)} (${t0 === t1 ? t0 : `${t0}–${t1}`})</dd>
-    <dt>Sitasi</dt><dd>${angka(bersih)}, tanpa ${angka(sendiri)} sitasi sendiri${total ? ` (${persen(sendiri, total)})` : ""}</dd>
-    <dt>Indeks h</dt><dd>${angka(o.h)}, dari artikel di indeks ini</dd>
-    <dt>Penulis pertama</dt><dd>${angka(d.pertama[0])} artikel, ${angka(d.pertama[1])} sitasi</dd>
-    <dt>Penulis tunggal</dt><dd>${angka(d.sendirian)} artikel</dd>
-    <dt>Penulis per artikel</dt><dd>Rata-rata ${kali(d.rata_penulis)}</dd>
-    <dt>ORCID</dt><dd>${web(o.orcid) ? `<a href="${esc(o.orcid)}" rel="noopener">${esc(o.orcid.replace(/^https?:\/\/orcid\.org\//, ""))}</a>` : "Tidak tercatat"}</dd></dl></section></div>
+  ${ubinPokok([
+    [angka(nk), "Artikel", t0 === t1 ? t0 : `${t0}–${t1}`],
+    [angka(bersih), "Sitasi", `tanpa ${angka(sendiri)} sitasi sendiri${total ? ` (${persen(sendiri, total)})` : ""}`],
+    [angka(o.h), "Indeks h", "dari artikel di indeks ini"],
+    [`${angka(top)}%`, "Di 10% teratas", `dari artikel ${J}`],
+    [angka(d.pertama[0]), "Penulis pertama", `artikel, ${angka(d.pertama[1])} sitasi`],
+    [kali(d.rata_penulis), "Penulis per artikel", `rata-rata, ${angka(d.sendirian)} ditulis sendiri`]])}
+  <p class="fakta periodeNilai">Pada ${J}: ${angka(n)} artikel dan ${angka(d.jendela[3])} sitasi tanpa sitasi sendiri.${cukup ? ` Rentang sitasi berbaginya ${kali(lo)}–${kali(hi)}.` : ""} <a href="#/metode/penulis">Cara hitung</a></p>
   <p class="aksi"><a class="tombol" href="https://openalex.org/${id}" rel="noopener">Lihat di OpenAlex</a><a class="tombol" href="${esc(koreksi)}">Laporkan data keliru</a></p>
-  <h2>Artikel per tahun</h2>
-  <ol class="tahun">${deret.map(t => `<li>${angka(per.get(t) || 0)}<i style="height:${Math.round(100 * (per.get(t) || 0) / maks)}px"></i><span>${t}</span></li>`).join("")}</ol>
+  <div class="jajar"><section><h2>Artikel per tahun</h2>
+  <ol class="tahun">${deret.map(t => `<li${t < papan.jendela[0] || t > papan.jendela[1] ? ' class="luarJendela"' : ""}>${angka(per.get(t) || 0)}<i style="height:${Math.round(100 * (per.get(t) || 0) / maks)}px"></i><span>${t}</span></li>`).join("")}</ol>
+  <p class="fakta ketTahun"><i></i>${J}, periode yang dinilai</p></section>
+  <section><h2>Jurnal tempat menulis</h2>
+  <ul class="ukur">${d.jurnal.map(([jr, k]) => `<li><span>${tautJurnal(jr)}</span><b>${angka(k)}</b><span class="rel"><i style="width:${100 * k / d.jurnal[0][1]}%"></i></span><span class="fakta">artikel</span></li>`).join("")}</ul></section></div>
   <h2>Artikel paling banyak disitasi</h2>
-  <ol class="artikel">${d.karya.map(([w, judul, t, jr, c, np]) => `<li><a href="https://openalex.org/${w}" rel="noopener">${esc(judul)}</a><p class="fakta">${tautJurnal(jr)}, ${t}. ${angka(c)} sitasi, ${np > 1 ? `${angka(np)} penulis` : "penulis tunggal"}</p></li>`).join("")}</ol>
-  <h2>Jurnal tempat menulis</h2>
-  <ul class="papan tanpa">${d.jurnal.map(([jr, k]) => `<li><div>${tautJurnal(jr)}</div><span class="skor"><b>${angka(k)}</b> artikel</span></li>`).join("")}</ul>
-  <p class="fakta">Hanya artikel di jurnal yang terindeks di sini yang dihitung. Buku, putusan, dan artikel di jurnal lain tidak termasuk. Angka ini tidak dirancang untuk menilai kinerja perorangan.</p>`;
+  <ol class="papan karya">${d.karya.map(([w, judul, t, jr, c, np]) => `<li><div><a class="nama" href="https://openalex.org/${w}" rel="noopener">${esc(judul)}</a><div class="fakta">${tautJurnal(jr)}, ${t}, ${np > 1 ? `${angka(np)} penulis` : "penulis tunggal"}</div></div><span class="skor"><b>${angka(c)}</b> sitasi</span></li>`).join("")}</ol>
+  <p class="fakta">Hanya artikel di jurnal yang terindeks di sini yang dihitung. Buku, putusan, dan artikel di jurnal lain tidak termasuk. Angka ini tidak dirancang untuk menilai kinerja perorangan.</p></div>`;
 }
 
 function halDaftarPenulis(kel = "") {
@@ -583,8 +592,7 @@ function halDaftarPenulis(kel = "") {
   pasang();
   isi.innerHTML = `<h1>Pengaruh penulis hukum, tanpa sitasi sendiri</h1>
   <p><span id="uraian"></span> Angka ini bukan ukuran mutu. <a href="#/metode/penulis">Baca cara hitungnya</a></p>
-  ${kotakCari("penulis", "Cari penulis", "Nama atau afiliasi")}
-  <div class="pilihan"><label class="periode">Jenis afiliasi<select id="kelompok"></select></label><label class="periode">Ukuran<select id="periode">${[["bagi", `Sitasi berbagi, ${J}`], ["baru", `Penulis baru sejak ${papan.jendela[0]}`], ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih.penulis === v ? " selected" : ""}>${t}</option>`).join("")}</select></label></div>
+  <div class="alat alatPenulis">${kotakCari("penulis", "Cari penulis", "Nama atau afiliasi")}<label class="periode">Jenis afiliasi<select id="kelompok"></select></label><label class="periode">Ukuran<select id="periode">${[["bagi", `Sitasi berbagi, ${J}`], ["baru", `Penulis baru sejak ${papan.jendela[0]}`], ["semua", "Total sitasi, semua tahun"], ["jendela", `Total sitasi, terbitan ${J}`]].map(([v, t]) => `<option value="${v}"${pilih.penulis === v ? " selected" : ""}>${t}</option>`).join("")}</select></label></div>
   <p class="fakta" id="ringkas"></p>
   <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}`;
   const gambar = () => {
@@ -598,17 +606,19 @@ function halDaftarPenulis(kel = "") {
     ketemu.forEach(b => { const k = milik(b); jumlah[k] = (jumlah[k] || 0) + 1; });
     document.getElementById("kelompok").innerHTML = [["", ["Semua"]], ...Object.entries(KELOMPOK)].filter(([k]) => !k || jumlah[k] || k === kel)
       .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : ketemu.length)})</option>`).join("");
-    document.getElementById("ringkas").textContent = `${kel ? `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}. ` : ""}Kelompok mengikuti afiliasi di profil OpenAlex. Yang tampil hanya mereka yang masuk ${angka(seluruh.length)} penulis teratas secara keseluruhan.`;
+    document.getElementById("ringkas").textContent = `${kel ? `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}. ` : ""}Kelompok mengikuti afiliasi di profil OpenAlex. Yang tampil hanya mereka yang masuk ${angka(seluruh.length)} penulis teratas secara keseluruhan. Tanda "Tanpa ORCID" atau "Nama tunggal" berarti identitasnya belum pasti.`;
     const berbagi = ukuran === "bagi" || ukuran === "baru", kol = berbagi ? 2 : 4;
     let no = 0, lalu = null;
     const baris = seluruh.filter(masuk).map((b, i) => { if (b[kol] !== lalu) { no = i + 1; lalu = b[kol]; } return [no, b]; }).filter(([, b]) => cocokCari(b));
     const awal = halaman(baris.length, pilih.hal.penulis, n => { pilih.hal.penulis = n; gambar(); });
     if (!baris.length) { el.innerHTML = `<p>Tidak ada yang cocok di antara ${angka(seluruh.length)} penulis teratas. Coba nama lain, atau ubah jenis afiliasi dan ukurannya.</p>`; return; }
-    el.innerHTML = `<ol class="papan">${baris.slice(awal, awal + PER).map(([no, b]) => {
+    const puncak = Math.max(...seluruh.map(b => b[kol]));
+    el.innerHTML = `<ol class="papan berpita">${baris.slice(awal, awal + PER).map(([no, b]) => {
       const id = b[0], o = papan.orang[id];
-      return `<li><span class="no">${no}</span><div><a class="nama" href="#/penulis/${id}">${esc(o.nama)}</a>
+      return `<li><span class="no${no <= 3 ? " puncak" : ""}">${no}</span><div><a class="nama" href="#/penulis/${id}">${esc(o.nama)}</a>
       <div class="fakta">${esc(lembaga(o.afiliasi) || "Afiliasi tidak tercatat")}</div>
-      <div class="fakta">${berbagi ? `${angka(b[1])} artikel, ${angka(b[5])}% di 10% teratas` : `${angka(b[1])} artikel, ${angka(b[2])} sitasi (${b[2] ? Math.round(100 * b[3] / b[2]) : 0}% sendiri)`}</div>${ragu(o) ? `<div class="fakta tanda">${ragu(o)}</div>` : ""}</div>
+      <span class="rel"><i style="width:${Math.max(.5, 100 * b[kol] / puncak)}%"></i></span>
+      <div class="fakta">${berbagi ? `<b>${angka(b[1])}</b> artikel, <b>${angka(b[5])}%</b> di 10% teratas` : `<b>${angka(b[1])}</b> artikel, <b>${angka(b[2])}</b> sitasi (${b[2] ? Math.round(100 * b[3] / b[2]) : 0}% sendiri)`}</div>${ragu(o) ? `<div class="cap"><span class="capRagu" title="${ragu(o)}">${web(o.orcid) ? "Nama tunggal" : "Tanpa ORCID"}</span></div>` : ""}</div>
       <span class="skor">${berbagi ? `<b>${kali(b[2])}</b> ${kali(b[3])}–${kali(b[4])}` : `<b>${angka(b[4])}</b> sitasi`}</span></li>`;
     }).join("")}</ol>`;
   };
@@ -655,7 +665,7 @@ const URUT_PENERBIT = {
   nama: ["Nama", (a, b) => a.nama.localeCompare(b.nama, "id")]
 };
 const saringPenerbit = { q: "", jenis: "", urut: "jurnal", hal: 1 };
-const barisLex = x => x.dinilai ? `<span class="barisLex">${x.lex.map((n, i) => n ? `<span class="lex lex${LEX[i + 1]}">${LEX[i + 1]} ${n}</span>` : "").join("")}</span>` : `<span class="fakta">Belum ada yang dinilai</span>`;
+const belumLex = x => x.jurnal.length - x.dinilai;
 
 function halDaftarPenerbit() {
   document.title = `Penerbit jurnal hukum | ${NAMA}`;
@@ -667,7 +677,7 @@ function halDaftarPenerbit() {
     <label>Jenis penerbit<select name="jenis"></select></label>
     <label class="urutkan">Urutkan<select name="urut">${Object.entries(URUT_PENERBIT).map(([k, [t]]) => `<option value="${k}"${f.urut === k ? " selected" : ""}>${t}</option>`).join("")}</select></label>
   </form>
-  <div class="hitung awalDaftar" tabindex="-1"><p id="jumlah" aria-live="polite"></p></div>
+  <div class="hitung awalDaftar" tabindex="-1"><p id="jumlah" aria-live="polite"></p><p class="fakta kunciLex"><span class="lexA">A</span> <span class="lexB">B</span> <span class="lexC">C</span> <span class="lexD">D</span> kelas Lex, <span class="lexBelum">?</span> belum dinilai</p></div>
   <ul class="daftar penerbit" id="daftar"></ul>${NAV}`;
   const form = document.getElementById("alatPenerbit");
   const gambar = () => {
@@ -676,11 +686,11 @@ function halDaftarPenerbit() {
     const h = ketemu.filter(x => !f.jenis || x.jenis === f.jenis).sort(URUT_PENERBIT[f.urut][1]);
     document.getElementById("jumlah").textContent = `${angka(h.length)} penerbit`;
     const awal = halaman(h.length, f.hal, n => { f.hal = n; gambar(); });
-    document.getElementById("daftar").innerHTML = h.slice(awal, awal + PER).map(x => `<li><div>
+    document.getElementById("daftar").innerHTML = h.slice(awal, awal + PER).map(x => `<li><div class="blokBaris lembaga"><b>${angka(x.jurnal.length)}</b><span>jurnal</span></div><div>
       <a class="nama" href="#/penerbit/${x.k}">${esc(x.nama)}</a>
-      <div class="fakta">${KELOMPOK[x.jenis][0]}</div>
-      <div class="fakta">${[`<b>${angka(x.jurnal.length)} jurnal</b>`, `${angka(x.artikel)} artikel`, `${angka(x.sitasi)} sitasi`, x.scopus && `${angka(x.scopus)} Scopus`, x.doaj && `${angka(x.doaj)} DOAJ`].filter(Boolean).join(", ")}</div></div>
-      <div class="sisi">${barisLex(x)}${x.nilai === null ? "" : `<span class="fakta">Nilai gabungan ${kali(x.nilai)}×</span>`}</div></li>`).join("") || `<li><p>Tidak ada penerbit yang cocok. Ubah kata kunci atau jenisnya.</p></li>`;
+      <div class="fakta">${[KELOMPOK[x.jenis][0], `<b>${angka(x.artikel)}</b> artikel`, `<b>${angka(x.sitasi)}</b> sitasi`].join(", ")}</div>
+      <div class="cap">${x.scopus ? `<span class="capScopus">${angka(x.scopus)} Scopus</span>` : ""}${x.doaj ? `<span class="capDoaj">${angka(x.doaj)} DOAJ</span>` : ""}</div></div>
+      <div class="kananPenerbit">${susunanLex(x.lex, belumLex(x))}<span class="fakta">${x.nilai === null ? "Belum ada jurnal yang dinilai" : `Nilai gabungan <b>${kali(x.nilai)}×</b>`}</span></div></li>`).join("") || `<li><p>Tidak ada penerbit yang cocok. Ubah kata kunci atau jenisnya.</p></li>`;
   };
   form.addEventListener("submit", e => { e.preventDefault(); document.activeElement.blur(); });
   form.addEventListener("input", e => { f[e.target.name] = e.target.value; f.hal = 1; gambar(); });
@@ -695,25 +705,23 @@ function halPenerbit(k) {
   const penulis = papan ? papan.penulis.bagi.map((b, i) => [i + 1, b]).filter(([, b]) => { const a = lembaga(papan.orang[b[0]].afiliasi); return a && a === x.nama; }).slice(0, 10) : [];
   const sinta = x.sinta.map((n, i) => n && `SINTA ${i + 1}: ${angka(n)}`).filter(Boolean).join(", "), tanpaSinta = x.jurnal.length - x.sinta.reduce((a, b) => a + b, 0);
   isi.innerHTML = `<p class="kembali"><a href="#/penerbit">Kembali ke daftar penerbit</a></p>
-  <h1>${esc(x.nama)}</h1>
-  <p class="redup">${KELOMPOK[x.jenis][0]}, ${angka(x.jurnal.length)} jurnal hukum terindeks</p>
-  <h2>Ringkasan</h2>
-  <dl class="isian">
-    <dt>Kelas Lex</dt><dd>${barisLex(x)}${x.dinilai && x.dinilai < x.jurnal.length ? ` <span class="fakta">${angka(x.jurnal.length - x.dinilai)} belum dinilai</span>` : ""}</dd>
-    ${x.nilai === null ? "" : `<dt>Nilai gabungan</dt><dd>${kali(x.nilai)}× dari ${angka(x.dinilai)} jurnal yang dinilai. <a href="#/metode/penerbit">Cara hitung</a></dd>`}
-    <dt>SINTA</dt><dd>${sinta || "Tidak tercatat"}${sinta && tanpaSinta ? `, tidak tercatat: ${angka(tanpaSinta)}` : ""}</dd>
-    <dt>Scopus</dt><dd>${x.scopus ? `${angka(x.scopus)} jurnal` : "Tidak ditemukan"}</dd>
-    <dt>DOAJ</dt><dd>${x.doaj ? `${angka(x.doaj)} jurnal` : "Tidak ada"}</dd>
-    <dt>Artikel</dt><dd>${angka(x.artikel)}, terbitan ${data.jendela.join("–")}</dd>
-    <dt>Sitasi</dt><dd>${angka(x.sitasi)}, semua tahun, tanpa sitasi sendiri</dd>
-    ${x.afil === null ? "" : `<dt>Penulis internal</dt><dd>${persen(x.afil, 1)} penulis di jurnalnya berasal dari lembaga ini. <a href="#/metode/sendiri">Cara hitung</a></dd>`}
-  </dl>
+  <div class="profil warnaPenerbit"><div class="muka"><div class="isiMuka"><h1>${esc(x.nama)}</h1>
+  <p>${KELOMPOK[x.jenis][0]}</p></div>
+  <div class="blokLex"><span class="hurufLex"><b>${angka(x.jurnal.length)}</b></span><span class="artiBlok">jurnal hukum terindeks</span></div></div>
+  ${ubinPokok([
+    x.nilai === null ? null : [`${kali(x.nilai)}×`, "Nilai gabungan", `<a href="#/metode/penerbit">dari ${angka(x.dinilai)} jurnal dinilai</a>`],
+    [angka(x.artikel), "Artikel", data.jendela.join("–")],
+    [angka(x.sitasi), "Sitasi", "semua tahun, tanpa sitasi sendiri"],
+    [angka(x.scopus), "Di Scopus", "jurnal"], [angka(x.doaj), "Di DOAJ", "jurnal"],
+    x.afil === null ? null : [persen(x.afil, 1), "Penulis internal", `<a href="#/metode/sendiri">dari lembaga ini</a>`]])}
+  ${x.jurnal.length < 2 ? "" : `<div class="jajar"><section><h2>Kelas Lex</h2>${susunanLex(x.lex, belumLex(x))}<p class="fakta">${[...x.lex.map((n, i) => n && `${angka(n)} jurnal Lex ${LEX[i + 1]}`), belumLex(x) && `${angka(belumLex(x))} belum dinilai`].filter(Boolean).join(", ")}. Penerbit sendiri tidak diberi kelas.</p></section>
+  <section><h2>SINTA</h2><div class="susunan sinta">${[...x.sinta.map((n, i) => [`S${i + 1}`, n, i + 1]), ["Tidak tercatat", tanpaSinta, 0]].filter(y => y[1]).map(([t, n, i]) => `<span class="s${i}" style="flex-grow:${n}" title="${i ? `SINTA ${i}` : t}: ${angka(n)}"><b>${i ? t : "?"}</b> ${angka(n)}</span>`).join("")}</div><p class="fakta">${[sinta, tanpaSinta && `tidak tercatat: ${angka(tanpaSinta)}`].filter(Boolean).join(", ")}</p></section></div>`}
   <h2>Jurnal</h2>
-  ${papan?.asal ? `<div class="judulKolom"><span>Jurnal</span><span><a href="#/metode/asal">Asal sitasi</a></span><span>Nilai</span></div>` : ""}
+  ${judulKolom()}
   <ul class="daftar${papan?.asal ? " tiga" : ""}">${[...x.jurnal].sort((a, b) => nilai(b) - nilai(a) || b.n - a.n).map(barisJurnal).join("")}</ul>
   ${penulis.length ? `<h2>Penulis di 200 teratas</h2>
   <p class="redup">Penulis yang afiliasinya tercatat di lembaga ini, menurut <a href="#/penulis">peringkat penulis</a>. Artikelnya bisa terbit di jurnal mana pun yang terindeks.</p>
-  <ul class="papan tanpa">${penulis.map(([no, b]) => `<li><div><a href="#/penulis/${b[0]}">${esc(papan.orang[b[0]].nama)}</a></div><span class="skor"><b>${kali(b[2])}</b> peringkat ${no}</span></li>`).join("")}</ul>` : ""}`;
+  <ul class="papan berpita">${penulis.map(([no, b]) => `<li><span class="no">${no}</span><div><a class="nama" href="#/penulis/${b[0]}">${esc(papan.orang[b[0]].nama)}</a><span class="rel"><i style="width:${100 * b[2] / penulis[0][1][2]}%"></i></span></div><span class="skor"><b>${kali(b[2])}</b> sitasi berbagi</span></li>`).join("")}</ul>` : ""}</div>`;
 }
 
 const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
