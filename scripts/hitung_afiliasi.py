@@ -4,6 +4,7 @@
 Lembaga penerbit dikenali dari domain situs (.ac.id/.go.id) dan nama penerbit, lalu dicocokkan dengan
 data lembaga OpenAlex. Penulis dihitung per artikel: orang yang menulis tiga artikel dihitung tiga kali.
 """
+import csv
 import datetime as dt
 import json
 import os
@@ -44,8 +45,14 @@ def inti_lembaga(nama):
     return m[0] if m else s
 
 
-def peta_rumah(jurnal, lembaga):
-    """ID jurnal ke (himpunan ID lembaga OpenAlex, himpunan nama baku penerbit)."""
+def baca_padanan(berkas=AKAR / "data/padanan_lembaga.csv"):
+    """{nama penerbit: (ID lembaga OpenAlex, nama lain)} untuk lembaga yang tidak dikenali otomatis."""
+    with berkas.open(encoding="utf-8", newline="") as f:
+        return {b["penerbit"]: (set(filter(None, b["id_openalex"].split("|"))), {baku(n) for n in b["nama"].split("|") if n}) for b in csv.DictReader(f)}
+
+
+def peta_rumah(jurnal, lembaga, padanan=None):
+    """ID jurnal ke (himpunan ID lembaga OpenAlex, himpunan nama baku penerbit, lembaganya dikenali)."""
     per_domain, per_nama = defaultdict(set), defaultdict(set)
     nama = nama_indonesia(sorted({x["display_name"] for x in lembaga} | {j["penerbit"] for j in jurnal if j["penerbit"]}))
     for x in lembaga:
@@ -56,9 +63,13 @@ def peta_rumah(jurnal, lembaga):
             if len(baku(n)) > 8:
                 per_nama[baku(n)].add(i)
     # Jurnal satu penerbit berbagi identitas, sehingga nama lama dan nama baru lembaganya sama-sama dikenali.
-    ids, teks = defaultdict(set), defaultdict(set)
+    ids, teks, pasti = defaultdict(set), defaultdict(set), set()
     for j in jurnal:
         k = j.get("pn") or j["id"]
+        if padanan and j["penerbit"] in padanan:
+            pasti.add(k)
+            ids[k] |= padanan[j["penerbit"]][0]
+            teks[k] |= padanan[j["penerbit"]][1]
         for p in filter(None, [j["penerbit"], nama.get(j["penerbit"])]):
             for n in {baku(p), inti_lembaga(p)}:
                 ids[k] |= per_nama.get(n, set())
@@ -74,12 +85,12 @@ def peta_rumah(jurnal, lembaga):
         for i in daftar:
             if len(n.split()) > 2:
                 lain[i].add(n)
-    return {j["id"]: (ids[k], teks[k] | {n for i in ids[k] for n in lain[i]}) for j in jurnal for k in [j.get("pn") or j["id"]]}
+    return {j["id"]: (ids[k], teks[k] | {n for i in ids[k] for n in lain[i]}, bool(ids[k]) or k in pasti) for j in jurnal for k in [j.get("pn") or j["id"]]}
 
 
 def penguji(rumah):
     """Fungsi (jurnal, penulis) -> True bila penulisnya berafiliasi dengan lembaga penerbit jurnal itu."""
-    pola = {j: re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(nama))) + r")\b") if nama else None for j, (_, nama) in rumah.items()}
+    pola = {j: re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(nama))) + r")\b") if nama else None for j, (_, nama, *_) in rumah.items()}
 
     def uji(j, a):
         if j not in rumah:
@@ -162,7 +173,7 @@ def main():
                   select="id,display_name,display_name_alternatives,homepage_url,geo")
         lembaga += r["results"]
         cursor = r["meta"].get("next_cursor") if r["results"] else None
-    rumah = peta_rumah(jurnal, lembaga)
+    rumah = peta_rumah(jurnal, lembaga, baca_padanan())
     provinsi, edisi = peta_provinsi(lembaga), {}
     tetapan = provinsi_penerbit(semua, AKAR / "data/provinsi_penerbit.csv")
     nama_provinsi = {p: i for i, p in enumerate(sorted({p for p in provinsi.values() if p} | set(tetapan.values())))}
@@ -175,7 +186,7 @@ def main():
                   f"publication_year:{dari}-{kini}")
         karya = list(semua_karya(saring, "id,authorships,primary_location,publication_year,biblio"))
         milik = {i: rumah[i] for i in ids if i in rumah}
-        baru = hitung_edisi(karya, {i: (r[0], bool(r[0])) for i, r in milik.items()}, penguji(milik), provinsi,
+        baru = hitung_edisi(karya, {i: (r[0], r[2]) for i, r in milik.items()}, penguji(milik), provinsi,
                             nama_provinsi.get, kini, tetapan)
         karya = [w for w in karya if w["publication_year"] <= sampai]
         return baru, dict(hitung(karya, milik)), dict(hitung_negara(karya)), dict(hitung_lembaga(karya))
@@ -188,7 +199,7 @@ def main():
             asal.update(k)
             negara.update({i: [*x[:3], x[3].most_common()] for i, x in n.items()})
     # Nol penulis dari lembaga yang tidak dikenali OpenAlex lebih mungkin gagal cocok daripada benar-benar nol.
-    hasil = {i: h for i, h in hasil.items() if h[0] or rumah[i][0]}
+    hasil = {i: h for i, h in hasil.items() if h[0] or rumah[i][2]}
     if contoh:
         print("CONTOH " + json.dumps({"provinsi": list(nama_provinsi), "jurnal": edisi}, ensure_ascii=False, separators=(",", ":")))
         print("CONTOH2 " + json.dumps(ringkas_lembaga(asal), ensure_ascii=False, separators=(",", ":")))

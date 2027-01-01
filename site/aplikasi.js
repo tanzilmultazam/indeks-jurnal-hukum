@@ -176,6 +176,13 @@ function angkaEdisi([, , tercatat, internal, luar, , prov, neg]) {
   const a = (n, t) => `<span><b>${n}</b> ${t}</span>`;
   return `<span class="angkaEdisi">${internal < 0 || !tercatat ? "" : a(persen(internal, tercatat), "internal")}${a(angka(luar), (EN ? internal < 0 ? `institution${jamak(luar)}` : `outside institution${jamak(luar)}` : internal < 0 ? "lembaga" : "lembaga luar"))}${a(angka(prov.length), (EN ? `province${jamak(prov.length)}` : "provinsi"))}${a(angka(neg.length), (EN ? neg.length === 1 ? "country" : "countries" : "negara"))}</span>`;
 }
+// Alasan persentase penulis internal tidak tampil di kartu edisi; kosong bila tampil.
+function tanpaInternal(j, [, , tercatat, internal]) {
+  if (internal >= 0 && tercatat) return "";
+  if (!tercatat) return EN ? "The share of internal authors is not shown because OpenAlex records no author affiliations for this journal." : "Persentase penulis internal tidak tampil karena afiliasi penulis jurnal ini tidak tercatat di OpenAlex.";
+  if (["ptn", "pts", "negara"].includes(j.jenis)) return EN ? "The share of internal authors is not shown because the publishing institution has not been recognised in the authors' affiliations." : "Persentase penulis internal tidak tampil karena lembaga penerbitnya belum dikenali di afiliasi penulis.";
+  return EN ? "The share of internal authors is not calculated because the publisher is not a university or state institution." : "Persentase penulis internal tidak dihitung karena penerbitnya bukan kampus atau lembaga negara.";
+}
 // Negara selain Indonesia di muka kartu edisi, dipisah menjadi Asia Tenggara dan kawasan lain.
 function asalEdisi(neg) {
   if (!neg.length) return "";
@@ -210,6 +217,7 @@ function muatEdisi(j) {
     const baris = x.e.map((b, i) => `<li class="${warna[i]}">${daftar(b, i)}</li>`);
     el.innerHTML = `${EN ? `<h2>Issues from the last 3 years</h2>` : `<h2>Edisi 3 tahun terakhir</h2>`}
     <p class="redup">${EN ? `Author diversity in ${angka(x.e.length)} issue${jamak(x.e.length)}, ${rentang}.` : `Keberagaman penulis di ${angka(x.e.length)} edisi, ${rentang}.`}${x.p >= 0 ? `${EN ? ` The publisher is in ${esc(provinsi(d.provinsi[x.p]))}.` : ` Penerbitnya berada di ${esc(d.provinsi[x.p])}.`}` : ""}${EN ? ` Open a card to see its articles and where the authors come from. Card colours mark the publication year, and the shade alternates with each issue. <a href="#/metode/edisi">How it is calculated</a>` : ` Buka kartunya untuk melihat artikel dan asal penulisnya. Warna kartu menandai tahun terbit, dan nadanya berganti tiap edisi. <a href="#/metode/edisi">Cara hitung</a>`}</p>
+    ${tanpaInternal(j, x.t) ? `<p class="fakta">${tanpaInternal(j, x.t)}</p>` : ""}
     <div class="totalEdisi"><p>${EN ? `<b>All of ${rentang}</b>` : `<b>Seluruh ${rentang}</b>`} <span class="fakta">${EN ? `${angka(x.t[0])} article${jamak(x.t[0])}, ${angka(x.t[1])} author${jamak(x.t[1])}` : `${angka(x.t[0])} artikel, ${angka(x.t[1])} penulis`}</span></p>${angkaEdisi(x.t)}${rincianTotal(x.t) ? `<p class="fakta">${rincianTotal(x.t)}</p>` : ""}</div>
     <ul class="daftarEdisi">${baris.slice(0, 6).join("")}</ul>${baris.length > 6 ? `<details class="legenda"><summary>${EN ? `${angka(baris.length - 6)} earlier issue${jamak(baris.length - 6)}` : `${angka(baris.length - 6)} edisi sebelumnya`}</summary><ul class="daftarEdisi">${baris.slice(6).join("")}</ul></details>` : ""}
     <p class="fakta tahunLain">${EN ? `Articles from other years: ` : `Artikel dari tahun lain: `}<a href="https://openalex.org/works?filter=primary_location.source.id:${j.id}" rel="noopener"${EN ? `>view in OpenAlex</a>` : `>lihat di OpenAlex</a>`}</p>`;

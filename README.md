@@ -17,6 +17,7 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `data/cabang.csv` | Koreksi manual cabang hukum (hukum Islam atau lainnya) |
 | `site/data/peta_dunia.json` | Bentuk negara untuk peta penulis, dari Natural Earth (domain publik) lewat world-atlas, dibuat `scripts/susun_peta_dunia.mjs` |
 | `site/data/peta.json` | Bentuk 38 provinsi untuk halaman Peta, dari paket npm indonesia-geodata 0.1.3 (MIT), dibuat `scripts/susun_peta.py` |
+| `data/padanan_lembaga.csv` | Nama lain lembaga penerbit yang tidak dikenali otomatis, untuk menghitung penulis internal |
 | `data/provinsi_penerbit.csv` | Provinsi penerbit yang tidak tersedia di OpenAlex |
 | `data/koreksi_penerbit.csv` | Nama penerbit yang sudah diperiksa, dengan dasarnya |
 | `data/penerbit_lacak.csv` | Hasil mentah pencarian penerbit di Crossref, DOAJ, dan situs jurnal (otomatis) |
