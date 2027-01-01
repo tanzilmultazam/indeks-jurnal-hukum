@@ -2,6 +2,10 @@ name: Simpan bahan uji kepekaan
 
 on:
   workflow_dispatch:
+    inputs:
+      bahan:
+        description: "sitasi, situs, atau semua"
+        default: semua
 
 concurrency:
   group: perbarui
@@ -20,12 +24,14 @@ jobs:
           python-version: "3.12"
       - env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-        run: python scripts/simpan_korpus.py
+        run: |
+          if [ "${{ inputs.bahan }}" != "situs" ]; then python scripts/simpan_korpus.py; fi
+          if [ "${{ inputs.bahan }}" != "sitasi" ]; then python scripts/simpan_situs_kandidat.py; fi
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/uji
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Simpan sitasi per artikel untuk uji kepekaan [skip ci]"
+          git commit -m "Simpan bahan uji kepekaan [skip ci]"
           git pull --rebase origin main
           git push
