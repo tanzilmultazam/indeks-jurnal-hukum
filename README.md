@@ -11,7 +11,10 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `config.json` | Semua ambang klasifikasi dan syarat dasar |
 | `data/kurasi.csv` | Keputusan manual yang mengalahkan hasil otomatis |
 | `data/koreksi_situs.csv` | Alamat situs jurnal yang dikoreksi manual |
-| `data/apjhi.csv` | Jurnal anggota APJHI beserta status Scopus dan kuartil SJR, dari APJHI |
+| `data/apjhi.csv` | Jurnal anggota APJHI, dari APJHI |
+| `data/scopus.csv` | Status Scopus (Source List November 2026) dan kuartil SJR 2025, dicocokkan menurut ISSN |
+| `data/sinta.csv` | Peringkat SINTA terakhir tiap jurnal, dari OpenAlex dan situs SINTA |
+| `data/provinsi_penerbit.csv` | Provinsi penerbit yang tidak tersedia di OpenAlex |
 | `data/koreksi_penerbit.csv` | Nama penerbit yang sudah diperiksa, dengan dasarnya |
 | `data/penerbit_lacak.csv` | Hasil mentah pencarian penerbit di Crossref, DOAJ, dan situs jurnal (otomatis) |
 | `data/jenis_penerbit.csv` | Koreksi manual jenis penerbit (PTN, PTS, lembaga negara, nonpemerintah, swasta) |
@@ -21,11 +24,14 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `scripts/bangun_indeks.py` | Pengambilan dan pengolahan data (Python 3.12, tanpa dependensi) |
 | `scripts/bangun_peringkat.py` | Pengaruh sitasi per artikel (ternormalisasi per tahun, dengan rentang bootstrap) serta total sitasi jurnal dan penulis, tanpa sitasi sendiri |
 | `scripts/jenis_penerbit.py` | Mengelompokkan penerbit dan afiliasi penulis dari nama, domain situs, dan koreksi manual |
+| `scripts/susun_penerbit.py` | Menyatukan jurnal per penerbit untuk halaman penerbit dan uji sitasi penerbit yang sama |
+| `scripts/hitung_afiliasi.py`, `scripts/edisi.py` | Penulis internal, afiliasi, negara, dan keberagaman penulis per edisi |
+| `scripts/pasang_sinta.py`, `scripts/pasang_apjhi.py` | Memasang peringkat SINTA, status Scopus, dan keanggotaan APJHI |
 | `site/` | Situs statis; data di `site/data/jurnal.json` dan `jurnal.csv` |
 
 ## Pembaruan
 
-Alur kerja **Perbarui indeks** berjalan tanggal 3 setiap bulan, dan setiap kali `config.json`, `data/kurasi.csv`, atau skrip berubah.
+Alur kerja **Perbarui indeks** berjalan tanggal 3 setiap bulan, dan setiap kali `config.json`, `data/kurasi.csv`, atau `scripts/bangun_indeks.py` berubah. Alur lain memperbarui bagiannya sendiri. Cara hitung yang berlaku dijelaskan di halaman Metode situs; bila kode diubah, halaman itu ikut diubah.
 
 Peringkat sitasi memerlukan kunci API OpenAlex. Daftar jurnal dapat dibangun tanpa kunci, tetapi kuotanya kecil dan dapat habis dipakai bersama. Buat kunci gratis di <https://openalex.org/settings/api>, lalu simpan di *Settings > Secrets and variables > Actions* dengan nama `OPENALEX_API_KEY`. Jangan menaruh kunci di berkas mana pun.
 

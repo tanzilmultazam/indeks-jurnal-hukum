@@ -7,6 +7,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 LEMBAGA = Path(__file__).resolve().parents[1] / "site/lembaga.js"
+RESMI = (".ac.id", ".go.id")  # hanya domain ini yang pasti milik satu lembaga; domain lain sering dipakai bersama
+# Domain berbeda milik penerbit yang sama (biasanya karena lembaganya berganti nama).
+PADANAN = {"iainsalatiga.ac.id": "uinsalatiga.ac.id", "saburai.id": "saburai.ac.id"}
 BUKAN_LEMBAGA = {"my.id", "web.id", "blogspot.com", "wordpress.com", "github.io"}
 
 
@@ -28,7 +31,10 @@ def domain(url):
 
 
 def kelompokkan(jurnal):
-    """Peta ID jurnal ke nomor kelompok penerbit; jurnal yang berbagi nama atau domain masuk satu kelompok."""
+    """Peta ID jurnal ke nomor kelompok penerbit; jurnal yang berbagi nama atau domain resmi masuk satu kelompok.
+
+    Aturannya sama dengan halaman penerbit (susun_penerbit.py), agar "penerbit yang sama" berarti sama di seluruh situs.
+    """
     peta = nama_indonesia(sorted({j["penerbit"] for j in jurnal if j["penerbit"]}))
     induk = {}
 
@@ -41,8 +47,10 @@ def kelompokkan(jurnal):
         kunci = [("j", j["id"])]
         if j["penerbit"]:
             kunci.append(("n", re.sub(r"[^a-z0-9]+", " ", peta[j["penerbit"]].lower()).strip()))
-        if domain(j["situs"]):
-            kunci.append(("d", domain(j["situs"])))
+        d = domain(j["situs"])
+        d = PADANAN.get(d, d)
+        if d and d.endswith(RESMI):
+            kunci.append(("d", d))
         for k in kunci[1:]:
             induk[akar(k)] = akar(kunci[0])
     return {j["id"]: akar(("j", j["id"])) for j in jurnal}

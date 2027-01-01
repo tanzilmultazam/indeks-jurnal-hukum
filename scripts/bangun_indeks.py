@@ -147,12 +147,20 @@ def klasifikasi(nama, porsi, cfg):
     return None
 
 
-def catatan_status(j, cfg, tahun):
+def tahun_aktif(hari, cfg):
+    """Tahun terbit terakhir yang masih dianggap aktif: tahun lalu, atau dua tahun lalu pada awal tahun.
+
+    Tanpa kelonggaran ini, tiap Januari jurnal yang artikel terbarunya belum tercatat di OpenAlex langsung keluar dari indeks.
+    """
+    return hari.year - (2 if hari.month <= cfg["bulan_tenggang"] else 1)
+
+
+def catatan_status(j, cfg, aktif):
     """Alasan sebuah jurnal belum memenuhi syarat dasar. Kosong berarti memenuhi."""
     c = []
     if not j["issn"]:
         c.append("ISSN tidak tercatat di OpenAlex")
-    if (j["terakhir"] or 0) < tahun - 1:
+    if (j["terakhir"] or 0) < aktif:
         c.append(f"Tidak ada karya tercatat sejak {j['terakhir'] or 'tahun yang tidak diketahui'}")
     if j["n"] < cfg["min_artikel_jendela"]:
         c.append(f"Hanya {j['n']} artikel tercatat dalam {cfg['jendela_tahun']} tahun")
@@ -244,6 +252,7 @@ def tulis_csv_jurnal(isi, peringkat):
     """CSV publik: identitas, status, kelas Lex, dan kelengkapan metadata."""
     dari, sampai = isi["jendela"]
     nilai = {b[0]: b for b in peringkat.get("pengaruh", [])}
+    bersih = {b[0]: b[4] for b in peringkat.get("jurnal", {}).get("semua", [])}
     baris = []
     for j in isi["jurnal"]:
         b = nilai.get(j["id"])
@@ -252,11 +261,12 @@ def tulis_csv_jurnal(isi, peringkat):
                       LEX[b[6]] if b else "", b[2] if b else "", b[3] if b else "", b[4] if b else "",
                       "ya" if j["doaj"] else "tidak", "ya" if j.get("apjhi") else "",
                       *[x or "" for x in j.get("akreditasi") or ["", ""]],
-                      *(j.get("scopus") or ["", ""]), j["karya"], j["sitasi"], j["h"], j["n"],
+                      *(j.get("scopus") or ["", ""]), j["karya"], j["sitasi"],
+                      bersih.get(j["id"], ""), j["h"], j["n"],
                       *[(j["meta"] or {}).get(k) for k in INDIKATOR], j["situs"]])
     tulis_csv(AKAR / "site/data/jurnal.csv",
               ["openalex_id", "nama", "issn", "penerbit", "jenis_penerbit", "kategori", "terindeks", "catatan", "porsi_hukum",
-               "kelas_lex", "nilai_pengaruh", "rentang_bawah", "rentang_atas", "doaj", "anggota_apjhi", "sinta", "sinta_sampai", "scopus_sourceid", "sjr", "karya", "sitasi",
+               "kelas_lex", "nilai_pengaruh", "rentang_bawah", "rentang_atas", "doaj", "anggota_apjhi", "sinta", "sinta_sampai", "scopus_sourceid", "sjr", "karya", "sitasi", "sitasi_tanpa_sendiri",
                "h_index", f"artikel_{dari}_{sampai}", *[f"pct_{k}" for k in INDIKATOR], "situs"], baris)
 
 
@@ -289,7 +299,7 @@ def main():
 
     hitung_metadata(jurnal, dari, sampai)
     for j in jurnal:
-        j["catatan"] = catatan_status(j, cfg, hari.year)
+        j["catatan"] = catatan_status(j, cfg, tahun_aktif(hari, cfg))
         j["terindeks"] = j["kategori"] == "inti" and not j["catatan"]
     jurnal.sort(key=lambda j: (j["nama"].casefold(), j["id"]))
     audit.sort(key=lambda b: (-b[2], b[0]))

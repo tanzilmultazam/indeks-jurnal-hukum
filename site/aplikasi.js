@@ -49,6 +49,7 @@ const TINGKAT = {
   4: ["Di bawah rata-rata", "Seluruh rentangnya di bawah rata-rata."]
 };
 const kali = x => x.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const kali2 = x => x.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const saring = { q: "", status: "terindeks", lex: "", doaj: "", jenis: "", scopus: "", apjhi: "", sinta: "", volume: "", urut: "tinggi", hal: 1 };
 
 const batang = j => j.meta
@@ -84,6 +85,7 @@ function barisVolume(j) {
   if (lonjak.length) return `<div class="fakta volume"><b>Volume melonjak:</b> ${teksLonjak(besar(lonjak))}</div>`;
   return saring.volume === "ratus" && ratus.length ? `<div class="fakta volume">${angka(besar(ratus)[1])} artikel pada ${besar(ratus)[0]}</div>` : "";
 }
+const sitasiSendiri = j => papan._sendiri.get(j.id);
 const sitasiBersih = j => papan?._sitasi.get(j.id) ?? j.sitasi; // tanpa sitasi sendiri bila sudah dihitung
 const UJI = {
   scopus: (j, v) => !v || (v === "ya" ? !!j.scopus && j.scopus[1] !== "terima" : j.scopus?.[1] === v),
@@ -370,10 +372,10 @@ function halJurnal(id) {
     <dt>DOAJ</dt><dd>${j.doaj ? "Terdaftar" : "Tidak terdaftar"}</dd>
     <dt>Biaya terbit</dt><dd>${j.apc ? `${esc(j.apc[1])} ${angka(j.apc[0])}` : "Tidak tercatat"}</dd>
     <dt>Karya tercatat</dt><dd>${angka(j.karya)} (${j.awal ?? "?"}–${j.terakhir ?? "?"})</dd>
-    <dt>Sitasi</dt><dd>${angka(j.sitasi)}${papan?._sitasi.has(j.id) ? `, atau ${angka(sitasiBersih(j))} tanpa sitasi sendiri` : ""}</dd>
-    <dt>Pengaruh sitasi</dt><dd>${pg ? `${kali(pg[2])}× (rentang ${kali(pg[3])}–${kali(pg[4])}), ${TINGKAT[pg[6]][0].toLowerCase()}` : `Belum dinilai${papan && kurang(j) ? `, baru ${kurang(j)} pada ${papan.jendela.join("–")}` : ""}`}. <a href="#/metode/lex">Cara hitung</a></dd>
+    <dt>Sitasi</dt><dd>${papan?._sitasi.has(j.id) ? `${angka(sitasiBersih(j))}, tanpa ${angka(sitasiSendiri(j))} sitasi sendiri` : angka(j.sitasi)}</dd>
+    <dt>Pengaruh sitasi</dt><dd>${pg ? `${kali(pg[2])}× (rentang ${kali2(pg[3])}–${kali2(pg[4])}), ${TINGKAT[pg[6]][0].toLowerCase()}` : `Belum dinilai${papan && kurang(j) ? `, baru ${kurang(j)} pada ${papan.jendela.join("–")}` : ""}`}. <a href="#/metode/lex">Cara hitung</a></dd>
     ${sendiriDari(j) === null ? "" : `<dt>Penulis internal</dt><dd>${persen(sendiriDari(j), 1)} dari penerbit sendiri, atau ${angka(afil.jurnal[j.id][0])} dari ${angka(afil.jurnal[j.id][1])} penulis yang afiliasinya tercatat, ${afil.jendela.join("–")}. <a href="#/metode/sendiri">Cara hitung</a></dd>`}
-    <dt>Indeks h</dt><dd>${j.h ?? "Tidak tercatat"}</dd>
+    <dt>Indeks h</dt><dd>${j.h === null || j.h === undefined ? "Tidak tercatat" : `${angka(j.h)}, menurut OpenAlex`}</dd>
     <dt>Porsi topik hukum</dt><dd>${Math.round(j.porsi * 100)}%</dd></dl>
     <p class="aksi">${j.terindeks ? `<button type="button" class="penuh" id="keBadge">Ambil badge</button>` : ""}<a class="tombol" href="https://openalex.org/${j.id}">Lihat di OpenAlex</a><a class="tombol" href="${esc(koreksi)}">Laporkan data keliru</a></p></section>
   <section><h2>Kelengkapan metadata</h2>
@@ -676,31 +678,40 @@ function halPenerbit(k) {
   <ul class="papan tanpa">${penulis.map(([no, b]) => `<li><div><a href="#/penulis/${b[0]}">${esc(papan.orang[b[0]].nama)}</a></div><span class="skor"><b>${kali(b[2])}</b> peringkat ${no}</span></li>`).join("")}</ul>` : ""}`;
 }
 
+const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 function halMetode() {
   document.title = `Metode | ${NAMA}`;
   const a = data.ambang, p = x => `${Math.round(x * 100)}%`;
   const kurasi = data.jurnal.filter(j => j.terindeks && j.kurasi?.keputusan === "inti").sort((x, y) => x.nama.localeCompare(y.nama, "id"));
   const J = data.jendela.join("–");
-  const bagian = [["masuk", "Cara jurnal masuk indeks"], ["metadata", "Kelengkapan metadata"], ...(papan ? [["lex", "Nilai dan kelas Lex"], ["asal", "Asal sitasi"], ["penulis", "Peringkat penulis"]] : []),
+  const bagian = [["masuk", "Cara jurnal masuk indeks"], ["periode", "Periode tiap angka"], ["metadata", "Kelengkapan metadata"], ...(papan ? [["lex", "Nilai dan kelas Lex"], ["asal", "Asal sitasi"], ["penulis", "Peringkat penulis"]] : []),
     ["sinta", "Peringkat SINTA"], ["scopus", "Scopus dan keanggotaan APJHI"], ["volume", "Volume terbit"], ...(afil ? [["sendiri", "Penulis dari penerbit sendiri"]] : []), ...(afil?.negara ? [...(afil.edisi ? [["edisi", "Keberagaman penulis per edisi"]] : []), ...(afil.lembaga ? [["afiliasi", "Afiliasi penulis"]] : []), ["negara", "Asal negara penulis"]] : []), ["penerbit", "Halaman penerbit"], ["kelompok", "Jenis penerbit"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]];
   const h2 = k => `<h2 id="metode-${k}">${bagian.find(b => b[0] === k)[1]}</h2>`;
   isi.innerHTML = `<h1>Metode</h1>
   <p>NusaLex mengukur pengaruh sitasi dan kelengkapan metadata jurnal hukum Indonesia dari data terbuka OpenAlex. Hasilnya bukan akreditasi dan bukan penilaian mutu.</p>
   <nav class="daftarIsi" aria-label="Isi halaman"><ul>${bagian.map(([k, t]) => `<li><a href="#/metode/${k}">${t}</a></li>`).join("")}</ul></nav>
   ${h2("masuk")}
-  <p>Setiap bulan, indeks memeriksa ${angka(data.jumlah_kandidat)} jurnal Indonesia di OpenAlex yang memuat topik hukum dan memiliki sedikitnya ${a.min_karya} karya. Jurnal yang negaranya keliru atau kosong di OpenAlex ikut diperiksa bila terakreditasi SINTA atau namanya memuat kata "hukum".</p>
+  <p>Setiap bulan, indeks memeriksa ${angka(data.jumlah_kandidat)} jurnal Indonesia di OpenAlex yang memuat topik hukum dan memiliki sedikitnya ${a.min_karya} karya. Jurnal yang negaranya keliru atau kosong di OpenAlex ikut diperiksa bila terakreditasi SINTA atau namanya memuat kata "hukum", kecuali yang tercatat di Malaysia, Brunei, atau Singapura.</p>
   <h3>Apakah ini jurnal hukum?</h3>
-  <p>OpenAlex memberi topik pada setiap artikel. Porsi topik hukum dihitung dari 25 topik terbanyak pada jurnal itu.</p>
-  <ul><li>Jurnal hukum: porsi hukum minimal ${p(a.porsi_inti)}, atau ${p(a.porsi_inti_dengan_nama)} bila namanya menyebut hukum.</li>
-  <li>Hukum bukan bidang utama: porsi minimal ${p(a.porsi_terkait)}, atau ${p(a.porsi_terkait_dengan_nama)} bila namanya menyebut hukum. Jurnal ini masuk daftar Perlu ditinjau.</li>
+  <p>OpenAlex memberi topik pada setiap artikel. Porsi topik hukum dihitung dari 25 topik terbanyak pada jurnal itu. Yang dihitung sebagai hukum adalah semua topik di bidang Law, ditambah ${Object.keys(a.topik_hukum_tambahan).length} topik yang ditaruh OpenAlex di bidang lain: perbandingan hukum tata negara, hukum internasional dan HAM, serta hukum ketenagakerjaan internasional.</p>
+  <ul><li>Jurnal hukum: porsi hukum minimal ${p(a.porsi_inti)}, atau ${p(a.porsi_inti_dengan_nama)} bila namanya menyebut hukum atau istilahnya, seperti law, syariah, konstitusi, dan kenotariatan.</li>
+  <li>Hukum bukan bidang utama: porsi minimal ${p(a.porsi_terkait)}, atau ${p(a.porsi_terkait_dengan_nama)} bila namanya menyebut hukum atau istilahnya. Jurnal ini masuk daftar Perlu ditinjau.</li>
   <li>Prosiding tidak dimasukkan.</li></ul>
   <p>OpenAlex menempatkan sebagian hukum Islam di luar bidang hukum. Karena itu, topik perkawinan, muamalah, dan studi Islam ikut dihitung bila nama jurnal jelas menyebut hukum Islam.</p>
   ${kurasi.length ? `<p>${angka(kurasi.length)} jurnal dimasukkan lewat kurasi manual meskipun porsi topik hukumnya di bawah ambang: ${kurasi.map(j => tautJurnal(j.id)).join(", ")}. Alasannya tercantum di profil masing-masing.</p>` : ""}
   <h3>Syarat dasar</h3>
-  <ul><li>Memiliki ISSN yang tercatat.</li><li>Ada karya tercatat pada tahun ini atau tahun lalu.</li>
+  <ul><li>Memiliki ISSN yang tercatat.</li><li>Ada karya tercatat pada tahun ini atau tahun lalu.${a.bulan_tenggang ? ` Pada Januari sampai ${BULAN[a.bulan_tenggang - 1]}, karya dari dua tahun lalu masih diterima, karena OpenAlex sering terlambat mencatat terbitan baru.` : ""}</li>
   <li>Sedikitnya ${a.min_artikel_jendela} artikel pada ${data.jendela.join("–")}.</li><li>Tidak ditandai OpenAlex sebagai dugaan jurnal bajakan.</li></ul>
   <h3>Yang tidak dinilai</h3>
   <p>Indeks ini tidak memeriksa mutu telaah sejawat, etika penerbitan, atau kelayakan dewan editor. Tidak ada skor gabungan mutu.</p>
+  ${h2("periode")}
+  <p>Tidak semua angka memakai rentang tahun yang sama:</p>
+  <dl class="isian">
+    <dt>${J}</dt><dd>Nilai dan kelas Lex, porsi di 10% teratas, asal sitasi, kelengkapan metadata, penulis internal, afiliasi dan negara penulis, serta sitasi berbagi. Ini lima tahun penuh terakhir saat data dihitung, dan bergeser setahun pada pembaruan Januari.</dd>
+    ${afil?.edisi ? `<dt>Tiga tahun per jurnal</dt><dd>Edisi di profil jurnal, dihitung mundur dari tahun terbit terakhir jurnal itu, termasuk tahun berjalan.</dd>` : ""}
+    <dt>${tahunVolume()[0]}–${tahunVolume()[2]}</dt><dd>Tanda volume melonjak dan lebih dari ${VOLUME.ratus} per tahun.</dd>
+    <dt>Semua tahun</dt><dd>Jumlah sitasi, karya tercatat, dan indeks h.</dd>
+    <dt>Tanggal tertentu</dt><dd>SINTA, Scopus, dan keanggotaan APJHI, sesuai keterangan di bagiannya.</dd></dl>
   ${h2("metadata")}
   <p>Enam batang di daftar menunjukkan berapa persen artikel terbitan ${J} yang metadatanya tercatat di OpenAlex:</p>
   <ul>${INDIKATOR.map(([, n, d]) => `<li>${n}: ${d.charAt(0).toLowerCase()}${d.slice(1)}</li>`).join("")}</ul>
@@ -715,10 +726,12 @@ function halMetode() {
     <ul class="kelas">${[1, 2, 3, 4].map(t => `<li>${lencana(t)} ${TINGKAT[t][0]}. ${TINGKAT[t][1]}</li>`).join("")}</ul></li>
   <li>Kelas Lex adalah istilah indeks ini untuk pengaruh sitasi. Kelas ini bukan akreditasi pemerintah dan tidak setara dengan peringkat SINTA atau kuartil Scopus.</li>
   <li>Jurnal dalam kelas yang sama sebaiknya tidak dianggap berbeda hanya karena selisih angka yang kecil.</li>
+  <li>Kelas ditentukan dari angka sebelum dibulatkan. Karena itu rentang yang tampil sebagai 1,0 atau 2,0 bisa sedikit di atas atau di bawah batas kelasnya.</li>
   <li>Jurnal dengan kurang dari ${papan.pengaruh_cfg.min_artikel} artikel pada ${papan.jendela.join("–")} masuk "Belum dinilai". Itu bukan tanda mutu rendah.</li>
   <li>Jumlah sitasi di daftar jurnal mencakup semua tahun terbit, tanpa sitasi sendiri. Angka itu tidak dipakai untuk menentukan kelas.</li>
+  <li>Indeks h di profil jurnal diambil langsung dari OpenAlex, sehingga sitasi sendiri masih terhitung di dalamnya.</li>
   <li>Penulis yang menyitasi karyanya sendiri di jurnal lain tetap dihitung untuk jurnal. Sitasi seperti itu hanya dikeluarkan dari peringkat penulis.</li>
-  <li>Kebiasaan menyitasi berbeda antarcabang hukum. Per Desember 2026, artikel di jurnal hukum Islam rata-rata disitasi 6,5 kali, sedangkan di jurnal hukum lain 4,8 kali. Perbedaan ini belum dikoreksi, sehingga cabang yang lebih banyak disitasi cenderung lebih tinggi.</li>
+  <li>Kebiasaan menyitasi berbeda antarcabang hukum. ${papan.cabang ? `Artikel terbitan ${papan.jendela.join("–")} di jurnal hukum Islam rata-rata disitasi ${kali(papan.cabang[0])} kali, sedangkan di jurnal hukum lain ${kali(papan.cabang[1])} kali. ` : ""}Perbedaan ini belum dikoreksi, sehingga cabang yang lebih banyak disitasi cenderung lebih tinggi.</li>
   <li>Sitasi dalam putusan, peraturan, buku, dan artikel tanpa daftar referensi di OpenAlex tidak terlihat.</li></ul>
   <p>Rancangan ini merujuk pada <a href="https://arxiv.org/abs/2502.18427">Thelwall dan Jiang (2025)</a> tentang kelayakan OpenAlex untuk analisis sitasi, serta <a href="https://econpapers.repec.org/paper/ucaucaiel/12.htm">Eisenberg dan Wells (2014)</a> tentang pengelompokan jurnal hukum.</p>
   ${papan.asal ? `${h2("asal")}
@@ -731,12 +744,13 @@ function halMetode() {
   <li>Hanya penyitasi yang ada di indeks ini yang dapat disebut namanya, yaitu sekitar ${persen(Object.values(papan.asal).reduce((n, a) => n + a.indeks, 0), Object.values(papan.asal).reduce((n, a) => n + a.total, 0))} dari seluruh sitasi. Konsentrasi dari jurnal di luar indeks tidak terlihat.</li>
   <li>Profil jurnal juga memuat dua uji: nilai tanpa dua penyitasi terbesar, dan nilai tanpa penerbit yang sama. Pada tiap uji, sitasi itu dikeluarkan dari semua jurnal, lalu rata-rata pembandingnya dihitung ulang. Karena itu nilai sebuah jurnal bisa sedikit naik.</li>
   <li>Tanpa penerbit yang sama, ${angka(papan.pengaruh.filter(b => papan.asal[b[0]]?.tanpaP[3] !== b[6]).length)} dari ${angka(papan.pengaruh.length)} jurnal berpindah kelas. Kelas utama tidak memakai uji ini, karena penerbit dengan banyak jurnal hukum lebih mudah terkena daripada yang hanya punya satu.</li>
-  <li>Penerbit yang sama dikenali dari nama atau domain situsnya, sehingga bisa keliru bila datanya salah.</li></ul>` : ""}
+  <li>Penerbit yang sama ditentukan dengan aturan yang sama seperti di <a href="#/metode/penerbit">halaman penerbit</a>, sehingga bisa keliru bila datanya salah.</li></ul>` : ""}
   ${h2("penulis")}
   <ul>
   <li>Hanya artikel di jurnal terindeks yang dihitung.</li>
   <li>Sitasi berbagi: sitasi tiap artikel tanpa sitasi sendiri, dibagi rata-rata sitasi artikel hukum yang terbit pada tahun yang sama, lalu dibagi jumlah penulisnya. Nilai penulis adalah jumlah dari semua artikelnya pada ${papan.jendela.join("–")}, minimal ${papan.penulis_cfg?.min_artikel ?? 5} artikel.</li>
   <li>Sitasi dianggap sitasi sendiri bila karya yang menyitasi ditulis oleh siapa pun dari penulis artikel itu, termasuk rekan penulisnya.</li>
+  <li>Sitasi sendiri hanya diperiksa untuk artikel para penulis yang bersaing di daftar teratas. Karena itu rata-rata pembandingnya, dan porsi artikel di 10% teratas pada daftar penulis, masih memuat sitasi sendiri.</li>
   <li>Rentang 95% menunjukkan seberapa bergantung nilai itu pada segelintir artikel. Rentang yang lebar berarti nilainya mudah berubah.</li>
   <li>Total sitasi tersedia sebagai pilihan kedua. Ukuran itu tidak dibagi menurut tahun atau jumlah penulis, sehingga menguntungkan yang sudah lama aktif atau banyak menulis bersama.</li>
   <li>Daftarnya memuat ${angka(papan.penulis.bagi.length)} penulis teratas untuk tiap ukuran, dan ${angka(papan.penulis.baru.length)} untuk penulis baru. Memilih jenis afiliasi hanya menyaring daftar itu.</li>
@@ -760,7 +774,7 @@ function halMetode() {
   <li>Jurnal yang ISSN-nya berbeda di OpenAlex dan Scopus bisa terlewat.</li>
   <li>Data ini diperbarui manual saat daftar Scopus yang baru tersedia, bukan tiap bulan.</li>
   <li>Tanda anggota berarti jurnal tercatat di data APJHI per Desember 2026, bukan keterangan masa berlaku keanggotaannya.</li>
-  <li>Scopus dan keanggotaan APJHI tidak dipakai dalam perhitungan nilai atau kelas Lex.${kurasi.length ? " Keduanya menjadi alasan kurasi untuk jurnal yang disebut di bagian pertama." : ""}</li></ul>
+  <li>Scopus dan keanggotaan APJHI tidak dipakai dalam perhitungan nilai atau kelas Lex.${kurasi.length ? " Status Scopus menjadi alasan kurasi bagi ${angka(kurasi.filter(j => j.scopus).length)} dari ${angka(kurasi.length)} jurnal yang disebut di bagian pertama." : ""}</li></ul>
   ${h2("volume")}
   <p>Jumlah karya per tahun diperiksa untuk ${tahunVolume()[0]}–${tahunVolume()[2]}. Tahun terakhir bisa belum lengkap di OpenAlex, jadi dua tahun sebelumnya ikut dilihat.</p>
   <ul><li>Volume melonjak: jumlahnya minimal ${VOLUME.kali} kali nilai tengah tiga tahun sebelumnya dan bertambah minimal ${VOLUME.tambah} karya.</li>
@@ -784,11 +798,13 @@ function halMetode() {
   <li>Provinsi: jumlah provinsi asal penulis, termasuk provinsi penerbit.</li>
   <li>Negara: jumlah negara asal penulis, termasuk Indonesia. Negara lain dipisah menjadi Asia Tenggara dan kawasan lain.</li>
   <li>Lembaga yang tidak dikenali OpenAlex tidak ikut dihitung, sehingga angkanya bisa lebih rendah dari kenyataan. Kampus dengan banyak lokasi hanya dicatat di satu provinsi.</li>
-  <li>Edisi mengikuti volume dan nomor yang dikirim jurnal ke Crossref. Artikel tanpa keduanya masuk "Tanpa nomor edisi".</li>
+  <li>Edisi mengikuti volume dan nomor yang tercatat di OpenAlex, umumnya dari metadata yang dikirim jurnal ke Crossref. Artikel tanpa keduanya masuk "Tanpa nomor edisi".</li>
+  <li>Tidak ada batas minimal penulis per edisi. Pada edisi yang kecil, satu atau dua penulis sudah banyak mengubah persentasenya.</li>
   <li>Angka ini membantu melihat keberagaman penulis, tetapi bukan penilaian akreditasi dan tidak mengubah kelas Lex.</li></ul>` : ""}
   ${afil?.lembaga ? `${h2("afiliasi")}
   <ul><li>Profil jurnal menampilkan paling banyak 20 lembaga asal penulis yang terbanyak, untuk artikel terbitan ${afil.jendela.join("–")}.</li>
   <li>Penulis dihitung per artikel. Pembaginya hanya penulis yang lembaganya dikenali OpenAlex. Penulis dengan dua afiliasi dihitung di keduanya.</li>
+  <li>Ditampilkan bila minimal ${MIN_AFIL} penulis lembaganya dikenali dan mencakup sedikitnya ${p(BATAS_AFIL)} dari semua penulis jurnal itu.</li>
   <li>Angka untuk kampus penerbit bisa sedikit berbeda dari porsi penulis internal, karena yang terakhir juga mencocokkan teks afiliasi dan nama lama kampus.</li>
   <li>Kampus yang berganti nama bisa muncul sebagai dua lembaga.</li></ul>` : ""}
   ${afil?.negara ? `${h2("negara")}
@@ -808,9 +824,9 @@ function halMetode() {
   <li>Status hukum lembaga nonpemerintah dan penerbit swasta tidak diperiksa ke akta atau data perusahaan.</li>
   <li>Penulis dikelompokkan menurut afiliasi yang tercatat di profil OpenAlex, yang bisa tertinggal bila penulis pindah lembaga.</li></ul>
   ${h2("batas")}
-  <ul><li>Jurnal yang belum masuk OpenAlex, atau tidak tercatat berasal dari Indonesia, tidak muncul di sini.</li>
+  <ul><li>Jurnal yang belum masuk OpenAlex tidak muncul di sini. Jurnal yang negaranya keliru di OpenAlex bisa terlewat bila tidak terakreditasi SINTA dan namanya tidak memuat kata "hukum".</li>
   <li>Metadata yang kosong dapat berarti jurnal belum mengirimkannya ke Crossref, atau OpenAlex belum memprosesnya.</li>
-  <li>Alamat situs jurnal diambil dari DOAJ bila terdaftar di sana. Bila tidak, dari tautan artikel terbarunya, lalu dari OpenAlex yang kadang masih memuat alamat lama.</li>
+  <li>Alamat situs jurnal memakai koreksi manual bila ada, lalu DOAJ bila terdaftar di sana. Bila tidak, dari tautan artikel terbarunya, lalu dari OpenAlex yang kadang masih memuat alamat lama.</li>
   <li>Nama penerbit diambil dari OpenAlex. Bila kosong atau jelas keliru, nama diambil dari keterangan di situs jurnal, lalu dari Crossref.</li>
   <li>Jumlah sitasi mengikuti cakupan OpenAlex dan berbeda dari Scopus atau Google Scholar.</li></ul>
   ${h2("badge")}
@@ -824,11 +840,12 @@ function halMetode() {
 const SUMBER = [
   ["OpenAlex", "https://openalex.org", "Daftar jurnal, artikel, penulis, sitasi, topik, metadata, dan sebagian besar peringkat SINTA. Berlisensi CC0."],
   ["SINTA", "https://sinta.kemdiktisaintek.go.id/journals", "Peringkat dan tahun akreditasi jurnal yang tidak ada di daftar OpenAlex, diperiksa 1 Januari 2027."],
-  ["DOAJ", "https://doaj.org", "Alamat situs jurnal yang terdaftar di sana. Metadata jurnalnya berlisensi CC BY-SA 4.0."],
+  ["DOAJ", "https://doaj.org", "Alamat situs jurnal yang terdaftar di sana, dan nama penerbit yang tidak ada di sumber lain. Metadata jurnalnya berlisensi CC BY-SA 4.0."],
   ["APJHI", "https://www.apjhi.org/", "Daftar jurnal anggota per Desember 2026."],
   ["Scopus", "https://www.scopus.com/sources", "Status jurnal di Scopus Source List edisi November 2026. Scopus adalah milik Elsevier B.V."],
   ["SCImago", "https://www.scimagojr.com", "Kuartil SJR 2025."],
   ["Crossref", "https://www.crossref.org", "Nama penerbit yang kosong di OpenAlex."],
+  ["Garuda", "https://garuda.kemdiktisaintek.go.id", "Alamat sebagian penerbit nonkampus, untuk menentukan provinsinya."],
   ["Situs jurnal", "", "Nama penerbit dan alamat terbaru, dari halaman jurnal masing-masing."]
 ];
 function halTentang() {
@@ -885,6 +902,7 @@ Promise.all([
   if (papan) {
     papan._nilai = new Map(papan.pengaruh.map(b => [b[0], b]));
     papan._sitasi = new Map(papan.jurnal.semua.map(b => [b[0], b[4]]));
+    papan._sendiri = new Map(papan.jurnal.semua.map(b => [b[0], b[3]]));
   }
   document.getElementById("navPenulis").hidden = !papan;
   d.jurnal.forEach(j => { j._cari = lipat([j.nama, j.penerbit, lembaga(j.penerbit), d.penerbit?.[j.pn], ...j.issn].join(" ")); });

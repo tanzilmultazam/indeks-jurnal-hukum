@@ -1,6 +1,6 @@
 {
-  "nama": "Indeks Jurnal Hukum Indonesia",
-  "singkatan": "IJHI",
+  "nama": "NusaLex: Indeks Jurnal Hukum Indonesia",
+  "singkatan": "NusaLex",
   "negara": "ID",
   "subbidang_hukum": "3308",
   "topik_hukum_tambahan": {
@@ -14,6 +14,7 @@
   "porsi_terkait": 0.4,
   "porsi_terkait_dengan_nama": 0.2,
   "min_artikel_jendela": 20,
+  "bulan_tenggang": 6,
   "jendela_tahun": 5,
   "topik_hukum_islam": {
     "T14348": "Marriage and Family Dynamics",

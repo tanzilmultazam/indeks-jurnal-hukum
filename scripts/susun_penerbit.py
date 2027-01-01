@@ -12,11 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR  # noqa: E402
-from kelompok_penerbit import domain, nama_indonesia  # noqa: E402
-
-RESMI = (".ac.id", ".go.id")
-# Domain berbeda milik penerbit yang sama (biasanya karena lembaganya berganti nama).
-PADANAN = {"iainsalatiga.ac.id": "uinsalatiga.ac.id", "saburai.id": "saburai.ac.id"}
+from kelompok_penerbit import PADANAN, RESMI, domain, nama_indonesia  # noqa: E402
 
 
 def pilih_nama(daftar):

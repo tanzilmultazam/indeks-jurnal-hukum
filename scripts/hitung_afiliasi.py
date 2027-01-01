@@ -17,8 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR, KuotaHabis, ambil  # noqa: E402
 from bangun_peringkat import kelompok_jurnal, pendek, semua_karya  # noqa: E402
 from edisi import hitung_edisi, peta_provinsi, provinsi_penerbit  # noqa: E402
-from kelompok_penerbit import domain, nama_indonesia  # noqa: E402
-from susun_penerbit import PADANAN  # noqa: E402
+from kelompok_penerbit import PADANAN, domain, nama_indonesia  # noqa: E402
 
 LUARAN = AKAR / "site/data/afiliasi.json"
 LUARAN_LEMBAGA = AKAR / "site/data/afiliasi_penulis.json"  # dimuat hanya di profil jurnal

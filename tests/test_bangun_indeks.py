@@ -49,6 +49,13 @@ def test_catatan_status():
     assert len(b.catatan_status({"issn": [], "terakhir": 2020, "n": 1, "dicurigai": True}, CFG, 2026)) == 4
 
 
+def test_awal_tahun_ada_kelonggaran():
+    import datetime as dt
+    assert b.tahun_aktif(dt.date(2026, 12, 31), CFG) == 2025
+    assert b.tahun_aktif(dt.date(2027, 1, 2), CFG) == 2025
+    assert b.tahun_aktif(dt.date(2027, 7, 3), CFG) == 2026
+
+
 def test_kurasi_wajib_beralasan(tmp_path):
     f = tmp_path / "k.csv"
     f.write_text("openalex_id,keputusan,alasan,penilai,tanggal\nS1,keluar,,x,2026-01-01\n")

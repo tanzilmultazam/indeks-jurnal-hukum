@@ -360,7 +360,7 @@ def identitas(korpus, ids):
 
 
 def lapor_kelompok(korpus, jendela, islam):
-    """Diagnostik: apakah jurnal hukum Islam menyitasi lebih banyak, dan dari mana sitasinya."""
+    """Sitasi per artikel jurnal hukum Islam dan jurnal lain (ditampilkan di halaman Metode), beserta diagnostiknya."""
     n, ruj, arus = collections.Counter(), collections.Counter(), collections.Counter()
     kena, luar = collections.Counter(), collections.Counter()
     bersih = bersih_per_karya(korpus)
@@ -381,6 +381,7 @@ def lapor_kelompok(korpus, jendela, islam):
         print(f"::notice::Kelompok {nama}: {n[a]} artikel, {kena[a] / n[a]:.2f} sitasi/artikel, "
               f"{ruj[a] / n[a]:.1f} rujukan/artikel, sitasi dari indeks {dalam}, "
               f"dari jurnal hukum Islam {arus[True, a]}, di luar indeks {kena[a] - dalam}")
+    return [round(kena[a] / n[a], 2) if n[a] else None for a in (True, False)]
 
 
 def periksa_kuota():
@@ -417,7 +418,7 @@ def main():
     print(f"::notice::Tanpa penerbit yang sama: {ubah} dari {len(pengaruh)} jurnal berubah kelas, "
           f"{sum(a['sama'] for a in asal.values())} dari {sum(a['total'] for a in asal.values())} sitasi")
     islam = {j["id"] for j in jurnal if NAMA_HUKUM_ISLAM.search(j["nama"])}
-    lapor_kelompok(korpus, jendela, islam)
+    cabang = lapor_kelompok(korpus, jendela, islam)
     hj = hitung_jurnal(korpus, jendela)
     berkas = AKAR / "site/data/peringkat.json"
     try:
@@ -432,6 +433,7 @@ def main():
     hasil = {
         "diperbarui": d["diperbarui"], "jendela": jendela, "artikel": len(korpus),
         "pengaruh": pengaruh, "pengaruh_cfg": cfg, "asal": asal,
+        "cabang": cabang,  # sitasi per artikel: [jurnal hukum Islam, jurnal lain]
         # Kolom: id, artikel, sitasi total, sitasi sendiri, sitasi bersih
         "jurnal": {p: sorted(([k, n, s, x, max(0, s - x)] for k, (n, s, x) in hj[p].items() if n),
                              key=lambda b: (-b[4], b[0])) for p in PERIODE},
