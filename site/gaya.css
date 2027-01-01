@@ -356,3 +356,6 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .daftarNegara .rel i{background:#8a6bb0}
 .duaPeta{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:1.25rem;border-bottom:1px solid var(--garis)}.duaPeta a{padding:.6rem .1rem;font-weight:650;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}.duaPeta a[aria-current]{color:var(--merah);border-color:var(--merah)}
 .peta .kunciPeta{max-width:none}
+/* Negara luar di muka kartu edisi. */
+.edisi .angkaEdisi:not(:last-child){padding-bottom:.45rem}
+.asalEdisi{grid-column:1/-1;margin:0 .85rem;padding:.4rem 0 .6rem;border-top:1px solid color-mix(in srgb,var(--e) 22%,#fff);font-size:.82rem;color:#454c5c}.asalEdisi b{color:var(--e);font-variant-numeric:tabular-nums}

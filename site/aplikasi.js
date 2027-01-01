@@ -176,6 +176,12 @@ function angkaEdisi([, , tercatat, internal, luar, , prov, neg]) {
   const a = (n, t) => `<span><b>${n}</b> ${t}</span>`;
   return `<span class="angkaEdisi">${internal < 0 || !tercatat ? "" : a(persen(internal, tercatat), "internal")}${a(angka(luar), (EN ? internal < 0 ? `institution${jamak(luar)}` : `outside institution${jamak(luar)}` : internal < 0 ? "lembaga" : "lembaga luar"))}${a(angka(prov.length), (EN ? `province${jamak(prov.length)}` : "provinsi"))}${a(angka(neg.length), (EN ? neg.length === 1 ? "country" : "countries" : "negara"))}</span>`;
 }
+// Negara selain Indonesia di muka kartu edisi, dipisah menjadi Asia Tenggara dan kawasan lain.
+function asalEdisi(neg) {
+  if (!neg.length) return "";
+  const asean = neg.filter(c => ASEAN.has(c)).length, jauh = neg.filter(c => c !== "ID" && !ASEAN.has(c)).length;
+  return `<span class="asalEdisi">${asean || jauh ? (EN ? `Abroad: <b>${asean}</b> Southeast Asia, <b>${jauh}</b> other regions` : `Luar negeri: <b>${asean}</b> Asia Tenggara, <b>${jauh}</b> kawasan lain`) : EN ? "Indonesia only" : "Hanya dari Indonesia"}</span>`;
+}
 function rincianTotal([, , , , , beda, , neg]) {
   const asean = neg.filter(c => ASEAN.has(c)).length, jauh = neg.filter(c => c !== "ID" && !ASEAN.has(c)).length;
   const n = [asean && `${EN ? `${asean} other Southeast Asian ${asean === 1 ? "country" : "countries"}` : `${asean} negara Asia Tenggara lain`}`, jauh && `${EN ? `${jauh} ${jauh === 1 ? "country" : "countries"} in other regions` : `${jauh} negara kawasan lain`}`].filter(Boolean).join((EN ? " and " : " dan "));
@@ -194,7 +200,7 @@ function muatEdisi(j) {
     const daftar = (b, i) => {
       const [, , , , , , , , beda, prov, neg] = b, asean = neg.filter(c => ASEAN.has(c)).length;
       return `<details class="edisi" data-i="${i}"><summary><span class="judulEdisi"><b>${namaEdisi(b)}</b> <span class="fakta">${EN ? `${angka(b[3])} article${jamak(b[3])}, ${angka(b[4])} author${jamak(b[4])}` : `${angka(b[3])} artikel, ${angka(b[4])} penulis`}</span></span>
-      ${angkaEdisi(b.slice(3))}</summary>
+      ${angkaEdisi(b.slice(3))}${asalEdisi(neg)}</summary>
       <div class="isiEdisi">${beda < 0 ? "" : `<p class="fakta">${EN ? `<b>Institutions.</b> ${angka(beda)} from other provinces` : `<b>Lembaga.</b> ${angka(beda)} dari provinsi lain`}</p>`}${prov.length ? `<p class="fakta">${EN ? `<b>Provinces.</b>` : `<b>Provinsi.</b>`} ${prov.map(p => esc(provinsi(d.provinsi[p]))).sort().join(", ")}</p>` : ""}${neg.length ? `<p class="fakta">${EN ? `<b>Countries.</b>` : `<b>Negara.</b>`} ${neg.map(c => esc(namaNegara(c))).join(", ")}${asean ? `${EN ? ` (${angka(asean)} in Southeast Asia besides Indonesia)` : ` (${angka(asean)} di Asia Tenggara selain Indonesia)`}` : ""}</p>` : ""}
       ${EN ? `<ol class="daftar artikel"><li>Loading articles…</li></ol>` : `<ol class="daftar artikel"><li>Memuat artikel…</li></ol>`}</div></details>`;
     };
