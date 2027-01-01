@@ -774,7 +774,7 @@ function halMetode() {
   <li>Jurnal yang ISSN-nya berbeda di OpenAlex dan Scopus bisa terlewat.</li>
   <li>Data ini diperbarui manual saat daftar Scopus yang baru tersedia, bukan tiap bulan.</li>
   <li>Tanda anggota berarti jurnal tercatat di data APJHI per Desember 2026, bukan keterangan masa berlaku keanggotaannya.</li>
-  <li>Scopus dan keanggotaan APJHI tidak dipakai dalam perhitungan nilai atau kelas Lex.${kurasi.length ? " Status Scopus menjadi alasan kurasi bagi ${angka(kurasi.filter(j => j.scopus).length)} dari ${angka(kurasi.length)} jurnal yang disebut di bagian pertama." : ""}</li></ul>
+  <li>Scopus dan keanggotaan APJHI tidak dipakai dalam perhitungan nilai atau kelas Lex.${kurasi.length ? ` Status Scopus menjadi alasan kurasi bagi ${angka(kurasi.filter(j => j.scopus).length)} dari ${angka(kurasi.length)} jurnal yang disebut di bagian pertama.` : ""}</li></ul>
   ${h2("volume")}
   <p>Jumlah karya per tahun diperiksa untuk ${tahunVolume()[0]}–${tahunVolume()[2]}. Tahun terakhir bisa belum lengkap di OpenAlex, jadi dua tahun sebelumnya ikut dilihat.</p>
   <ul><li>Volume melonjak: jumlahnya minimal ${VOLUME.kali} kali nilai tengah tiga tahun sebelumnya dan bertambah minimal ${VOLUME.tambah} karya.</li>
