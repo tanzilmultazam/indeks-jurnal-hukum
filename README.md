@@ -14,6 +14,7 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `data/apjhi.csv` | Jurnal anggota APJHI, dari APJHI |
 | `data/scopus.csv` | Status Scopus (Source List November 2026) dan kuartil SJR 2025, dicocokkan menurut ISSN |
 | `data/sinta.csv` | Peringkat SINTA terakhir tiap jurnal, dari OpenAlex dan situs SINTA |
+| `data/cabang.csv` | Koreksi manual cabang hukum (hukum Islam atau lainnya) |
 | `data/provinsi_penerbit.csv` | Provinsi penerbit yang tidak tersedia di OpenAlex |
 | `data/koreksi_penerbit.csv` | Nama penerbit yang sudah diperiksa, dengan dasarnya |
 | `data/penerbit_lacak.csv` | Hasil mentah pencarian penerbit di Crossref, DOAJ, dan situs jurnal (otomatis) |

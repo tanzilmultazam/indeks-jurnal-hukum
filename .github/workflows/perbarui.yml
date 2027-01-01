@@ -48,6 +48,11 @@ jobs:
         run: python scripts/lacak_penerbit.py
       - name: Pasang nama penerbit
         run: python scripts/perbarui_penerbit.py
+      - name: Tentukan cabang hukum
+        continue-on-error: true # bila gagal, nilai sesama cabang tidak ditampilkan
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/pasang_cabang.py
       - name: Hitung peringkat sitasi
         continue-on-error: true # bila gagal, peringkat lama tetap dipakai
         env:

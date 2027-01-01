@@ -194,7 +194,8 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .tabLex~.hitung{margin-top:.6rem}
 .uji{margin-top:1.25rem}
 .nilai+.fakta{margin-top:-.4rem}
-@media(min-width:48rem){.filter>div{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:48rem){.filter>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:75rem){.filter>div{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .volume b{color:var(--tinta,inherit)}
 .tahun .lonjak{font-weight:700}
 .tahun .lonjak i{background:var(--merah)}

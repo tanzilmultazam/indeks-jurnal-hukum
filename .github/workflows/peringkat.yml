@@ -24,6 +24,11 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest && pytest -q
       - run: python scripts/perbarui_penerbit.py
+      - name: Tentukan cabang hukum
+        continue-on-error: true # bila gagal, nilai sesama cabang tidak ditampilkan
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/pasang_cabang.py
       - env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/bangun_peringkat.py

@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bangun_indeks import AKAR, NAMA_HUKUM_ISLAM, KuotaHabis, ambil, tulis_csv_jurnal  # noqa: E402
+from bangun_indeks import AKAR, KuotaHabis, ambil, tulis_csv_jurnal  # noqa: E402
 from kelompok_penerbit import kelompokkan  # noqa: E402
 
 PERIODE = ("semua", "jendela")
@@ -205,6 +205,18 @@ def hitung_pengaruh(korpus, jendela, cfg, bersih=None):
                       round(100 * top[j] / n, 1), tingkat(lo, hi, cfg["batas_tinggi"])])
     # Kolom: id, artikel, skor, batas bawah, batas atas, % di 10% teratas, tingkat
     return sorted(hasil, key=lambda b: (b[6], -b[2], b[0]))
+
+
+def hitung_cabang(korpus, jendela, cfg, cabang):
+    """Nilai tiap jurnal terhadap rata-rata jurnal secabang: {id: [cabang, nilai, batas bawah, batas atas]}.
+
+    Rumusnya sama dengan nilai utama; hanya pembandingnya yang dipersempit. Kelas Lex tidak memakainya.
+    """
+    bersih, hasil = bersih_per_karya(korpus), {}
+    for c in sorted(set(cabang.values())):
+        bagian = {i: w for i, w in korpus.items() if cabang.get(w["jurnal"]) == c}
+        hasil.update({b[0]: [c, b[2], b[3], b[4]] for b in hitung_pengaruh(bagian, jendela, cfg, bersih)})
+    return hasil
 
 
 def karya_penulis(korpus):
@@ -417,8 +429,11 @@ def main():
     ubah = sum(asal[b[0]]["tanpaP"][3] != b[6] for b in pengaruh)
     print(f"::notice::Tanpa penerbit yang sama: {ubah} dari {len(pengaruh)} jurnal berubah kelas, "
           f"{sum(a['sama'] for a in asal.values())} dari {sum(a['total'] for a in asal.values())} sitasi")
-    islam = {j["id"] for j in jurnal if NAMA_HUKUM_ISLAM.search(j["nama"])}
-    cabang = lapor_kelompok(korpus, jendela, islam)
+    peta_cabang = {j["id"]: j["cabang"] for j in jurnal if j.get("cabang")}  # scripts/pasang_cabang.py
+    nilai_cabang, cabang = {}, None
+    if len(peta_cabang) == len(jurnal):
+        nilai_cabang = hitung_cabang(korpus, jendela, cfg, peta_cabang)
+        cabang = lapor_kelompok(korpus, jendela, {i for i, c in peta_cabang.items() if c == "islam"})
     hj = hitung_jurnal(korpus, jendela)
     berkas = AKAR / "site/data/peringkat.json"
     try:
@@ -434,6 +449,7 @@ def main():
         "diperbarui": d["diperbarui"], "jendela": jendela, "artikel": len(korpus),
         "pengaruh": pengaruh, "pengaruh_cfg": cfg, "asal": asal,
         "cabang": cabang,  # sitasi per artikel: [jurnal hukum Islam, jurnal lain]
+        "nilai_cabang": nilai_cabang,
         # Kolom: id, artikel, sitasi total, sitasi sendiri, sitasi bersih
         "jurnal": {p: sorted(([k, n, s, x, max(0, s - x)] for k, (n, s, x) in hj[p].items() if n),
                              key=lambda b: (-b[4], b[0])) for p in PERIODE},

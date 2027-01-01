@@ -252,6 +252,7 @@ def tulis_csv_jurnal(isi, peringkat):
     """CSV publik: identitas, status, kelas Lex, dan kelengkapan metadata."""
     dari, sampai = isi["jendela"]
     nilai = {b[0]: b for b in peringkat.get("pengaruh", [])}
+    cabang = peringkat.get("nilai_cabang", {})
     bersih = {b[0]: b[4] for b in peringkat.get("jurnal", {}).get("semua", [])}
     baris = []
     for j in isi["jurnal"]:
@@ -259,6 +260,7 @@ def tulis_csv_jurnal(isi, peringkat):
         baris.append([j["id"], j["nama"], ";".join(j["issn"]), j["penerbit"], j.get("jenis", ""), j["kategori"],
                       "ya" if j["terindeks"] else "tidak", "; ".join(j["catatan"]), j["porsi"],
                       LEX[b[6]] if b else "", b[2] if b else "", b[3] if b else "", b[4] if b else "",
+                      j.get("cabang", ""), cabang[j["id"]][1] if j["id"] in cabang else "",
                       "ya" if j["doaj"] else "tidak", "ya" if j.get("apjhi") else "",
                       *[x or "" for x in j.get("akreditasi") or ["", ""]],
                       *(j.get("scopus") or ["", ""]), j["karya"], j["sitasi"],
@@ -266,7 +268,7 @@ def tulis_csv_jurnal(isi, peringkat):
                       *[(j["meta"] or {}).get(k) for k in INDIKATOR], j["situs"]])
     tulis_csv(AKAR / "site/data/jurnal.csv",
               ["openalex_id", "nama", "issn", "penerbit", "jenis_penerbit", "kategori", "terindeks", "catatan", "porsi_hukum",
-               "kelas_lex", "nilai_pengaruh", "rentang_bawah", "rentang_atas", "doaj", "anggota_apjhi", "sinta", "sinta_sampai", "scopus_sourceid", "sjr", "karya", "sitasi", "sitasi_tanpa_sendiri",
+               "kelas_lex", "nilai_pengaruh", "rentang_bawah", "rentang_atas", "cabang", "nilai_sesama_cabang", "doaj", "anggota_apjhi", "sinta", "sinta_sampai", "scopus_sourceid", "sjr", "karya", "sitasi", "sitasi_tanpa_sendiri",
                "h_index", f"artikel_{dari}_{sampai}", *[f"pct_{k}" for k in INDIKATOR], "situs"], baris)
 
 
