@@ -2,6 +2,8 @@
 
 Jalankan dari akar repositori: python data/uji/uji_kepekaan.py
 """
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -23,7 +25,7 @@ def boot(a, B=10000, seed=1):
 
 def kelas(m, batas=2.0, tingkat=95):
     q = (100 - tingkat) / 2
-    lo, hi = np.round(np.percentile(m, [q, 100 - q]), 2)
+    lo, hi = np.percentile(m, [q, 100 - q])
     return "A" if lo >= batas else "B" if lo > 1 else "D" if hi < 1 else "C"
 
 
@@ -42,7 +44,10 @@ def main():
     o = boot(a)
     dasar, hitung = semua(o), lambda k: k.value_counts().to_dict()
     print("dasar", hitung(dasar))
-    print("1.000 ulangan, benih lain", [beda(dasar, semua(boot(a, 1000, s)))[1] for s in (11, 12, 13)])
+    terbit = {b[0]: "ABCD"[b[6] - 1] for b in json.load(open("site/data/peringkat.json"))["pengaruh"]}
+    print("beda dengan kelas terbit", beda(pd.Series(terbit), dasar))
+    for b in (1000, 10000):
+        print(b, "ulangan, benih lain", [beda(dasar, semua(boot(a, b, s)))[1] for s in (11, 12, 13)])
     for m in (20, 30, 50, 75, 100):
         print("minimum", m, hitung(semua(o, m)))
     for b in (1.5, 2, 2.5, 3):
