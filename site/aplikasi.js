@@ -906,7 +906,7 @@ function halTentang() {
   isi.innerHTML = `<h1>Tentang NusaLex</h1>
   <p>NusaLex adalah indeks jurnal hukum Indonesia. Isinya pengaruh sitasi, kelengkapan metadata, dan peringkat penulis, yang dihitung dari data terbuka.</p>
   <h2>Pembuat</h2>
-  <p><b>Mochammad Tanzil Multazam</b><br>Universitas Muhammadiyah Sidoarjo<br><a href="https://orcid.org/0000-0002-6373-1199" rel="noopener">ORCID 0000-0002-6373-1199</a></p>
+  <p><b><a href="https://tanzilmultazam.github.io/mtanzilmultazam/" rel="noopener">Mochammad Tanzil Multazam</a></b><br>Universitas Muhammadiyah Sidoarjo<br><a href="https://orcid.org/0000-0002-6373-1199" rel="noopener">ORCID 0000-0002-6373-1199</a></p>
   <p>NusaLex dibuat untuk <a href="https://www.apjhi.org/" rel="noopener">Asosiasi Pengelola Jurnal Hukum Indonesia (APJHI)</a>.</p>
   <h2>Hak cipta</h2>
   <p>© 2026 Mochammad Tanzil Multazam. Hak cipta ini mencakup rancangan, kode program, dan teks situs NusaLex.</p>
