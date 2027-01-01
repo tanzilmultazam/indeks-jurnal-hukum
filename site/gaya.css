@@ -320,3 +320,13 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
  .alatPenulis{grid-template-columns:repeat(2,minmax(0,1fr))}.alatPenulis .cariPapan{grid-column:1/-1}
 }
 .rentang{display:block;margin-top:.25rem;text-align:center;font-size:.8rem;color:var(--redup);font-variant-numeric:tabular-nums}
+/* Tombol bahasa ID/EN di pojok kanan atas spanduk. */
+.spandukIsi{position:relative}
+.bahasa{position:absolute;top:.6rem;right:1.25rem;display:flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden}
+.bahasa button{min-height:2rem;min-width:2.6rem;padding:0 .6rem;border:0;border-radius:0;background:transparent;color:#fff;font-size:.85rem;font-weight:700}
+.bahasa button:hover{background:rgba(255,255,255,.16);color:#fff}
+.bahasa button[aria-pressed=true]{background:#fff;color:var(--marun);cursor:default}
+.bahasa button:focus-visible{outline-color:var(--emas);outline-offset:-3px}
+@media(max-width:37.49rem){.spandukIsi{padding-top:3.1rem}.bahasa{top:.55rem}}
+/* Nama menu Inggris lebih panjang daripada nama Indonesianya. */
+@media(max-width:26rem){:lang(en) .utama{gap:0}:lang(en) .utama a{padding-inline:.15rem;font-size:clamp(.72rem,3.45vw,.88rem)}}

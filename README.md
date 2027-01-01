@@ -67,3 +67,7 @@ Data OpenAlex berlisensi CC0. Kelas Lex adalah istilah indeks ini, bukan akredit
 ## Hak cipta
 
 © 2026 Mochammad Tanzil Multazam ([ORCID](https://orcid.org/0000-0002-6373-1199)). Dibuat untuk Asosiasi Pengelola Jurnal Hukum Indonesia (APJHI). Hak cipta mencakup rancangan, kode program, dan teks. Data mengikuti ketentuan sumbernya, dan logo serta nama APJHI milik APJHI.
+
+## Bahasa
+
+Situs tersedia dalam bahasa Indonesia (bawaan) dan Inggris (`?lang=en`). Teks pendek Inggris ada di `site/aplikasi.js`, berdampingan dengan teks Indonesianya. Halaman Metode dan Tentang versi Inggris ada di `site/inggris.js`. Setiap perubahan teks Indonesia perlu diikuti di versi Inggrisnya.
