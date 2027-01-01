@@ -172,8 +172,10 @@ function ubinEdisi([, , tercatat, internal, luar, beda, prov, neg]) {
     ${kotak(angka(prov.length), "Provinsi")}
     ${kotak(angka(neg.length), "Negara", [asean && `${asean} Asia Tenggara`, jauh && `${jauh} kawasan lain`].filter(Boolean).join(", ") || (neg.length ? "hanya Indonesia" : ""))}</dl>`;
 }
+// Jurnal terindeks menampilkan artikelnya per edisi; daftar artikel biasa hanya untuk jurnal yang belum terindeks.
+const adaEdisi = j => j.terindeks && !!afil?.edisi;
 function muatEdisi(j) {
-  if (!afil?.edisi) return;
+  if (!adaEdisi(j)) return;
   dataEdisi ??= fetch("data/edisi.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   dataEdisi.then(d => {
     const el = document.getElementById("edisi"), x = d.jurnal[j.id];
@@ -187,7 +189,8 @@ function muatEdisi(j) {
     el.innerHTML = `<h2>Edisi tiga tahun terakhir</h2>
     <p class="redup">Keberagaman penulis di ${angka(x.e.length)} edisi terbitan ${rentang}.${x.p >= 0 ? ` Penerbitnya berada di ${esc(d.provinsi[x.p])}.` : ""} <a href="#/metode/edisi">Cara hitung</a></p>
     <div class="totalEdisi"><p><b>Seluruh ${rentang}</b> <span class="fakta">${angka(x.t[0])} artikel, ${angka(x.t[1])} penulis</span></p>${ubinEdisi(x.t)}</div>
-    <ul class="daftarEdisi">${baris.slice(0, 6).join("")}</ul>${baris.length > 6 ? `<details class="legenda"><summary>${angka(baris.length - 6)} edisi sebelumnya</summary><ul class="daftarEdisi">${baris.slice(6).join("")}</ul></details>` : ""}`;
+    <ul class="daftarEdisi">${baris.slice(0, 6).join("")}</ul>${baris.length > 6 ? `<details class="legenda"><summary>${angka(baris.length - 6)} edisi sebelumnya</summary><ul class="daftarEdisi">${baris.slice(6).join("")}</ul></details>` : ""}
+    <p class="fakta">Artikel dari tahun lain: <a href="https://openalex.org/works?filter=primary_location.source.id:${j.id}" rel="noopener">lihat di OpenAlex</a></p>`;
     el.querySelectorAll("details.edisi").forEach(k => k.addEventListener("toggle", () => {
       if (!k.open || k.dataset.muat) return;
       k.dataset.muat = "1";
@@ -197,7 +200,11 @@ function muatEdisi(j) {
         .then(h => { isiEdisi.innerHTML = h.results.map(barisArtikel).join("") || "<li>Artikelnya tidak ditemukan di OpenAlex.</li>"; })
         .catch(e => { delete k.dataset.muat; isiEdisi.innerHTML = `<li>${galatArtikel(e)} Tutup lalu buka lagi edisi ini untuk mencoba ulang.</li>`; });
     }));
-  }).catch(() => { dataEdisi = null; });
+  }).catch(() => {
+    dataEdisi = null;
+    const el = document.getElementById("edisi");
+    if (el) el.innerHTML = `<h2>Edisi tiga tahun terakhir</h2><p>Data edisi tidak dapat dimuat. Periksa koneksi, lalu muat ulang halaman.</p>`;
+  });
 }
 
 // Lembaga asal penulis, berkas tersendiri yang baru dimuat saat sebuah profil jurnal dibuka.
@@ -391,10 +398,10 @@ function halJurnal(id) {
   <label>Kode HTML<textarea id="kodeBadge" rows="4" readonly spellcheck="false"></textarea></label>
   <p class="aksi"><button type="button" id="salinBadge">Salin kode</button></p>
   <p class="fakta">Di OJS, buat blok baru lewat plugin Custom Block Manager, tempel kode dalam mode HTML, lalu aktifkan bloknya di sidebar. Badge ini menunjukkan pengaruh sitasi, bukan akreditasi.</p></section>` : ""}
-  <h2>Artikel</h2>
+  ${adaEdisi(j) ? "" : `<h2>Artikel</h2>
   <form class="baris" id="cariArtikel"><label>Kata dalam judul atau abstrak<input type="search" name="q"></label>
   <label>Urutkan<select name="s"><option value="publication_date:desc">Terbaru</option><option value="cited_by_count:desc">Sitasi terbanyak</option></select></label><button>Cari artikel</button></form>
-  <ol class="artikel" id="artikel" aria-live="polite"></ol>`;
+  <ol class="artikel" id="artikel" aria-live="polite"></ol>`}`;
   if (j.terindeks) {
     const kode = document.getElementById("kodeBadge"), salin = document.getElementById("salinBadge");
     const tulis = () => {
@@ -411,10 +418,12 @@ function halJurnal(id) {
     tulis();
   }
   const f = document.getElementById("cariArtikel");
-  const jalan = () => artikel(j.id, f.q.value.trim(), f.s.value);
-  f.addEventListener("submit", e => { e.preventDefault(); jalan(); });
-  f.s.addEventListener("change", jalan);
-  jalan();
+  if (f) {
+    const jalan = () => artikel(j.id, f.q.value.trim(), f.s.value);
+    f.addEventListener("submit", e => { e.preventDefault(); jalan(); });
+    f.s.addEventListener("change", jalan);
+    jalan();
+  }
   muatLembaga(j);
   muatEdisi(j);
 }
