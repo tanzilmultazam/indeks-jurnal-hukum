@@ -186,8 +186,8 @@ function muatEdisi(j) {
       ${b[9].length ? `<p class="fakta">Provinsi: ${b[9].map(p => esc(d.provinsi[p])).sort().join(", ")}</p>` : ""}${b[10].length > 1 ? `<p class="fakta">Negara: ${b[10].map(c => esc(namaNegara(c))).join(", ")}</p>` : ""}
       <ol class="daftar artikel"><li>Memuat artikel…</li></ol></details>`;
     const baris = x.e.map((b, i) => `<li>${daftar(b, i)}</li>`);
-    el.innerHTML = `<h2>Edisi tiga tahun terakhir</h2>
-    <p class="redup">Keberagaman penulis di ${angka(x.e.length)} edisi terbitan ${rentang}.${x.p >= 0 ? ` Penerbitnya berada di ${esc(d.provinsi[x.p])}.` : ""} <a href="#/metode/edisi">Cara hitung</a></p>
+    el.innerHTML = `<h2>Edisi ${rentang}</h2>
+    <p class="redup">Keberagaman penulis di ${angka(x.e.length)} edisi.${x.p >= 0 ? ` Penerbitnya berada di ${esc(d.provinsi[x.p])}.` : ""} <a href="#/metode/edisi">Cara hitung</a></p>
     <div class="totalEdisi"><p><b>Seluruh ${rentang}</b> <span class="fakta">${angka(x.t[0])} artikel, ${angka(x.t[1])} penulis</span></p>${ubinEdisi(x.t)}</div>
     <ul class="daftarEdisi">${baris.slice(0, 6).join("")}</ul>${baris.length > 6 ? `<details class="legenda"><summary>${angka(baris.length - 6)} edisi sebelumnya</summary><ul class="daftarEdisi">${baris.slice(6).join("")}</ul></details>` : ""}
     <p class="fakta">Artikel dari tahun lain: <a href="https://openalex.org/works?filter=primary_location.source.id:${j.id}" rel="noopener">lihat di OpenAlex</a></p>`;
@@ -203,7 +203,7 @@ function muatEdisi(j) {
   }).catch(() => {
     dataEdisi = null;
     const el = document.getElementById("edisi");
-    if (el) el.innerHTML = `<h2>Edisi tiga tahun terakhir</h2><p>Data edisi tidak dapat dimuat. Periksa koneksi, lalu muat ulang halaman.</p>`;
+    if (el) el.innerHTML = `<h2>Edisi terbaru</h2><p>Data edisi tidak dapat dimuat. Periksa koneksi, lalu muat ulang halaman.</p>`;
   });
 }
 
@@ -777,7 +777,7 @@ function halMetode() {
   <li>Porsi yang tinggi bukan bukti pelanggaran dan tidak mengubah nilai atau kelas Lex. Angka ini menunjukkan seberapa terbuka jurnal bagi penulis dari luar.</li>
   <li>Lembaga dikenali otomatis dari nama dan domainnya. Kampus yang berganti nama atau afiliasi yang keliru di OpenAlex bisa membuat angkanya meleset.</li></ul>` : ""}
   ${afil?.edisi ? `${h2("edisi")}
-  <p>Profil jurnal mengelompokkan artikel menurut volume dan nomor, untuk tiga tahun terbit terakhir jurnal itu. Tiap edisi memuat:</p>
+  <p>Profil jurnal mengelompokkan artikel menurut volume dan nomor, untuk tiga tahun terakhir saat jurnal itu terbit. Jurnal yang terakhir terbit pada 2025, misalnya, menampilkan edisi 2023–2025. Tiap edisi memuat:</p>
   <ul><li>Penulis internal: persentase penulis yang berafiliasi di lembaga penerbit, dari penulis yang afiliasinya tercatat. Kosong untuk asosiasi, yayasan, dan penerbit swasta.</li>
   <li>Lembaga luar penerbit: jumlah lembaga berbeda di luar penerbit, bukan jumlah penulis. Lembaga luar negeri ikut dihitung.</li>
   <li>Dari provinsi lain: lembaga di Indonesia yang provinsinya berbeda dari penerbit. Provinsi diambil dari lokasi lembaga di OpenAlex, dengan koreksi untuk Banten dan provinsi pemekaran. Untuk asosiasi, yayasan, dan penerbit swasta, provinsinya diambil dari alamat di situs jurnal atau di Garuda. Lembaga negara tingkat pusat dianggap berada di DKI Jakarta kecuali alamatnya tercatat lain.</li>
