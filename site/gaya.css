@@ -100,7 +100,6 @@ h2 .lex{font-size:1rem}
 .papan+.halaman,.daftar+.halaman{padding-top:.25rem}
 @media(min-width:48rem){
  .spandukIsi{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:2rem}
- .utama a{flex:none;min-width:7rem}
  .merek img{height:5rem}
 }
 .kepala{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start;margin-top:1.75rem}
@@ -151,7 +150,8 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
  .filter>div{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:0}
 }
 .spandukIsi{grid-template-columns:minmax(0,1fr)}
-@media(min-width:48rem){.spandukIsi{grid-template-columns:minmax(0,1fr) auto}}
+/* Di bawah 75rem lima menu turun ke baris sendiri agar tidak menimpa nama situs. */
+@media(min-width:75rem){.spandukIsi{grid-template-columns:minmax(0,1fr) auto}.utama a{flex:none;min-width:7rem}}
 @media(max-width:22rem){.merek img{height:3.25rem}.nl{font-size:1.75rem}.oleh{font-size:.95rem}}
 @media(max-width:47.99rem){.utama{gap:.1rem;margin-inline:-.35rem}.utama a{padding-inline:.35rem;font-size:.92rem;border-color:transparent}.utama a[aria-current]{border-color:#fff}}
 @media(max-width:22rem){.utama{gap:0}.utama a{padding-inline:.15rem;font-size:.84rem}}
