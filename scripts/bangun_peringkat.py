@@ -71,11 +71,11 @@ ID_LEMBAGA = collections.defaultdict(set)  # nama -> ID, untuk menemukan lembaga
 def baca_nama_lembaga():
     """Nama pengganti untuk lembaga yang namanya sama persis dengan lembaga lain (data/nama_lembaga.csv)."""
     with open(AKAR / "data/nama_lembaga.csv", encoding="utf-8", newline="") as f:
-        return {b["openalex_id"]: b["nama"] for b in csv.DictReader(f)}
+        return {b["openalex_id"]: (b["nama"], b["negara"]) for b in csv.DictReader(f)}
 
 
 def nama_lembaga(inst, ganti):
-    return ganti.get(pendek(inst.get("id") or ""), inst.get("display_name"))
+    return ganti.get(pendek(inst.get("id") or ""), (inst.get("display_name"),))[0]
 
 
 def ambil_korpus(jurnal):
@@ -92,8 +92,10 @@ def ambil_korpus(jurnal):
                     inst = a.get("institutions") or []
                     if inst:
                         n = nama_lembaga(inst[0], ganti)
-                        NEGARA_LEMBAGA[n] = inst[0].get("country_code")
-                        ID_LEMBAGA[n].add(pendek(inst[0].get("id") or ""))
+                        k = pendek(inst[0].get("id") or "")
+                        NEGARA_LEMBAGA[n] = ganti[k][1] if k in ganti else inst[0].get("country_code")
+                        if k not in ganti:
+                            ID_LEMBAGA[n].add(k)
                     penulis[pendek(a["author"]["id"])] = (
                         a["author"].get("display_name"), a["author"].get("orcid"),
                         nama_lembaga(inst[0], ganti) if inst else None)

@@ -1,2 +1,18 @@
-openalex_id,nama,alasan
-I4210125886,Universitas Al-Azhar Medan,"Bernama sama dengan Al-Azhar University di Kairo (I184834183)"
+openalex_id,nama,negara,alasan
+I4210125886,Universitas Al-Azhar Medan,ID,Bernama sama dengan Al-Azhar University di Kairo (I184834183)
+I4210099626,Kementerian Luar Negeri,ID,Dipisahkan dari kementerian Brasil
+I4210155663,Ministry of Foreign Affairs (Brazil),BR,Bernama sama dengan kementerian Indonesia
+I4210137578,Kementerian Keuangan,ID,Dipisahkan dari kementerian negara lain
+I4210112574,Kementerian Keuangan,ID,"Tercatat Yunani, tetapi afiliasi aslinya Direktorat Jenderal Pajak"
+I4210154112,Kementerian Keuangan,ID,"Tercatat Jepang, tetapi afiliasi aslinya Direktorat Jenderal Kekayaan Negara"
+I4402554111,Kementerian Dalam Negeri,ID,Dipisahkan dari kementerian Bangladesh
+I4210102865,Kementerian Dalam Negeri,ID,"Tercatat Bangladesh, tetapi afiliasi aslinya Badan Litbang Kemendagri"
+I4405265971,Universitas Universal,ID,Universitas Universal Batam
+I4210086094,Universitas Universal,ID,"Tercatat Rusia, tetapi afiliasi aslinya Universitas Universal Batam"
+I90745801,University of New England (Australia),AU,Bernama sama dengan kampus di Amerika Serikat
+I87482320,University of Management and Technology (Pakistan),PK,Bernama sama dengan kampus di Amerika Serikat
+I4210125938,Jagannath University (Bangladesh),BD,Bernama sama dengan kampus di India
+I4210102800,Ministry of Justice (Vietnam),VN,Nama yang sama dipakai banyak negara
+I4210159055,Ministry of Justice (Japan),JP,Nama yang sama dipakai banyak negara
+I3141906898,Asia University (Japan),JP,Bernama sama dengan kampus di Taiwan
+I196431481,Isra University (Pakistan),PK,Bernama sama dengan kampus di Yordania

@@ -69,7 +69,17 @@ const LEMBAGA = {
   "Petra Christian University": "Universitas Kristen Petra",
   "De La Salle Catholic University": "Universitas Katolik De La Salle Manado",
   "National Research and Innovation Agency": "Badan Riset dan Inovasi Nasional",
-  "Indonesian Institute of Sciences": "Lembaga Ilmu Pengetahuan Indonesia"
+  "Indonesian Institute of Sciences": "Lembaga Ilmu Pengetahuan Indonesia",
+  "Ministry of Foreign Affairs": "Kementerian Luar Negeri",
+  "Ministry of Finance": "Kementerian Keuangan",
+  "Ministry of Home Affairs": "Kementerian Dalam Negeri",
+  "Ministry of Religious Affairs": "Kementerian Agama",
+  "Ministry of Public Works, Republic of Indonesia": "Kementerian Pekerjaan Umum",
+  "Ministry of Marine Affairs and Fisheries": "Kementerian Kelautan dan Perikanan",
+  "Ministry of Education and Culture": "Kementerian Pendidikan dan Kebudayaan",
+  "Ministry of Environment and Forestry, Republic of Indonesia": "Kementerian Lingkungan Hidup dan Kehutanan",
+  "Ministry of Research, Technology and Higher Education": "Kementerian Riset, Teknologi, dan Pendidikan Tinggi",
+  "Indonesian Bakti University of Banyuwangi": "Universitas Bakti Indonesia Banyuwangi"
 };
 // Lembaga asing, nama diri, atau yang belum pasti: biarkan apa adanya.
 const TETAP = new Set(["Kampala International University", "Gümüşhane University", "University of Customs and Finance",
