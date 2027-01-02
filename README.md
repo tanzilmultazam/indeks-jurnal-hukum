@@ -10,6 +10,7 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 |---|---|
 | `config.json` | Semua ambang klasifikasi dan syarat dasar |
 | `data/kurasi.csv` | Keputusan manual yang mengalahkan hasil otomatis |
+| `data/koreksi_nama.csv` | Nama lengkap jurnal yang terpotong di OpenAlex, dengan dasarnya |
 | `data/koreksi_situs.csv` | Alamat situs jurnal yang dikoreksi manual |
 | `data/apjhi.csv` | Jurnal anggota APJHI, dari APJHI |
 | `data/scopus.csv` | Status Scopus (Source List November 2026) dan kuartil SJR 2025, dicocokkan menurut ISSN |

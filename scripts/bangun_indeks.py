@@ -169,6 +169,12 @@ def catatan_status(j, cfg, aktif):
     return c
 
 
+def baca_koreksi_nama():
+    """Nama lengkap jurnal yang terpotong di OpenAlex (data/koreksi_nama.csv)."""
+    with open(AKAR / "data/koreksi_nama.csv", encoding="utf-8", newline="") as f:
+        return {b["openalex_id"]: b["nama"] for b in csv.DictReader(f)}
+
+
 def baca_kurasi(berkas):
     if not berkas.exists():
         return {}
@@ -277,7 +283,7 @@ def main():
     hari = dt.datetime.now(dt.timezone.utc).date()
     sampai = hari.year - 1
     dari = sampai - cfg["jendela_tahun"] + 1
-    kurasi = baca_kurasi(AKAR / "data/kurasi.csv")
+    kurasi, nama_lengkap = baca_kurasi(AKAR / "data/kurasi.csv"), baca_koreksi_nama()
 
     jurnal, audit, topik = [], [], {}
     for s in {s["id"]: s for s in ambil_kandidat(cfg) + ambil_salah_negara(cfg)}.values():
@@ -291,6 +297,7 @@ def main():
                       "manual" if k else "otomatis", s["works_count"]])
         if kategori:
             j = ringkas(s, kategori, porsi)
+            j["nama"] = nama_lengkap.get(sid, j["nama"])
             if k:
                 j["kurasi"] = k
             jurnal.append(j)

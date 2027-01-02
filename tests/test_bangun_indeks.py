@@ -93,3 +93,8 @@ def test_metadata_menjadi_persen(monkeypatch):
     b.hitung_metadata(j, 2021, 2025)
     assert j[0]["n"] == 50 and j[0]["meta"]["orcid"] == 50 and j[0]["meta"]["doi"] == 100
     assert j[1]["n"] == 0 and j[1]["meta"] is None
+
+
+def test_nama_terpotong_dilengkapi():
+    from bangun_indeks import baca_koreksi_nama
+    assert baca_koreksi_nama()["S4210193838"] == "Padjadjaran Jurnal Ilmu Hukum (Journal of Law)"
