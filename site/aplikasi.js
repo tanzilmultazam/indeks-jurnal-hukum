@@ -802,10 +802,13 @@ function halDaftarPenulis(kel = "") {
 }
 
 // Lembaga penulis: scripts/lembaga_penulis.py. Jumlah seluruh penulisnya dari data itu; yang dirinci hanya penulis yang punya profil.
+const negaraLembaga = k => k ? namaNegara(k) : "";
+// Jenis lembaga; untuk lembaga luar negeri, nama negaranya.
+const keteranganLembaga = x => jenisDari(x) === "luar" ? negaraLembaga(x.negara) || JENIS_LEMBAGA().luar[0] : JENIS_LEMBAGA()[jenisDari(x)]?.[0] || "";
 let dataLembaga = null;
 const muatDataLembaga = () => dataLembaga ??= fetch("data/lembaga.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
-    const m = new Map(d.lembaga.map(([k, nama, jenis, kini, semua, artikel, negara]) => [nama, { k, nama, jenis, kini, semua, artikel, negara, orang: [], cari: lipat(nama) }]));
+    const m = new Map(d.lembaga.map(([k, nama, jenis, kini, semua, artikel, negara]) => [nama, { k, nama, jenis, kini, semua, artikel, negara, orang: [], cari: lipat(`${nama} ${jenis === "luar" ? negaraLembaga(negara) : ""}`) }]));
     return { jendela: d.jendela, total: d.penulis, nama: m, kode: new Map([...m.values()].map(x => [x.k, x])) };
   }).catch(e => { dataLembaga = null; throw e; });
 let orangLembaga = null;
@@ -841,7 +844,7 @@ function halDaftarLembaga() {
     isi.innerHTML = `<p class="kembali"><a href="#/penulis">${EN ? "Back to the author list" : "Kembali ke daftar penulis"}</a></p><h1>${judul}</h1>
   <p>${EN ? `Universities and other institutions whose authors wrote in indexed law journals in ${J}. This is a count, not a measure of quality. <a href="#/metode/lembaga">How it is counted</a>` : `Universitas dan lembaga lain yang penulisnya menulis di jurnal hukum terindeks pada ${J}. Ini hitungan jumlah, bukan ukuran mutu. <a href="#/metode/lembaga">Cara menghitungnya</a>`}</p>
   <form class="alat" id="alatLembaga">
-    <label class="cari">${EN ? "Search institutions" : "Cari lembaga"}<input type="search" name="q" value="${esc(f.q)}" placeholder="${EN ? "University name" : "Nama universitas"}" autocomplete="off"></label>
+    <label class="cari">${EN ? "Search institutions" : "Cari lembaga"}<input type="search" name="q" value="${esc(f.q)}" placeholder="${EN ? "University or country" : "Nama universitas atau negara"}" autocomplete="off"></label>
     <label>${EN ? "Type" : "Jenis"}<select name="jenis"></select></label>
     <label class="urutkan">${EN ? "Sort by" : "Urutkan"}<select name="urut">${Object.entries(URUT_LEMBAGA).map(([k, [t]]) => `<option value="${k}"${f.urut === k ? " selected" : ""}>${t}</option>`).join("")}</select></label>
   </form>
@@ -856,7 +859,7 @@ function halDaftarLembaga() {
       const awal = halaman(h.length, f.hal, n => { f.hal = n; gambar(); });
       document.getElementById("daftar").innerHTML = h.slice(awal, awal + PER).map(x => `<li><div class="blokBaris lembaga penulisLembaga"><b>${angka(x.kini)}</b><span>${EN ? `author${jamak(x.kini)}` : "penulis"}</span></div><div>
       <a class="nama" href="#/lembaga/${x.k}">${esc(x.nama)}</a>
-      <div class="fakta">${[jenisSemua[jenisDari(x)]?.[0], EN ? `<b>${angka(x.artikel)}</b> article${jamak(x.artikel)}` : `<b>${angka(x.artikel)}</b> artikel`].filter(Boolean).join(", ")}</div>
+      <div class="fakta">${[esc(keteranganLembaga(x)), EN ? `<b>${angka(x.artikel)}</b> article${jamak(x.artikel)}` : `<b>${angka(x.artikel)}</b> artikel`].filter(Boolean).join(", ")}</div>
       <div class="fakta">${EN ? `<b>${angka(x.orang.length)}</b> with a profile, <b>${angka(x.seribu)}</b> in the top ${angka(papan.penulis.bagi.length)}` : `<b>${angka(x.orang.length)}</b> punya profil, <b>${angka(x.seribu)}</b> di ${angka(papan.penulis.bagi.length)} teratas`}</div></div></li>`).join("") || `<li><p>${EN ? "No matching institutions. Change the keywords or the type." : "Tidak ada lembaga yang cocok. Ubah kata kunci atau jenisnya."}</p></li>`;
     };
     form.addEventListener("submit", e => { e.preventDefault(); document.activeElement.blur(); });
@@ -880,7 +883,7 @@ function halLembaga(k) {
     const jurnal = pn ? data.jurnal.filter(j => j.pn === pn).length : 0;
     const orang = [...x.orang].sort((a, b) => !a.no - !b.no || (a.no && b.no ? kelompokUrut(a.no) - kelompokUrut(b.no) || (kelompokUrut(a.no) ? 0 : a.no - b.no) : 0) || a.nama.localeCompare(b.nama, "id"));
     isi.innerHTML = `<p class="kembali"><a href="#/lembaga">${EN ? "Back to the institution list" : "Kembali ke daftar lembaga"}</a></p>
-  <div class="profil warnaPenulis"><div class="muka"><div class="isiMuka"><h1>${esc(x.nama)}</h1><p>${JENIS_LEMBAGA()[jenisDari(x)]?.[0] || ""}</p></div>
+  <div class="profil warnaPenulis"><div class="muka"><div class="isiMuka"><h1>${esc(x.nama)}</h1><p>${esc(keteranganLembaga(x))}</p></div>
   <a class="blokLex" href="#/metode/lembaga"><span class="hurufLex angkaBesar"><b>${angka(x.kini)}</b></span><span class="artiBlok">${EN ? `law author${jamak(x.kini)}<b>${J}</b>` : `penulis hukum<b>${J}</b>`}</span></a></div>
   ${ubinPokok([
       [angka(x.semua), EN ? "Authors, all years" : "Penulis, semua tahun", EN ? "in indexed journals" : "di jurnal terindeks"],
