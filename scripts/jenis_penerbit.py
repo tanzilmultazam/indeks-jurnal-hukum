@@ -23,9 +23,23 @@ Halu Oleo|Hasanuddin|Indonesia|Jambi|Jember|Jenderal Soedirman|Khairun|Lambung M
 Mataram|Mulawarman|Musamus|Musamus Merauke|Nusa Cendana|Padjadjaran|Palangka Raya|Papua|Pattimura|Pendidikan Ganesha|Pendidikan Indonesia
 Pertahanan|Pertahanan Republik Indonesia|Riau|Sam Ratulangi|Samudra|Sebelas Maret|Sembilanbelas November Kolaka|Siliwangi|Singaperbangsa
 Singaperbangsa Karawang|Sriwijaya|Sulawesi Barat|West Sulawesi|Sultan Ageng Tirtayasa|Sumatera Utara|North Sumatra|Syiah Kuala|Tadulako
-Tanjungpura|Terbuka|Teuku Umar|Tidar|Timor|Trunojoyo|Trunojoyo Madura|Udayana""".replace("\n", "|").split("|")}
+Tanjungpura|Terbuka|Teuku Umar|Tidar|Timor|Trunojoyo|Trunojoyo Madura|Udayana|Trunodjoyo Madura|IPB|Indonesia Open
+Islam Internasional Indonesia""".replace("\n", "|").split("|")}
 PTN_LAIN = {"ganesha university of education", "indonesia defense university", "maritime university of raja ali haji", "badan penerbit fhui",
-            "sunan kalijaga islamic university"}
+            "sunan kalijaga islamic university", "bandung institute of technology", "institut teknologi bandung", "institut teknologi sepuluh nopember",
+            "sumatera institute of technology", "institut teknologi sumatera", "indonesia university of education", "institut pertanian bogor",
+            "politeknik manufaktur bandung", "jakarta state polytechnic",
+            # kedinasan
+            "politeknik ilmu pemasyarakatan", "sekolah tinggi ilmu kepolisian", "akademi kepolisian", "politeknik agraria stpn", "politeknik stia lan jakarta",
+            "politeknik kesejahteraan sosial", "politeknik keuangan negara stan", "politeknik perkeretaapian indonesia",
+            "politeknik transportasi darat indonesia - sttd", "politeknik ketenagakerjaan", "politeknik penerbangan indonesia curug",
+            "sekolah tinggi ilmu pelayaran jakarta", 'sekolah tinggi multi media "mmtc" yogyakarta'}
+NEGARA_LAIN = {"national research and innovation agency", "badan riset dan inovasi nasional", "indonesian institute of sciences",
+               "lembaga ilmu pengetahuan indonesia", "komisi nasional hak asasi manusia", "badan pengawas pemilihan umum", "badan pusat statistik",
+               "komisi pemilihan umum republik indonesia", "pusat pelaporan dan analisis transaksi keuangan", "badan pengawas obat dan makanan",
+               "komisi pemberantasan korupsi", "research and development agency of east java province"}
+PTS_LAIN = {"lspr institute of communication and business", "perbanas institute", "institute of transportation and logistic trisakti",
+            "informatics and business institute darmajaya", "islamic institute of ddi sidnreng rappang", "stikom interstudi"}
 DOMAIN_PTN = re.compile(r"(^|\.)(uin[a-z-]*|iain(?!u)[a-z-]*|iahn[a-z-]*|stain-?(madina|dirundeng|majene)|radenintan|radenfatah|metrouniv|walisongo|ar-raniry|syekhnurjati"
                         r"|ui|ugm|unair|undip|unnes|unpad|ub|usk|unsrat|unhas|uns|unud|unila|unri|unja|unsri|usu|unand|unram|unej|unsoed|untan|ulm|unmul|untad|uho"
                         r"|unpatti|undana|uncen|unib|untirta|unsika|unesa|uny|um|unm|ung|unp|upi|undiksha|unimal|trunojoyo|utu|ut|ubt|borneo|upnvj|upnjatim|upnyk"
@@ -38,6 +52,12 @@ def dari_nama(nama):
     k = n.lower()
     if not n:
         return ""
+    if k in NEGARA_LAIN:
+        return "negara"
+    if k in PTS_LAIN:
+        return "pts"
+    if re.search(r"^institut seni indonesia\b|^politeknik (pelayaran|kesehatan kemenkes)\b|^poltekkes kemenkes\b", k):
+        return "ptn"
     if re.search(r"\b(kementerian|mahkamah|komisi yudisial|komisi pengawas|puslitbang|badan (strategi kebijakan|pembinaan|pemeriksa|riset)|dewan perwakilan|direktorat jenderal|^bank indonesia$"
                  r"|constitutional court|audit board|ministry of)\b", k):
         return "negara"
@@ -51,6 +71,8 @@ def dari_nama(nama):
     if inti:
         return "ptn" if inti.strip() in PTN else "pts"
     if re.search(r"^(institut|sekolah tinggi|stai|stis|stih|stmik|politeknik|ma'had aly)\b|\b(stih|insuri)\b|^uir press$|university", k):
+        return "pts"
+    if re.search(r"^(ikip|stkip|stikes|stie|stei|stia|akademi)\b", k):
         return "pts"
     if re.search(r"^(yayasan|asosiasi|perkumpulan|ikatan|komunitas|aspirasi masyarakat|masyarakat|majelis|lppi yayasan)\b|\bfoundation\b", k):
         return "nonpemerintah"

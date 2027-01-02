@@ -871,6 +871,9 @@ function halLembaga(k) {
   muatOrangLembaga().then(d => {
     if (nomor !== urutan) return;
     const x = d.kode.get(k);
+    // Alamat lama yang memakai nama Inggris diarahkan ke nama Indonesianya.
+    const lama = !x && Object.keys(LEMBAGA).find(n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === k), tuju = lama && d.nama.get(LEMBAGA[lama]);
+    if (tuju) { location.replace(`#/lembaga/${tuju.k}`); return; }
     if (!x) { isi.innerHTML = `<h1>${EN ? "Institution not found" : "Lembaga tidak ditemukan"}</h1><p>${EN ? "It is not in the current data, or its name has changed." : "Lembaga ini tidak ada dalam data saat ini, atau namanya sudah berubah."} <a href="#/lembaga">${EN ? "See all institutions" : "Lihat semua lembaga"}</a></p>`; return; }
     document.title = `${x.nama} | ${NAMA}`;
     const J = d.jendela.join("–"), top = papan.penulis.bagi.length, pn = Object.entries(data.penerbit || {}).find(([, n]) => n === x.nama)?.[0];

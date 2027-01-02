@@ -46,7 +46,30 @@ const LEMBAGA = {
   "Audit Board of Indonesia": "Badan Pemeriksa Keuangan Republik Indonesia",
   "University of Petroleum": "Universitas Proklamasi 45 Yogyakarta", // situs jurnalnya di up45.ac.id
   "Constitutional Court of the Republic of Indonesia": "Mahkamah Konstitusi Republik Indonesia",
-  "Faculty of Medicine Universitas Indonesia": "Fakultas Kedokteran Universitas Indonesia"
+  "Faculty of Medicine Universitas Indonesia": "Fakultas Kedokteran Universitas Indonesia",
+  "Bandung Institute of Technology": "Institut Teknologi Bandung",
+  "Sumatera Institute of Technology": "Institut Teknologi Sumatera",
+  "Indonesia University of Education": "Universitas Pendidikan Indonesia",
+  "IPB University": "Institut Pertanian Bogor",
+  "Indonesia Open University": "Universitas Terbuka",
+  "Universitas Trunodjoyo Madura": "Universitas Trunojoyo Madura",
+  "Manado State University": "Universitas Negeri Manado",
+  "Yogyakarta State University": "Universitas Negeri Yogyakarta",
+  "Jakarta State Polytechnic": "Politeknik Negeri Jakarta",
+  "Syarif Hidayatullah State Islamic University Jakarta": "Universitas Islam Negeri Syarif Hidayatullah Jakarta",
+  "Walisongo State Islamic University": "Universitas Islam Negeri Walisongo Semarang",
+  "UIN Sunan Ampel Surabaya": "Universitas Islam Negeri Sunan Ampel Surabaya",
+  "UIN Raden Mas Said Surakarta": "Universitas Islam Negeri Raden Mas Said Surakarta",
+  "UIN Syekh Wasil Kediri": "Universitas Islam Negeri Syekh Wasil Kediri",
+  "North Sumatra Islamic University": "Universitas Islam Sumatera Utara", // uisu.ac.id, bukan UINSU
+  "Muhammadiyah University Purwokerto": "Universitas Muhammadiyah Purwokerto",
+  "Atma Jaya University Yogyakarta": "Universitas Atma Jaya Yogyakarta",
+  "Artha Wacana Christian University": "Universitas Kristen Artha Wacana",
+  "Krida Wacana Christian University": "Universitas Kristen Krida Wacana",
+  "Petra Christian University": "Universitas Kristen Petra",
+  "De La Salle Catholic University": "Universitas Katolik De La Salle Manado",
+  "National Research and Innovation Agency": "Badan Riset dan Inovasi Nasional",
+  "Indonesian Institute of Sciences": "Lembaga Ilmu Pengetahuan Indonesia"
 };
 // Lembaga asing, nama diri, atau yang belum pasti: biarkan apa adanya.
 const TETAP = new Set(["Kampala International University", "Gümüşhane University", "University of Customs and Finance",

@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from jenis_penerbit import AKAR, baca_koreksi, dari_domain, tentukan  # noqa: E402
+from jenis_penerbit import AKAR, baca_koreksi, dari_domain, dari_nama, tentukan  # noqa: E402
 
 
 @pytest.mark.parametrize("nama,jenis", [
@@ -43,3 +43,13 @@ def test_berkas_koreksi_sah(tmp_path):
     b.write_text("kunci,jenis,alasan\nS1,kampus,x\n")
     with pytest.raises(ValueError):
         baca_koreksi(b)
+
+
+def test_kampus_negeri_bernama_inggris_dan_kedinasan():
+    for n in ("Bandung Institute of Technology", "IPB University", "Indonesia Open University", "Indonesia University of Education",
+              "Universitas Trunodjoyo Madura", "Institut Teknologi Sepuluh Nopember", "Politeknik Keuangan Negara STAN", "Universitas Islam Internasional Indonesia",
+              "Institut Seni Indonesia Denpasar", "Politeknik Pelayaran Surabaya", "Jakarta State Polytechnic"):
+        assert dari_nama(n) == "ptn", n
+    for n in ("North Sumatra Islamic University", "Universitas Islam Indonesia", "STKIP PGRI Trenggalek", "Perbanas Institute"):
+        assert dari_nama(n) == "pts", n
+    assert dari_nama("National Research and Innovation Agency") == "negara"
