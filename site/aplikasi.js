@@ -1,7 +1,7 @@
 "use strict";
 const REPO = "https://github.com/tanzilmultazam/indeks-jurnal-hukum";
 const INDIKATOR = [
-  ["doi", "DOI", (EN ? "The article has a DOI." : "Artikel memiliki DOI.")],
+  ["doi", (EN ? "Registered DOI" : "DOI terdaftar"), (EN ? "Articles whose DOI is recorded in OpenAlex. DOIs shown on the journal site but not registered, for example with Crossref, are not counted." : "Artikel yang DOI-nya tercatat di OpenAlex. DOI yang tampil di situs jurnal tetapi belum terdaftar, misalnya di Crossref, tidak dihitung.")],
   ["abstrak", (EN ? "Abstract" : "Abstrak"), (EN ? "The abstract is available to OpenAlex." : "Abstrak tersedia bagi OpenAlex.")],
   ["referensi", (EN ? "Reference list" : "Daftar referensi"), (EN ? "References are linked to other works in OpenAlex." : "Referensi terhubung ke karya lain di OpenAlex.")],
   ["orcid", "ORCID", (EN ? "At least one author has an ORCID in their OpenAlex profile." : "Sedikitnya satu penulis memiliki ORCID pada profil OpenAlex-nya.")],
