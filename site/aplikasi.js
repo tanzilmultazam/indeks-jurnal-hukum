@@ -648,6 +648,13 @@ function pasangPosisi(id) {
   }).catch(() => {}); // bagian tambahan
 }
 
+// Posisi di daftar selain sitasi berbagi, agar jelas mengapa penulis di luar peringkat utama tetap punya profil.
+function daftarLain(id) {
+  const J = papan.jendela.join("–"), x = [["baru", 2, EN ? `New authors since ${papan.jendela[0]}` : `Penulis baru sejak ${papan.jendela[0]}`], ["semua", 4, EN ? "Total citations, all years" : "Total sitasi, semua tahun"], ["jendela", 4, EN ? `Total citations, published ${J}` : `Total sitasi, terbitan ${J}`]]
+    .map(([k, kol, t]) => [t, nomorUrut(papan.penulis[k], kol).get(id)]).filter(y => y[1]);
+  return x.length ? `<section><h2>${EN ? "Rank in other lists" : "Peringkat di daftar lain"}</h2><ul class="daftarBidang">${x.map(([t, no]) => { const g = kelompokUrut(no); return `<li><a href="#/penulis">${t}</a><span>${g ? `${EN ? "group" : "kelompok"} ${rentangUrut(g)}` : `${EN ? "rank" : "peringkat"} ${angka(no)}`}</span></li>`; }).join("")}</ul></section>` : "";
+}
+
 function gambarPenulis(id, o, d) {
   document.title = `${o.nama} | ${NAMA}`;
   const J = papan.jendela.join("–"), [n, nilai, lo, hi, top] = d.nilai, cukup = n >= papan.penulis_cfg.min_artikel;
@@ -677,6 +684,7 @@ function gambarPenulis(id, o, d) {
   <p class="fakta ketTahun"><i></i>${J}${EN ? `, the scored period` : `, periode yang dinilai`}</p></section>
   <section>${EN ? `<h2>Journals published in</h2>` : `<h2>Jurnal tempat menulis</h2>`}
   <ul class="ukur">${d.jurnal.map(([jr, k]) => `<li><span>${tautJurnal(jr)}</span><b>${angka(k)}</b><span class="rel"><i style="width:${100 * k / d.jurnal[0][1]}%"></i></span>${EN ? `<span class="fakta">article${jamak(k)}</span></li>` : `<span class="fakta">artikel</span></li>`}`).join("")}</ul></section></div>
+  ${daftarLain(id)}
   <section id="posisiBidang" hidden></section>
   <section id="bidangTulisan" hidden></section>
   ${EN ? `<h2>Most cited articles</h2>` : `<h2>Artikel paling banyak disitasi</h2>`}
