@@ -65,10 +65,22 @@ def kelompok_jurnal(jurnal, maks=8000):
 
 
 NEGARA_LEMBAGA = {}  # nama lembaga di OpenAlex -> kode negara; terisi saat korpus diambil
+ID_LEMBAGA = collections.defaultdict(set)  # nama -> ID, untuk menemukan lembaga berbeda yang namanya sama
+
+
+def baca_nama_lembaga():
+    """Nama pengganti untuk lembaga yang namanya sama persis dengan lembaga lain (data/nama_lembaga.csv)."""
+    with open(AKAR / "data/nama_lembaga.csv", encoding="utf-8", newline="") as f:
+        return {b["openalex_id"]: b["nama"] for b in csv.DictReader(f)}
+
+
+def nama_lembaga(inst, ganti):
+    return ganti.get(pendek(inst.get("id") or ""), inst.get("display_name"))
 
 
 def ambil_korpus(jurnal):
     kolom = "id,display_name,publication_year,cited_by_count,authorships,referenced_works,primary_location"
+    ganti = baca_nama_lembaga()
 
     def satu(ids):
         keluar = []
@@ -79,10 +91,12 @@ def ambil_korpus(jurnal):
                 if (a.get("author") or {}).get("id"):
                     inst = a.get("institutions") or []
                     if inst:
-                        NEGARA_LEMBAGA[inst[0]["display_name"]] = inst[0].get("country_code")
+                        n = nama_lembaga(inst[0], ganti)
+                        NEGARA_LEMBAGA[n] = inst[0].get("country_code")
+                        ID_LEMBAGA[n].add(pendek(inst[0].get("id") or ""))
                     penulis[pendek(a["author"]["id"])] = (
                         a["author"].get("display_name"), a["author"].get("orcid"),
-                        inst[0]["display_name"] if inst else None)
+                        nama_lembaga(inst[0], ganti) if inst else None)
             keluar.append({"id": pendek(w["id"]), "tahun": w.get("publication_year") or 0,
                            "sitasi": w["cited_by_count"],
                            "jurnal": pendek(w["primary_location"]["source"]["id"]),

@@ -12,3 +12,10 @@ def test_hitung_memakai_afiliasi_tersering():
     h = hitung(k, [2021, 2025], {"U1": "Satu", "U2": "Dua"})
     assert jumlah_penulis(k, [2021, 2025]) == [3, 4]
     assert h == {"Satu": [1, 1, 2], "Dua": [1, 2, 1]}
+
+
+def test_lembaga_bernama_sama_dipisahkan():
+    from bangun_peringkat import baca_nama_lembaga, nama_lembaga
+    g = baca_nama_lembaga()
+    assert nama_lembaga({"id": "https://openalex.org/I4210125886", "display_name": "Al-Azhar University"}, g) == "Universitas Al-Azhar Medan"
+    assert nama_lembaga({"id": "https://openalex.org/I184834183", "display_name": "Al-Azhar University"}, g) == "Al-Azhar University"

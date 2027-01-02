@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR, KuotaHabis, ambil  # noqa: E402
-from bangun_peringkat import kelompok_jurnal, pendek, semua_karya  # noqa: E402
+from bangun_peringkat import baca_nama_lembaga, kelompok_jurnal, nama_lembaga, pendek, semua_karya  # noqa: E402
 from edisi import hitung_edisi, peta_provinsi, provinsi_penerbit  # noqa: E402
 from kelompok_penerbit import PADANAN, domain, nama_indonesia  # noqa: E402
 
@@ -136,10 +136,11 @@ def hitung_negara(karya):
 def hitung_lembaga(karya):
     """Per jurnal: [penulis yang lembaganya dikenali, semua penulis, {lembaga: penulis}]; dua lembaga dihitung di keduanya."""
     h = defaultdict(lambda: [0, 0, Counter()])
+    ganti = baca_nama_lembaga()
     for w in karya:
         x = h[pendek(w["primary_location"]["source"]["id"])]
         for a in w.get("authorships") or []:
-            n = {i["display_name"] for i in a.get("institutions") or [] if i.get("display_name")}
+            n = {nama_lembaga(i, ganti) for i in a.get("institutions") or [] if i.get("display_name")}
             x[0] += bool(n)
             x[1] += 1
             x[2].update(n)

@@ -6,12 +6,13 @@ Ditulis bersama daftar per bidang (scripts/peringkat_bidang.py). Dijalankan send
 """
 import collections
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR  # noqa: E402
-from bangun_peringkat import NEGARA_LEMBAGA, ambil_korpus, periksa_kuota, rapikan_penulis  # noqa: E402
+from bangun_peringkat import ID_LEMBAGA, NEGARA_LEMBAGA, ambil_korpus, periksa_kuota, rapikan_penulis  # noqa: E402
 from jenis_penerbit import baca_koreksi, tentukan  # noqa: E402
 from kelompok_penerbit import nama_indonesia  # noqa: E402
 from susun_penerbit import kode  # noqa: E402
@@ -56,8 +57,26 @@ def berprofil(peta_nama):
     return set(peta_nama(semua).values())
 
 
+POLA_TERJEMAH = re.compile(r" University$|^(State |Islamic )?University of |^Muhammadiyah University of ")
+
+
+def tulis_asing(negara):
+    """Nama kampus luar negeri, agar site/lembaga.js tidak menerjemahkannya. Nama lama dipertahankan."""
+    berkas = AKAR / "site/lembaga_asing.js"
+    lama = set(json.loads(re.search(r"\[.*\]", berkas.read_text(encoding="utf-8"), re.S)[0])) if berkas.exists() else set()
+    asing = {n for n, k in negara.items() if n and k and k != "ID" and POLA_TERJEMAH.search(n)}
+    lokal = {n for n, k in negara.items() if k == "ID"}
+    daftar = json.dumps(sorted((lama | asing) - lokal), ensure_ascii=False, separators=(",", ":"))
+    berkas.write_text(f'"use strict";\n// Ditulis otomatis oleh scripts/lembaga_penulis.py.\nconst LEMBAGA_ASING = new Set({daftar});\n'
+                      "if (typeof module !== \"undefined\") module.exports = { LEMBAGA_ASING };\n", encoding="utf-8")
+
+
 def tulis(korpus, jendela, negara):
     """`korpus` harus sudah dirapikan (profil ganda digabung)."""
+    tulis_asing(negara)
+    kembar = {n: sorted(i) for n, i in ID_LEMBAGA.items() if len(i) > 1}
+    if kembar:
+        print(f"::warning::Lembaga berbeda bernama sama, periksa untuk data/nama_lembaga.csv: {kembar}")
     def ke_indonesia(s):
         return nama_indonesia(sorted(s))
     peta = ke_indonesia({i for w in korpus.values() for _, _, i in w["penulis"].values() if i})

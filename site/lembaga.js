@@ -75,8 +75,11 @@ const LEMBAGA = {
 const TETAP = new Set(["Kampala International University", "Gümüşhane University", "University of Customs and Finance",
   "Airlangga University Press", "Muhammadiyah University Press", "President University"]);
 
+// Kampus luar negeri memakai nama aslinya (site/lembaga_asing.js).
+const ASING = typeof LEMBAGA_ASING !== "undefined" ? LEMBAGA_ASING : typeof require === "function" ? require("./lembaga_asing.js").LEMBAGA_ASING : new Set();
+
 function lembaga(nama) {
-  if (!nama || TETAP.has(nama)) return nama;
+  if (!nama || TETAP.has(nama) || ASING.has(nama)) return nama;
   if (LEMBAGA[nama]) return LEMBAGA[nama];
   let m;
   if ((m = nama.match(/^Muhammadiyah University of (.+)$/))) return `Universitas Muhammadiyah ${m[1]}`;
