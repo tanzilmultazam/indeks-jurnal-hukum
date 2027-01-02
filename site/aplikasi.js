@@ -294,7 +294,25 @@ function gambarDaftar() {
   document.getElementById("hapus").hidden = !(saring.q || saring.lex || saring.doaj || saring.jenis || saring.scopus || saring.apjhi || saring.sinta || saring.volume || saring.cabang || saring.status !== "terindeks");
   const awal = halaman(h.length, saring.hal, n => { saring.hal = n; gambarDaftar(); });
   document.getElementById("daftar").innerHTML = h.slice(awal, awal + PER).map(barisJurnal).join("") || `<li><p>${EN ? `No matching journals. Use fewer keywords or clear the filters.` : `Tidak ada jurnal yang cocok. Kurangi kata kunci atau hapus filter.`}</p></li>`;
+  const luar = luarIndeks();
+  if (luar.length && saring.hal === 1) {
+    const el = document.getElementById("daftar"), isiLuar = `<li class="luarIndeks"><div><p>${EN ? `<b>Found, but not in the index:</b>` : `<b>Ditemukan, tetapi tidak terindeks:</b>`}</p>${luar.map(j => `<p><a class="nama" href="#/jurnal/${j.id}">${esc(j.nama)}</a><span class="fakta">${esc(alasanLuar(j))}</span></p>`).join("")}</div></li>`;
+    if (h.length) el.insertAdjacentHTML("beforeend", isiLuar); else el.innerHTML = isiLuar;
+  }
 }
+
+// Jurnal yang cocok dengan pencarian tetapi tidak terindeks, agar pencarinya tahu alasannya. Lebih dari lima berarti kata kuncinya terlalu umum.
+function luarIndeks() {
+  const q = lipat(saring.q).trim(), kata = q.split(/\s+/).filter(Boolean);
+  if (q.length < 3 || saring.status !== "terindeks") return [];
+  const x = data.jurnal.filter(j => !j.terindeks && kata.every(k => j._cari.includes(k)));
+  return x.length > 5 ? [] : x;
+}
+// Singkatan dari huruf awal nama, misalnya IJLER.
+const singkatan = n => { const x = n.split(/[:(]/)[0].split(/[^\p{L}]+/u).filter(k => k && !/^(of|and|the|for|on|in|dan|di|untuk)$/i.test(k)); return x.length > 2 ? x.map(k => k[0]).join("") : ""; };
+const alasanLuar = j => j.kurasi && !j.terindeks && j.kategori === "terkait" ? catatan(j.kurasi.alasan)
+  : j.kategori === "terkait" ? (EN ? `Law is not its main field: ${Math.round(j.porsi * 100)}% of its topics are on law` : `Hukum bukan bidang utamanya: porsi topik hukumnya ${Math.round(j.porsi * 100)}%`)
+  : j.catatan.map(catatan).join("; ") || (EN ? "Does not yet meet the basic requirements" : "Belum memenuhi syarat dasar");
 
 // Tab kelas Lex di atas daftar, dengan jumlah jurnal menurut pencarian dan filter yang aktif.
 function gambarTab(calon) {
@@ -1270,7 +1288,7 @@ Promise.all([
   }
   document.getElementById("navPenulis").hidden = !papan;
   document.getElementById("navPeta").hidden = !afil?.provinsi;
-  d.jurnal.forEach(j => { j._cari = lipat([j.nama, j.penerbit, lembaga(j.penerbit), d.penerbit?.[j.pn], ...j.issn].join(" ")); });
+  d.jurnal.forEach(j => { j._cari = lipat([j.nama, singkatan(j.nama), j.penerbit, lembaga(j.penerbit), d.penerbit?.[j.pn], ...j.issn].join(" ")); });
   peta = new Map(d.jurnal.map(j => [j.id, j]));
   document.getElementById("tanggal").textContent = `${EN ? `Updated ${tgl(d.diperbarui)}.` : `Diperbarui ${tgl(d.diperbarui)}.`}`;
   addEventListener("hashchange", rute);
