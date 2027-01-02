@@ -560,7 +560,7 @@ def identitas(korpus, ids):
 def lapor_kelompok(korpus, jendela, islam):
     """Sitasi per artikel jurnal hukum Islam dan jurnal lain (ditampilkan di halaman Metode), beserta diagnostiknya."""
     n, ruj, arus = collections.Counter(), collections.Counter(), collections.Counter()
-    kena, luar = collections.Counter(), collections.Counter()
+    kena = collections.Counter()
     bersih = bersih_per_karya(korpus)
     for i, w in korpus.items():
         if not jendela[0] <= w["tahun"] <= jendela[1]:

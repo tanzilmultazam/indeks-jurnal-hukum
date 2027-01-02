@@ -116,6 +116,17 @@ def tentukan(nama, situs=None, koreksi=None, sid=None):
     return dari_nama(nama) or dari_domain(situs) or dari_petunjuk(nama, situs)
 
 
+def baca_asing():
+    """Lembaga luar negeri menurut data lembaga penulis terakhir (site/data/lembaga.json)."""
+    berkas = AKAR / "site/data/lembaga.json"
+    return {x[1] for x in json.loads(berkas.read_text(encoding="utf-8"))["lembaga"] if x[2] == "luar"} if berkas.exists() else set()
+
+
+def jenis_afiliasi(nama, koreksi, asing):
+    """Jenis afiliasi penulis: sama dengan jenis penerbit, ditambah "luar" untuk lembaga luar negeri."""
+    return "luar" if nama in asing else tentukan(nama, koreksi=koreksi)
+
+
 def baca_koreksi(berkas):
     """Kunci berupa ID jurnal OpenAlex atau nama lembaga persis seperti di OpenAlex. Jenis kosong berarti sengaja tidak dikelompokkan."""
     with berkas.open(encoding="utf-8", newline="") as f:
@@ -140,8 +151,9 @@ def main():
         j["jenis"] = tentukan(j["penerbit"], j["situs"], koreksi, j["id"])
     tulis(berkas, d)
     peringkat = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    asing = baca_asing()
     for o in peringkat.get("orang", {}).values():
-        o["jenis"] = tentukan(o["afiliasi"], koreksi=koreksi)
+        o["jenis"] = jenis_afiliasi(o["afiliasi"], koreksi, asing)
     if peringkat:
         tulis(p, peringkat)
     tulis_csv_jurnal(d, peringkat)

@@ -53,3 +53,9 @@ def test_kampus_negeri_bernama_inggris_dan_kedinasan():
     for n in ("North Sumatra Islamic University", "Universitas Islam Indonesia", "STKIP PGRI Trenggalek", "Perbanas Institute"):
         assert dari_nama(n) == "pts", n
     assert dari_nama("National Research and Innovation Agency") == "negara"
+
+
+def test_afiliasi_luar_negeri_terpisah():
+    from jenis_penerbit import jenis_afiliasi
+    asing = {"Gümüşhane University", "Universiti Teknologi MARA"}
+    assert [jenis_afiliasi(n, {}, asing) for n in ("Gümüşhane University", "Airlangga University", None)] == ["luar", "ptn", ""]

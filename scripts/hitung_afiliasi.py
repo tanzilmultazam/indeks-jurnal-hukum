@@ -16,9 +16,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR, KuotaHabis, ambil  # noqa: E402
-from bangun_peringkat import baca_nama_lembaga, kelompok_jurnal, nama_lembaga, pendek, semua_karya  # noqa: E402
+from bangun_peringkat import NEGARA_LEMBAGA, baca_nama_lembaga, kelompok_jurnal, nama_lembaga, pendek, semua_karya  # noqa: E402
 from edisi import hitung_edisi, peta_provinsi, provinsi_penerbit  # noqa: E402
 from kelompok_penerbit import PADANAN, domain, nama_indonesia  # noqa: E402
+from lembaga_penulis import tulis_asing  # noqa: E402
 
 LUARAN = AKAR / "site/data/afiliasi.json"
 LUARAN_LEMBAGA = AKAR / "site/data/afiliasi_penulis.json"  # dimuat hanya di profil jurnal
@@ -141,6 +142,7 @@ def hitung_lembaga(karya):
         x = h[pendek(w["primary_location"]["source"]["id"])]
         for a in w.get("authorships") or []:
             n = {nama_lembaga(i, ganti) for i in a.get("institutions") or [] if i.get("display_name")}
+            NEGARA_LEMBAGA.update({i["display_name"]: i.get("country_code") for i in a.get("institutions") or [] if i.get("display_name") in n})
             x[0] += bool(n)
             x[1] += 1
             x[2].update(n)
@@ -206,6 +208,7 @@ def main():
         print("CONTOH2 " + json.dumps(ringkas_lembaga(asal), ensure_ascii=False, separators=(",", ":")))
         print("Tanpa provinsi", sum(p is None for p in provinsi.values()), Counter((x.get("geo") or {}).get("region") for x in lembaga if not provinsi[pendek(x["id"])]).most_common(20))
         return
+    tulis_asing(NEGARA_LEMBAGA)
     kosong = [j["nama"] for j in semua if j["id"] in edisi and edisi[j["id"]]["p"] < 0]
     print(f"::notice::Edisi: {sum(len(x['e']) for x in edisi.values())} edisi dari {len(edisi)} jurnal; provinsi penerbit kosong {len(kosong)}")
     print("Provinsi penerbit kosong:\n" + "\n".join(kosong))

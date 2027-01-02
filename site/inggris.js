@@ -55,7 +55,7 @@ function catatan(t) {
 const BULAN_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const JUDUL_METODE_EN = { masuk: "How journals enter the index", periode: "Period behind each figure", metadata: "Metadata completeness", lex: "Scores and Lex classes", cabang: "Score within the same branch of law", asal: "Citation sources", penulis: "Author ranking", lembaga: "Authors by institution", bidang: "Authors' fields of writing", sinta: "SINTA rank", scopus: "Scopus and APJHI membership", volume: "Publication volume", sendiri: "Authors from the journal's own publisher", edisi: "Author diversity by issue", afiliasi: "Author affiliations", negara: "Author countries", penerbit: "Publisher pages", peta: "Map", kelompok: "Publisher types", batas: "Data limitations", badge: "Badge for journal websites", koreksi: "Corrections and updates" };
 
-function metodeInggris(bagian, h2, kurasi) {
+function metodeInggris(bagian, h2, kurasi, keluar) {
   const a = data.ambang, p = x => `${Math.round(x * 100)}%`, J = data.jendela.join("–");
   return `<h1>Methods</h1>
   <p>NusaLex measures the citation impact and metadata completeness of Indonesian law journals using open data from OpenAlex. The results are neither accreditation nor a judgement of quality.</p>
@@ -69,6 +69,7 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>Proceedings are not included.</li></ul>
   <p>OpenAlex places part of Islamic law outside the Law subfield. Topics on marriage, muamalah (Islamic commercial law), and Islamic studies are therefore counted when the journal's name clearly refers to Islamic law.</p>
   ${kurasi.length ? `<p>${angka(kurasi.length)} journals were added by manual curation although their share of law topics is below the threshold: ${kurasi.map(j => tautJurnal(j.id)).join(", ")}. The reason is given in each profile.</p>` : ""}
+  ${keluar.length ? `<p>${angka(keluar.length)} journals were removed by manual curation, because the titles of their latest articles show that law is not their main field: ${keluar.map(j => tautJurnal(j.id)).join(", ")}. Their profiles can still be found by searching.</p>` : ""}
   <h3>Basic requirements</h3>
   <ul><li>A recorded ISSN.</li><li>Works recorded this year or last year.${a.bulan_tenggang ? ` From January to ${BULAN_EN[a.bulan_tenggang - 1]}, works from two years ago are still accepted, because OpenAlex is often late in recording new publications.` : ""}</li>
   <li>At least ${a.min_artikel_jendela} articles in ${J}.</li><li>Not flagged by OpenAlex as a suspected hijacked journal.</li></ul>
@@ -129,7 +130,7 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>A citation counts as a self-citation if the citing work was written by any author of the article, including co-authors.</li>
   <li>Self-citations are checked only for articles by authors competing for the top of the list. The baseline average, and the share of articles in the top 10% in the author list, therefore still include self-citations.</li>
   <li>The 95% interval shows how much the score depends on a handful of articles. A wide interval means the score can easily change.</li>
-  <li>Total citations are available as a second option. That measure is not adjusted for year or number of authors, so it favours those who have long been active or often write with others.</li>
+  <li>Total citations are also available, for all years or only for articles published in ${papan.jendela.join("–")}. That measure is not adjusted for year or number of authors, so it favours those who have long been active or often write with others.</li>
   <li>The list contains the top ${angka(papan.penulis.bagi.length)} authors for each measure, and ${angka(papan.penulis.baru.length)} for new authors. Choosing an affiliation type only filters that list.</li>
   <li>Exact ranks are given only down to ${BATAS_KELOMPOK[0]}. Below that, authors are shown in groups (${rentangUrut(1)} and ${rentangUrut(2)}) in alphabetical order, because the differences in score are too small compared with their intervals. Groups follow the overall ranking, also when the list is filtered.</li>
   <li>The h-index in the profile is calculated from articles in indexed journals only, without self-citations. It may be lower than in Google Scholar or Scopus.</li>
@@ -149,7 +150,7 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>An article counts once for each institution whose authors took part, so the total over all institutions exceeds the number of articles.</li>
   <li>Only institutions with at least five authors, or with an author who has a profile, are included. The order shows numbers, not quality, and institutions are not given a class.</li></ul>
   ${h2("bidang")}
-  <p>This section is a trial. Its accuracy is due to be checked by two law lecturers on 200 random titles, and the results may change what is shown.</p>
+  <p>This section is a trial. Its accuracy is due to be checked by law lecturers on 200 random titles, and the results may change what is shown.</p>
   <ul><li>Fields are read from keywords in titles, in Indonesian and English, for 20 fields of law. OpenAlex topics are not used because most Indonesian law works fall into a few topics that are too general.</li>
   <li>It counts the author's articles in all journals and all years, if they appeared in an indexed journal or have a law topic in OpenAlex. Identical titles are counted once.</li>
   <li>Titles that touch several fields are divided equally. Titles without a keyword are not counted, and the profile states how many were read.</li>
@@ -229,11 +230,12 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>OpenAlex does not provide this grouping. The index determines it from the publisher name, then from the website domain (.go.id, .ac.id, .or.id, .co.id), with manual corrections.</li>
   <li>Scores and Lex classes do not change. Each group only filters the same ranking, so figures remain comparable between groups.</li>
   <li>The legal status of non-governmental institutions and private publishers is not checked against deeds or company records.</li>
-  <li>Authors are grouped by the affiliation in their OpenAlex profile, which can lag behind when an author moves.</li></ul>
+  <li>Authors are grouped by the affiliation in their OpenAlex profile, which can lag behind when an author moves. Authors at foreign institutions are in the "Outside Indonesia" group.</li></ul>
   ${h2("batas")}
   <ul><li>Journals not yet in OpenAlex do not appear here. Journals with the wrong country in OpenAlex may be missed if they are not SINTA-accredited and their name does not contain the word "hukum".</li>
   <li>Empty metadata can mean that the journal has not sent it to Crossref, or that OpenAlex has not processed it.</li>
   <li>Journal website addresses use a manual correction where there is one, then DOAJ if the journal is listed there. Otherwise they come from links in its latest articles, then from OpenAlex, which sometimes still has an old address.</li>
+  <li>Journal names come from OpenAlex. Names cut short there are completed manually.</li>
   <li>Publisher names come from OpenAlex. If missing or clearly wrong, the name is taken from the journal's website, then from Crossref.</li>
   <li>Citation counts follow OpenAlex's coverage and differ from Scopus or Google Scholar.</li></ul>
   ${h2("badge")}

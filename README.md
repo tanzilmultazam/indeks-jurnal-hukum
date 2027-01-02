@@ -36,12 +36,15 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `scripts/jenis_penerbit.py` | Mengelompokkan penerbit dan afiliasi penulis dari nama, domain situs, dan koreksi manual |
 | `scripts/susun_penerbit.py` | Menyatukan jurnal per penerbit untuk halaman penerbit dan uji sitasi penerbit yang sama |
 | `scripts/hitung_afiliasi.py`, `scripts/edisi.py` | Penulis internal, afiliasi, negara, dan keberagaman penulis per edisi |
+| `scripts/peringkat_bidang.py`, `scripts/bidang_penulis.py` | Penulis per bidang hukum dan bidang tulisan tiap penulis, dari `data/kamus_bidang.json` |
+| `scripts/lembaga_penulis.py` | Penulis per universitas dan lembaga, serta daftar lembaga luar negeri (`site/lembaga_asing.js`) |
+| `scripts/arsip_penulis.py` | Arsip profil penulis yang keluar dari semua daftar |
 | `scripts/pasang_sinta.py`, `scripts/pasang_apjhi.py` | Memasang peringkat SINTA, status Scopus, dan keanggotaan APJHI |
 | `site/` | Situs statis; data di `site/data/jurnal.json` dan `jurnal.csv` |
 
 ## Pembaruan
 
-Alur kerja **Perbarui indeks** berjalan tanggal 3 setiap bulan, dan setiap kali `config.json`, `data/kurasi.csv`, atau `scripts/bangun_indeks.py` berubah. Alur lain memperbarui bagiannya sendiri. Cara hitung yang berlaku dijelaskan di halaman Metode situs; bila kode diubah, halaman itu ikut diubah.
+Alur kerja **Perbarui indeks** berjalan tanggal 3 setiap bulan, dan setiap kali `config.json`, `data/kurasi.csv`, atau `scripts/bangun_indeks.py` berubah. **Susun penulis per bidang** berjalan pada hari yang sama pukul 11.17 WIB, setelah kuota harian OpenAlex terisi lagi. Alur lain memperbarui bagiannya sendiri. Cara hitung yang berlaku dijelaskan di halaman Metode situs; bila kode diubah, halaman itu ikut diubah.
 
 Peringkat sitasi memerlukan kunci API OpenAlex. Daftar jurnal dapat dibangun tanpa kunci, tetapi kuotanya kecil dan dapat habis dipakai bersama. Buat kunci gratis di <https://openalex.org/settings/api>, lalu simpan di *Settings > Secrets and variables > Actions* dengan nama `OPENALEX_API_KEY`. Jangan menaruh kunci di berkas mana pun.
 

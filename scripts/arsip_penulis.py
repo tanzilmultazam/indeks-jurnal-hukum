@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR  # noqa: E402
-from jenis_penerbit import baca_koreksi, tentukan  # noqa: E402
+from jenis_penerbit import baca_asing, baca_koreksi, jenis_afiliasi  # noqa: E402
 
 DATA = "site/data"
 UKURAN = {"bagi": 2, "baru": 2, "semua": 4, "jendela": 4}  # kolom nilai tiap daftar umum
@@ -101,7 +101,8 @@ def main():
             tulis(k, pecah[k])
         else:
             (folder / f"{k}.json").unlink(missing_ok=True)
-    tulis("nama", [[a, x["o"]["nama"], x["o"].get("afiliasi"), tentukan(x["o"].get("afiliasi"), koreksi=koreksi), x["keluar"]]
+    asing = baca_asing()
+    tulis("nama", [[a, x["o"]["nama"], x["o"].get("afiliasi"), jenis_afiliasi(x["o"].get("afiliasi"), koreksi, asing), x["keluar"]]
                    for a, x in sorted(hasil.items())])
     print(f"::notice::Arsip penulis: {len(hasil)} profil, {len(hasil.keys() - arsip.keys())} baru, {len(arsip.keys() - hasil.keys())} kembali atau dihapus")
 
