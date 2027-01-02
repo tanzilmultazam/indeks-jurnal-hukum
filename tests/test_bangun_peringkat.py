@@ -184,3 +184,10 @@ def test_nama_umum_saja_tidak_cukup():
     assert p.nama_cocok("Mochammad Tanzil Contoh", "M. Tanzil C.")
     assert not p.nama_cocok("Muhammad Rizki", "Muhammad Fajar")
     assert p.nama_cocok("Siti Dewi", "Dewi Siti")
+
+
+def test_gabung_manual():
+    k = {i: {"penulis": {a: ("X", None, None)}, "pertama": a} for i, a in (("W1", "A1"), ("W2", "A2"), ("W3", "A3"), ("W4", "A9"))}
+    gabung, kasus = {"A3": "A2"}, []
+    p.tambah_gabung_manual(k, gabung, kasus, [{"profil_lain": "A2", "profil_utama": "A1", "nama": "X"}, {"profil_lain": "A7", "profil_utama": "A1", "nama": "X"}])
+    assert gabung == {"A3": "A1", "A2": "A1"} and len(kasus) == 1

@@ -149,6 +149,19 @@ def cari_profil_ganda(korpus):
     return gabung, kasus
 
 
+def tambah_gabung_manual(korpus, gabung, kasus, manual):
+    """Profil tanpa ORCID yang penggabungannya sudah diperiksa orang (data/gabung_penulis.csv: profil_lain, profil_utama, nama, dasar)."""
+    jumlah = collections.Counter(a for w in korpus.values() for a in w["penulis"])
+    for m in manual:
+        lain, utama = m["profil_lain"], gabung.get(m["profil_utama"], m["profil_utama"])
+        if not jumlah[lain] or not jumlah[utama] or lain in gabung or lain == utama:
+            continue
+        for a in [a for a, u in gabung.items() if u == lain]:
+            gabung[a] = utama
+        gabung[lain] = utama
+        kasus.append(["", utama, m["nama"], jumlah[utama], lain, m["nama"], jumlah[lain], "digabung manual"])
+
+
 def gabungkan_profil(korpus, gabung):
     """Ganti ID profil lain dengan ID utamanya di semua artikel. Jumlah penulis artikel tidak berubah."""
     nama_utama = {}
@@ -508,9 +521,11 @@ def main():
         raise RuntimeError("Korpus tidak lengkap; peringkat lama dipertahankan.")
 
     gabung, kasus = cari_profil_ganda(korpus)
+    with open(AKAR / "data/gabung_penulis.csv", encoding="utf-8", newline="") as berkas_gabung:
+        tambah_gabung_manual(korpus, gabung, kasus, list(csv.DictReader(berkas_gabung)))
     gabungkan_profil(korpus, gabung)
     simpan_profil_ganda(kasus)
-    print(f"::notice::Profil ganda menurut ORCID: {len(gabung)} digabung, {len(kasus) - len(gabung)} tidak digabung")
+    print(f"::notice::Profil ganda: {len(gabung)} digabung, {len(kasus) - len(gabung)} tidak digabung")
     orcid_utama = {k[0]: k[1] for k in kasus if k[7] == "digabung"}
 
     semua_cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))
