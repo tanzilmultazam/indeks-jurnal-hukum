@@ -64,6 +64,9 @@ def kelompok_jurnal(jurnal, maks=8000):
         yield isi
 
 
+NEGARA_LEMBAGA = {}  # nama lembaga di OpenAlex -> kode negara; terisi saat korpus diambil
+
+
 def ambil_korpus(jurnal):
     kolom = "id,display_name,publication_year,cited_by_count,authorships,referenced_works,primary_location"
 
@@ -75,6 +78,8 @@ def ambil_korpus(jurnal):
             for a in daftar:
                 if (a.get("author") or {}).get("id"):
                     inst = a.get("institutions") or []
+                    if inst:
+                        NEGARA_LEMBAGA[inst[0]["display_name"]] = inst[0].get("country_code")
                     penulis[pendek(a["author"]["id"])] = (
                         a["author"].get("display_name"), a["author"].get("orcid"),
                         inst[0]["display_name"] if inst else None)

@@ -23,6 +23,8 @@ from bangun_peringkat import (ambil_korpus, karya_penulis, nilai_bagi, periksa_k
                               rata_tahun, rentang_jumlah, sendiri_karya, susun_profil)
 from bidang_penulis import bidang, muat_kamus  # noqa: E402
 from jenis_penerbit import baca_koreksi, tentukan  # noqa: E402
+import bangun_peringkat  # noqa: E402
+import lembaga_penulis  # noqa: E402
 
 MAKS, MIN_ARTIKEL, MIN_PORSI = 500, 3, 25
 
@@ -156,6 +158,7 @@ def main():
     for n in range(100):  # berkas kosong tetap ditulis, agar data lama tidak tertinggal
         (laman / f"{n:02d}.json").write_text(json.dumps(pecah.get(f"{n:02d}", {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (laman / "nama.json").write_text(json.dumps(daftar_nama(orang, rinci, posisi, baca_koreksi(AKAR / "data/jenis_penerbit.csv")), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    lembaga_penulis.tulis(korpus, d["jendela"], bangun_peringkat.NEGARA_LEMBAGA)
     print(f"::notice::Penulis per bidang: {[len(h) for h in hasil.values()]}, {len(posisi)} penulis, {len(baru)} laman baru, {len(sendiri)} artikel diperiksa")
 
 
