@@ -103,6 +103,19 @@ def nama_cocok(x, y):
     return bool((x - NAMA_UMUM) & (y - NAMA_UMUM)) or (bool(x) and x == y)
 
 
+def muat_bukan_karya():
+    """Pasangan (profil, karya) yang keliru ditempelkan OpenAlex dan sudah diperiksa (data/bukan_karya.csv)."""
+    with open(AKAR / "data/bukan_karya.csv", encoding="utf-8", newline="") as f:
+        return {(b["profil"], b["karya"]) for b in csv.DictReader(f)}
+
+
+def lepas_bukan_karya(korpus, bukan):
+    """Lepas penulis dari artikel yang bukan karyanya. Jumlah penulis artikel tidak berubah."""
+    for a, i in bukan:
+        if i in korpus and korpus[i]["penulis"].pop(a, None) and korpus[i]["pertama"] == a:
+            korpus[i]["pertama"] = None
+
+
 def kata_nama(nama):
     """Kata di nama, tanpa gelar, inisial, dan tanda baca."""
     polos = unicodedata.normalize("NFKD", nama or "").encode("ascii", "ignore").decode().lower()
@@ -521,6 +534,7 @@ def main():
     if len(korpus) < 0.7 * harap:
         raise RuntimeError("Korpus tidak lengkap; peringkat lama dipertahankan.")
 
+    lepas_bukan_karya(korpus, muat_bukan_karya())
     gabung, kasus = cari_profil_ganda(korpus)
     with open(AKAR / "data/gabung_penulis.csv", encoding="utf-8", newline="") as berkas_gabung:
         tambah_gabung_manual(korpus, gabung, kasus, list(csv.DictReader(berkas_gabung)))

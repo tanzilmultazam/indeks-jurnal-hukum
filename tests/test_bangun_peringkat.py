@@ -191,3 +191,10 @@ def test_gabung_manual():
     gabung, kasus = {"A3": "A2"}, []
     p.tambah_gabung_manual(k, gabung, kasus, [{"profil_lain": "A2", "profil_utama": "A1", "nama": "X"}, {"profil_lain": "A7", "profil_utama": "A1", "nama": "X"}, {"profil_lain": "A9", "profil_utama": "A8", "nama": "X"}])
     assert gabung == {"A3": "A1", "A2": "A1", "A7": "A1"} and len(kasus) == 2
+
+
+def test_bukan_karya_dilepas():
+    k = {"W1": {"penulis": {"A1": ("X", None, None), "A2": ("Y", None, None)}, "pertama": "A1", "n_penulis": 2}}
+    p.lepas_bukan_karya(k, {("A1", "W1"), ("A2", "W9")})
+    assert set(k["W1"]["penulis"]) == {"A2"} and k["W1"]["pertama"] is None and k["W1"]["n_penulis"] == 2
+    assert ("A5108735072", "W3121454228") in p.muat_bukan_karya()

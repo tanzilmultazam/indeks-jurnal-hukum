@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bangun_indeks import AKAR  # noqa: E402
-from bangun_peringkat import pendek, semua_karya  # noqa: E402
+from bangun_peringkat import muat_bukan_karya, pendek, semua_karya  # noqa: E402
 
 MIN_KARYA = 5
 ATAS = 3
@@ -70,6 +70,7 @@ def main():
     utama = {x: a for a in orang for x in (a, *data[a].get("gabung", []))}  # profil ber-ORCID sama digabung
     indeks = {j["id"] for j in d["jurnal"] if j["terindeks"]}
     topik = set(cfg["topik_hukum_tambahan"]) | set(cfg["topik_hukum_islam"])
+    bukan = muat_bukan_karya()
     kamus, tahun_ini = muat_kamus(), datetime.date.fromisoformat(d["diperbarui"]).year
 
     def satu(ids):
@@ -81,7 +82,8 @@ def main():
                 continue
             k = (re.sub(r"\W+", "", judul.lower()), w.get("publication_year") or 0, karya_hukum(w, indeks, topik), bidang(judul, kamus))
             for a in {pendek((a.get("author") or {}).get("id") or "") for a in w.get("authorships") or []} & mau:
-                h[utama[a]].append(k)
+                if (a, pendek(w["id"])) not in bukan:
+                    h[utama[a]].append(k)
         return h
 
     semua, cari = collections.defaultdict(list), sorted(utama)
