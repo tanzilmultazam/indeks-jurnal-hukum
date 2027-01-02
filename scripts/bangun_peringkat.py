@@ -154,7 +154,8 @@ def tambah_gabung_manual(korpus, gabung, kasus, manual):
     jumlah = collections.Counter(a for w in korpus.values() for a in w["penulis"])
     for m in manual:
         lain, utama = m["profil_lain"], gabung.get(m["profil_utama"], m["profil_utama"])
-        if not jumlah[lain] or not jumlah[utama] or lain in gabung or lain == utama:
+        # Profil lain yang karyanya di luar jurnal terindeks tetap dicatat, karena ikut dibaca scripts/bidang_penulis.py.
+        if not jumlah[utama] or lain in gabung or lain == utama:
             continue
         for a in [a for a, u in gabung.items() if u == lain]:
             gabung[a] = utama
