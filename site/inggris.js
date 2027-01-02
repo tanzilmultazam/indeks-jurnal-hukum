@@ -52,7 +52,7 @@ function catatan(t) {
 }
 
 const BULAN_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const JUDUL_METODE_EN = { masuk: "How journals enter the index", periode: "Period behind each figure", metadata: "Metadata completeness", lex: "Scores and Lex classes", cabang: "Score within the same branch of law", asal: "Citation sources", penulis: "Author ranking", sinta: "SINTA rank", scopus: "Scopus and APJHI membership", volume: "Publication volume", sendiri: "Authors from the journal's own publisher", edisi: "Author diversity by issue", afiliasi: "Author affiliations", negara: "Author countries", penerbit: "Publisher pages", peta: "Map", kelompok: "Publisher types", batas: "Data limitations", badge: "Badge for journal websites", koreksi: "Corrections and updates" };
+const JUDUL_METODE_EN = { masuk: "How journals enter the index", periode: "Period behind each figure", metadata: "Metadata completeness", lex: "Scores and Lex classes", cabang: "Score within the same branch of law", asal: "Citation sources", penulis: "Author ranking", bidang: "Authors' fields of writing", sinta: "SINTA rank", scopus: "Scopus and APJHI membership", volume: "Publication volume", sendiri: "Authors from the journal's own publisher", edisi: "Author diversity by issue", afiliasi: "Author affiliations", negara: "Author countries", penerbit: "Publisher pages", peta: "Map", kelompok: "Publisher types", batas: "Data limitations", badge: "Badge for journal websites", koreksi: "Corrections and updates" };
 
 function metodeInggris(bagian, h2, kurasi) {
   const a = data.ambang, p = x => `${Math.round(x * 100)}%`, J = data.jendela.join("–");
@@ -138,6 +138,14 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>OpenAlex identifies authors automatically. Two people with the same name can be merged, and one person can be split into several profiles.</li>
   <li>This ranking is not designed to assess lecturers' performance, promotion, or the quality of articles. Authors can request a correction from their profile page.</li></ul>
   <p>The design draws on <a href="https://doi.org/10.48550/arXiv.1501.04431">Waltman and van Eck (2015)</a> on dividing citations among authors, <a href="https://doi.org/10.1371/journal.pbio.3000384">Ioannidis et al. (2019)</a> on self-citation and side-by-side measures, and the <a href="https://doi.org/10.1038/520429a">Leiden Manifesto (2015)</a> on the limits of using metrics.</p>` : ""}
+  ${h2("bidang")}
+  <p>This section is a trial. Its accuracy is due to be checked by two law lecturers on 200 random titles, and the results may change what is shown.</p>
+  <ul><li>Fields are read from keywords in titles, in Indonesian and English, for 20 fields of law. OpenAlex topics are not used because most Indonesian law works fall into a few topics that are too general.</li>
+  <li>It counts the author's articles in all journals and all years, if they appeared in an indexed journal or have a law topic in OpenAlex. Identical titles are counted once.</li>
+  <li>Titles that touch several fields are divided equally. Titles without a keyword are not counted, and the profile states how many were read.</li>
+  <li>Profiles show only the three largest fields, when at least five titles could be read.</li>
+  <li>This shows topics written about, not expertise, education, or courses taught. Writing in many fields is common and is not misconduct.</li>
+  <li>If OpenAlex merges two people into one profile, their fields are mixed too. Authors can report this with the Report wrong data button.</li></ul>
   ${h2("sinta")}
   <p>SINTA is the Indonesian government's national journal accreditation. Its rank is shown for information and does not affect the score or the Lex class.</p>
   <ul><li>The main source is the SINTA lists in <a href="https://openalex.org/source-lists/sinta-s1">OpenAlex</a>${data.versi_sinta ? `, ${tgl(data.versi_sinta)} edition` : ""}. Those lists include only journals whose accreditation period covers the year of the edition.</li>

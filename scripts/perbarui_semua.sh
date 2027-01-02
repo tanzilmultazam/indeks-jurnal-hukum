@@ -12,6 +12,7 @@ boleh lacak_penerbit
 wajib perbarui_penerbit
 boleh pasang_cabang
 boleh bangun_peringkat
+boleh bidang_penulis
 wajib pasang_apjhi
 wajib pasang_sinta
 wajib jenis_penerbit

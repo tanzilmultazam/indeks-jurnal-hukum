@@ -364,3 +364,5 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .berpita li.kelompokUrut{display:block;padding:1.25rem 0 .6rem}.papan li.kelompokUrut h2{margin:0 0 .2rem}.papan li.kelompokUrut p{margin:0;color:var(--redup)}
 .berpita li.tanpaNo{grid-template-columns:minmax(0,1fr) auto}
 .berpita .no.rentang{width:2.6rem;border-radius:.5rem;font-size:.7rem;line-height:1.15;text-align:center}
+.labelUji{display:inline-block;margin-left:.35rem;padding:.1rem .5rem;border:1px solid currentColor;border-radius:1rem;font-size:.75rem;font-weight:600;vertical-align:.15em;color:#573a77}
+#bidangTulisan{max-width:40rem}

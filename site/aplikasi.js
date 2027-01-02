@@ -560,6 +560,24 @@ const ragu = o => new Set(o.nama.toLowerCase().split(/\s+/)).size === 1 ? (EN ? 
 
 let rincianPenulis = null;
 
+// Bidang tulisan (uji coba): dibaca dari judul karya oleh scripts/bidang_penulis.py, dimuat saat profil dibuka.
+let bidangPenulis = null;
+const BIDANG_EN = { "Pidana": "Criminal law", "Tata negara": "Constitutional law", "Administrasi & pemerintahan": "Administrative law & government", "Perdata & kontrak": "Civil law & contracts", "Bisnis, perusahaan & perbankan": "Business, companies & banking", "Kekayaan intelektual": "Intellectual property", "Siber & teknologi": "Cyber & technology", "Islam & ekonomi syariah": "Islamic law & sharia economy", "Keluarga & waris": "Family & inheritance", "Agraria & pertanahan": "Agrarian & land law", "Lingkungan & sumber daya alam": "Environment & natural resources", "Internasional & HAM": "International law & human rights", "Ketenagakerjaan": "Labour law", "Adat & masyarakat": "Customary law & society", "Kesehatan": "Health law", "Perlindungan konsumen": "Consumer protection", "Anak, perempuan & kelompok rentan": "Children, women & vulnerable groups", "Acara & peradilan": "Procedure & courts", "Pajak & keuangan negara": "Tax & public finance", "Teori, filsafat & metode": "Theory, philosophy & methods" };
+function pasangBidang(id) {
+  const nomor = urutan;
+  bidangPenulis ??= fetch("data/bidang.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  bidangPenulis.then(d => {
+    const el = document.getElementById("bidangTulisan"), x = d.penulis[id];
+    if (nomor !== urutan || !el || !x) return;
+    const [n, hukum, lain, atas, baru] = x, nama = i => esc(EN ? BIDANG_EN[d.bidang[i]] || d.bidang[i] : d.bidang[i]);
+    el.innerHTML = `<h2>${EN ? "Fields of writing" : "Bidang tulisan"} <span class="labelUji">${EN ? "Trial" : "Uji coba"}</span></h2>
+  <ul class="ukur">${atas.map(([i, p]) => `<li><span>${nama(i)}</span><b>${p}%</b><span class="rel"><i style="width:${p}%"></i></span></li>`).join("")}</ul>
+  ${baru ? `<p class="fakta">${EN ? `Since ${d.sejak}` : `Sejak ${d.sejak}`}: ${baru[1].map(([i, p]) => `${nama(i)} ${p}%`).join(", ")} (${EN ? `${angka(baru[0])} works` : `${angka(baru[0])} karya`}).</p>` : ""}
+  <p class="fakta">${EN ? `Read automatically from the titles of ${angka(n)} of ${angka(hukum)} law works, including those outside the indexed journals${lain ? `. Another ${angka(lain)} work${jamak(lain)} outside law not counted` : ""}. Accuracy has not been tested. This shows topics written about, not expertise.` : `Dibaca otomatis dari judul ${angka(n)} dari ${angka(hukum)} karya hukumnya, termasuk di luar jurnal terindeks${lain ? `. ${angka(lain)} karya lain di luar hukum tidak dihitung` : ""}. Ketepatannya belum diuji. Ini topik yang ditulis, bukan penilaian kepakaran.`} <a href="#/metode/bidang">${EN ? "How it is read" : "Cara membacanya"}</a></p>`;
+    el.hidden = false;
+  }).catch(() => { bidangPenulis = null; }); // bagian tambahan: profil tetap utuh tanpa data ini
+}
+
 // Di bawah peringkat 200 selisih nilainya terlalu tipis untuk nomor urut, jadi penulis ditampilkan per kelompok, menurut abjad.
 const BATAS_KELOMPOK = [200, 500, 1000];
 const kelompokUrut = no => BATAS_KELOMPOK.findIndex(b => no <= b); // 0: bernomor
@@ -607,9 +625,11 @@ function gambarPenulis(id, o, d) {
   <p class="fakta ketTahun"><i></i>${J}${EN ? `, the scored period` : `, periode yang dinilai`}</p></section>
   <section>${EN ? `<h2>Journals published in</h2>` : `<h2>Jurnal tempat menulis</h2>`}
   <ul class="ukur">${d.jurnal.map(([jr, k]) => `<li><span>${tautJurnal(jr)}</span><b>${angka(k)}</b><span class="rel"><i style="width:${100 * k / d.jurnal[0][1]}%"></i></span>${EN ? `<span class="fakta">article${jamak(k)}</span></li>` : `<span class="fakta">artikel</span></li>`}`).join("")}</ul></section></div>
+  <section id="bidangTulisan" hidden></section>
   ${EN ? `<h2>Most cited articles</h2>` : `<h2>Artikel paling banyak disitasi</h2>`}
   <ol class="papan karya">${d.karya.map(([w, judul, t, jr, c, np]) => `<li><div><a class="nama" href="https://openalex.org/${w}" rel="noopener">${esc(judul)}</a><div class="fakta">${tautJurnal(jr)}, ${t}, ${np > 1 ? `${EN ? `${angka(np)} authors` : `${angka(np)} penulis`}` : (EN ? "single author" : "penulis tunggal")}</div></div><span class="skor">${EN ? `<b>${angka(c)}</b> citation${jamak(c)}` : `<b>${angka(c)}</b> sitasi`}</span></li>`).join("")}</ol>
   <p class="fakta">${EN ? `Only articles in journals indexed here are counted. Books, court decisions, and articles in other journals are not included. These figures are not designed to assess individual performance.` : `Hanya artikel di jurnal yang terindeks di sini yang dihitung. Buku, putusan, dan artikel di jurnal lain tidak termasuk. Angka ini tidak dirancang untuk menilai kinerja perorangan.`}</p></div>`;
+  pasangBidang(id);
 }
 
 function halDaftarPenulis(kel = "") {
@@ -900,7 +920,7 @@ function halMetode() {
   const a = data.ambang, p = x => `${Math.round(x * 100)}%`;
   const kurasi = data.jurnal.filter(j => j.terindeks && j.kurasi?.keputusan === "inti").sort((x, y) => x.nama.localeCompare(y.nama, "id"));
   const J = data.jendela.join("–");
-  const bagian = [["masuk", "Cara jurnal masuk indeks"], ["periode", "Periode tiap angka"], ["metadata", "Kelengkapan metadata"], ...(papan ? [["lex", "Nilai dan kelas Lex"], ...(papan.nilai_cabang && a.cabang ? [["cabang", "Nilai sesama cabang hukum"]] : []), ["asal", "Asal sitasi"], ["penulis", "Peringkat penulis"]] : []),
+  const bagian = [["masuk", "Cara jurnal masuk indeks"], ["periode", "Periode tiap angka"], ["metadata", "Kelengkapan metadata"], ...(papan ? [["lex", "Nilai dan kelas Lex"], ...(papan.nilai_cabang && a.cabang ? [["cabang", "Nilai sesama cabang hukum"]] : []), ["asal", "Asal sitasi"], ["penulis", "Peringkat penulis"], ["bidang", "Bidang tulisan penulis"]] : []),
     ["sinta", "Peringkat SINTA"], ["scopus", "Scopus dan keanggotaan APJHI"], ["volume", "Volume terbit"], ...(afil ? [["sendiri", "Penulis dari penerbit sendiri"]] : []), ...(afil?.negara ? [...(afil.edisi ? [["edisi", "Keberagaman penulis per edisi"]] : []), ...(afil.lembaga ? [["afiliasi", "Afiliasi penulis"]] : []), ["negara", "Asal negara penulis"]] : []), ["penerbit", "Halaman penerbit"], ...(afil?.provinsi ? [["peta", "Peta sebaran"]] : []), ["kelompok", "Jenis penerbit"], ["batas", "Keterbatasan data"], ["badge", "Badge untuk situs jurnal"], ["koreksi", "Koreksi dan pembaruan"]].map(([k, t]) => [k, EN ? JUDUL_METODE_EN[k] : t]);
   const h2 = k => `<h2 id="metode-${k}">${bagian.find(b => b[0] === k)[1]}</h2>`;
   if (EN) { isi.innerHTML = metodeInggris(bagian, h2, kurasi); return; }
@@ -986,6 +1006,14 @@ function halMetode() {
   <li>OpenAlex mengenali penulis secara otomatis. Dua orang bernama sama bisa tergabung, dan satu orang bisa terpecah menjadi beberapa profil.</li>
   <li>Peringkat ini tidak dirancang untuk menilai kinerja dosen, kenaikan jabatan, atau mutu artikel. Penulis dapat meminta koreksi dari halaman profilnya.</li></ul>
   <p>Rancangan ini merujuk pada <a href="https://doi.org/10.48550/arXiv.1501.04431">Waltman dan van Eck (2015)</a> tentang pembagian sitasi ke para penulis, <a href="https://doi.org/10.1371/journal.pbio.3000384">Ioannidis dkk. (2019)</a> tentang sitasi sendiri dan ukuran berdampingan, serta <a href="https://doi.org/10.1038/520429a">Manifesto Leiden (2015)</a> tentang batas pemakaian metrik.</p>` : ""}
+  ${h2("bidang")}
+  <p>Bagian ini masih uji coba. Ketepatannya sedang disiapkan untuk diperiksa dua dosen hukum pada 200 judul acak, dan hasilnya bisa mengubah isinya.</p>
+  <ul><li>Bidang dibaca dari kata kunci di judul, dalam bahasa Indonesia dan Inggris, untuk 20 bidang hukum. Topik OpenAlex tidak dipakai karena sebagian besar karya hukum Indonesia masuk ke beberapa topik yang terlalu umum.</li>
+  <li>Yang dihitung adalah artikel penulis di semua jurnal dan semua tahun, bila terbit di jurnal terindeks atau bertopik hukum di OpenAlex. Judul yang sama dihitung sekali.</li>
+  <li>Judul yang menyentuh beberapa bidang dibagi rata. Judul yang tidak memuat kata kunci tidak dihitung, dan jumlahnya disebutkan di profil.</li>
+  <li>Profil hanya menampilkan tiga bidang terbesar, bila sedikitnya lima judul terbaca.</li>
+  <li>Ini menunjukkan topik yang ditulis, bukan kepakaran, pendidikan, atau mata kuliah yang diampu. Menulis di banyak bidang itu lazim dan bukan pelanggaran.</li>
+  <li>Bila OpenAlex menggabungkan dua orang dalam satu profil, bidangnya ikut tercampur. Penulis dapat melaporkannya lewat tombol Laporkan data keliru.</li></ul>
   ${h2("sinta")}
   <p>SINTA adalah akreditasi jurnal nasional dari pemerintah. Peringkatnya ditampilkan sebagai keterangan dan tidak memengaruhi nilai atau kelas Lex.</p>
   <ul><li>Sumber utamanya daftar SINTA di <a href="https://openalex.org/source-lists/sinta-s1">OpenAlex</a>${data.versi_sinta ? `, edisi ${tgl(data.versi_sinta)}` : ""}. Daftar itu hanya memuat jurnal yang masa akreditasinya mencakup tahun edisinya.</li>
