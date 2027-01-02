@@ -359,3 +359,8 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 /* Negara luar di muka kartu edisi. */
 .edisi .angkaEdisi:not(:last-child){padding-bottom:.45rem}
 .asalEdisi{grid-column:1/-1;margin:0 .85rem;padding:.4rem 0 .6rem;border-top:1px solid color-mix(in srgb,var(--e) 22%,#fff);font-size:.82rem;color:#454c5c}.asalEdisi b{color:var(--e);font-variant-numeric:tabular-nums}
+
+/* Kelompok peringkat penulis di bawah 200 */
+.berpita li.kelompokUrut{display:block;padding:1.25rem 0 .6rem}.papan li.kelompokUrut h2{margin:0 0 .2rem}.papan li.kelompokUrut p{margin:0;color:var(--redup)}
+.berpita li.tanpaNo{grid-template-columns:minmax(0,1fr) auto}
+.berpita .no.rentang{width:2.6rem;border-radius:.5rem;font-size:.7rem;line-height:1.15;text-align:center}

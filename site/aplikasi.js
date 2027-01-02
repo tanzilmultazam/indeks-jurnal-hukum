@@ -559,6 +559,16 @@ const jenisDari = x => x?.jenis || "belum";
 const ragu = o => new Set(o.nama.toLowerCase().split(/\s+/)).size === 1 ? (EN ? "Single name; the profile may cover more than one person" : "Nama tunggal, profil bisa memuat lebih dari satu orang") : web(o.orcid) ? "" : (EN ? "No ORCID; identity uncertain" : "Tanpa ORCID, identitas belum pasti");
 
 let rincianPenulis = null;
+
+// Di bawah peringkat 200 selisih nilainya terlalu tipis untuk nomor urut, jadi penulis ditampilkan per kelompok, menurut abjad.
+const BATAS_KELOMPOK = [200, 500, 1000];
+const kelompokUrut = no => BATAS_KELOMPOK.findIndex(b => no <= b); // 0: bernomor
+const rentangUrut = k => `${angka(BATAS_KELOMPOK[k - 1] + 1)}–${angka(BATAS_KELOMPOK[k])}`;
+// Nomor keseluruhan tiap penulis di satu daftar; nilai yang sama mendapat nomor yang sama.
+function nomorUrut(daftar, kol) {
+  let no = 0, lalu = null;
+  return new Map(daftar.map((b, i) => { if (b[kol] !== lalu) { no = i + 1; lalu = b[kol]; } return [b[0], no]; }));
+}
 function halPenulis(id) {
   const o = papan?.orang?.[id];
   if (!o) { isi.innerHTML = `${EN ? `<h1>Author not on this list</h1><p>Profiles are available only for authors who appear in one of the rankings. <a href="#/penulis">See the author ranking</a></p>` : `<h1>Penulis tidak ada di daftar ini</h1><p>Profil hanya tersedia untuk penulis yang masuk salah satu peringkat. <a href="#/penulis">Lihat peringkat penulis</a></p>`}`; return; }
@@ -576,12 +586,12 @@ function gambarPenulis(id, o, d) {
   const t0 = d.tahun[0][0], t1 = d.tahun.at(-1)[0], per = new Map(d.tahun), maks = Math.max(...d.tahun.map(t => t[1]));
   const deret = Array.from({ length: Math.min(10, t1 - t0 + 1) }, (_, i) => t1 - Math.min(9, t1 - t0) + i);
   const koreksi = `${REPO}/issues/new?title=${encodeURIComponent(`${EN ? `Author correction: ${o.nama}` : `Koreksi penulis: ${o.nama}`}`)}&body=${encodeURIComponent(`${EN ? `OpenAlex ID: ${id}\n\nWhat needs correcting (for example articles by someone else, a duplicate profile, the affiliation, or a request not to be shown):\n\nEvidence (links):\n` : `ID OpenAlex: ${id}\n\nYang perlu dikoreksi (misalnya artikel milik orang lain, profil ganda, afiliasi, atau permintaan agar tidak ditampilkan):\n\nBukti (tautan):\n`}`)}`;
-  const urutan = papan.penulis.bagi.findIndex(b => b[0] === id) + 1;
+  const no = nomorUrut(papan.penulis.bagi, 2).get(id), klp = no ? kelompokUrut(no) : 0, urutan = no && (klp ? `${rentangUrut(klp)}` : angka(no));
   isi.innerHTML = `<p class="kembali"><a href="#/penulis">${EN ? `Back to the author list` : `Kembali ke daftar penulis`}</a></p>
   <div class="profil warnaPenulis"><div class="muka"><div class="isiMuka"><h1>${esc(o.nama)}</h1>
   <p>${esc(lembaga(o.afiliasi) || (EN ? "Affiliation not recorded" : "Afiliasi tidak tercatat"))}</p>
   ${web(o.orcid) ? `<div class="cap"><a class="capOrcid" href="${esc(o.orcid)}" rel="noopener">ORCID ${esc(o.orcid.replace(/^https?:\/\/orcid\.org\//, ""))}</a></div>` : ""}</div>
-  <a class="blokLex" href="#/metode/penulis" ${EN ? `title="See how it is calculated"` : `title="Lihat cara hitung"`}>${cukup ? `<span class="hurufLex angkaBesar"><b>${kali(nilai)}</b></span>${EN ? `<span class="artiBlok">shared citations${urutan ? `<b>rank ${urutan}</b>` : ""}</span>` : `<span class="artiBlok">sitasi berbagi${urutan ? `<b>peringkat ${urutan}</b>` : ""}</span>`}` : `<span class="artiBlok">${EN ? `<b>Not scored</b> only ${angka(n)} of ${papan.penulis_cfg.min_artikel} articles` : `<b>Belum dinilai</b> baru ${angka(n)} dari ${papan.penulis_cfg.min_artikel} artikel`}</span>`}</a></div>
+  <a class="blokLex" href="#/metode/penulis" ${EN ? `title="See how it is calculated"` : `title="Lihat cara hitung"`}>${cukup ? `<span class="hurufLex angkaBesar"><b>${kali(nilai)}</b></span>${EN ? `<span class="artiBlok">shared citations${urutan ? `<b>${klp ? "group" : "rank"} ${urutan}</b>` : ""}</span>` : `<span class="artiBlok">sitasi berbagi${urutan ? `<b>${klp ? "kelompok" : "peringkat"} ${urutan}</b>` : ""}</span>`}` : `<span class="artiBlok">${EN ? `<b>Not scored</b> only ${angka(n)} of ${papan.penulis_cfg.min_artikel} articles` : `<b>Belum dinilai</b> baru ${angka(n)} dari ${papan.penulis_cfg.min_artikel} artikel`}</span>`}</a></div>
   ${ragu(o) ? `<div class="catatan">${EN ? `<strong>Identity needs checking</strong>` : `<strong>Identitas perlu dicek</strong>`}<p>${ragu(o)}${EN ? `. OpenAlex assigns articles to profiles automatically.` : `. OpenAlex menggabungkan artikel ke profil secara otomatis.`}</p></div>` : ""}
   ${ubinPokok([
     [angka(nk), (EN ? "Articles" : "Artikel"), t0 === t1 ? t0 : `${t0}–${t1}`],
@@ -629,14 +639,16 @@ function halDaftarPenulis(kel = "") {
       .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : ketemu.length)})</option>`).join("");
     document.getElementById("ringkas").textContent = `${kel ? `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}. ` : ""}${EN ? `Groups follow the affiliation in the OpenAlex profile. Only those in the overall top ${angka(seluruh.length)} authors are shown. "No ORCID" or "Single name" means the identity is uncertain.` : `Kelompok mengikuti afiliasi di profil OpenAlex. Yang tampil hanya mereka yang masuk ${angka(seluruh.length)} penulis teratas secara keseluruhan. Tanda "Tanpa ORCID" atau "Nama tunggal" berarti identitasnya belum pasti.`}`;
     const berbagi = ukuran === "bagi" || ukuran === "baru", kol = berbagi ? 2 : 4;
-    let no = 0, lalu = null;
-    const baris = seluruh.filter(masuk).map((b, i) => { if (b[kol] !== lalu) { no = i + 1; lalu = b[kol]; } return [no, b]; }).filter(([, b]) => cocokCari(b));
+    const umum = nomorUrut(seluruh, kol), dalam = nomorUrut(seluruh.filter(masuk), kol), klp = b => kelompokUrut(umum.get(b[0]));
+    const baris = seluruh.filter(b => masuk(b) && cocokCari(b)).map(b => [dalam.get(b[0]), b, klp(b)])
+      .sort((x, y) => x[2] - y[2] || (x[2] ? papan.orang[x[1][0]].nama.localeCompare(papan.orang[y[1][0]].nama, "id") : 0));
     const awal = halaman(baris.length, pilih.hal.penulis, n => { pilih.hal.penulis = n; gambar(); });
     if (!baris.length) { el.innerHTML = `<p>${EN ? `No match among the top ${angka(seluruh.length)} authors. Try another name, or change the affiliation type and measure.` : `Tidak ada yang cocok di antara ${angka(seluruh.length)} penulis teratas. Coba nama lain, atau ubah jenis afiliasi dan ukurannya.`}</p>`; return; }
     const puncak = Math.max(...seluruh.map(b => b[kol]));
-    el.innerHTML = `<ol class="papan berpita">${baris.slice(awal, awal + PER).map(([no, b]) => {
+    const judulKelompok = k => `<li class="kelompokUrut"><h2>${EN ? `Ranks ${rentangUrut(k)}` : `Peringkat ${rentangUrut(k)}`}</h2><p>${EN ? "Listed alphabetically, because the differences in score are too small for exact ranks." : "Disusun menurut abjad, karena selisih nilainya terlalu tipis untuk nomor urut."}</p></li>`;
+    el.innerHTML = `<ol class="papan berpita">${baris.slice(awal, awal + PER).map(([no, b, k], i, h) => {
       const id = b[0], o = papan.orang[id];
-      return `<li><span class="no${no <= 3 ? " puncak" : ""}">${no}</span><div><a class="nama" href="#/penulis/${id}">${esc(o.nama)}</a>
+      return `${k && (!i || h[i - 1][2] !== k) ? judulKelompok(k) : ""}<li${k ? ' class="tanpaNo"' : ""}>${k ? "" : `<span class="no${no <= 3 ? " puncak" : ""}">${no}</span>`}<div><a class="nama" href="#/penulis/${id}">${esc(o.nama)}</a>
       <div class="fakta">${esc(lembaga(o.afiliasi) || (EN ? "Affiliation not recorded" : "Afiliasi tidak tercatat"))}</div>
       <span class="rel"><i style="width:${Math.max(.5, 100 * b[kol] / puncak)}%"></i></span>
       <div class="fakta">${berbagi ? `${EN ? `<b>${angka(b[1])}</b> articles, <b>${angka(b[5])}%</b> in the top 10%` : `<b>${angka(b[1])}</b> artikel, <b>${angka(b[5])}%</b> di 10% teratas`}` : `${EN ? `<b>${angka(b[1])}</b> articles, <b>${angka(b[2])}</b> citations (${b[2] ? Math.round(100 * b[3] / b[2]) : 0}% self)` : `<b>${angka(b[1])}</b> artikel, <b>${angka(b[2])}</b> sitasi (${b[2] ? Math.round(100 * b[3] / b[2]) : 0}% sendiri)`}`}</div>${ragu(o) ? `<div class="cap"><span class="capRagu" title="${ragu(o)}">${web(o.orcid) ? (EN ? "Single name" : "Nama tunggal") : (EN ? "No ORCID" : "Tanpa ORCID")}</span></div>` : ""}</div>
@@ -723,7 +735,8 @@ function halPenerbit(k) {
   if (!x) { isi.innerHTML = `${EN ? `<h1>Publisher not found</h1><p>This publisher is not in the current index, or its name has changed. <a href="#/penerbit">See all publishers</a></p>` : `<h1>Penerbit tidak ditemukan</h1><p>Penerbit ini tidak ada dalam indeks saat ini, atau namanya sudah berubah. <a href="#/penerbit">Lihat semua penerbit</a></p>`}`; return; }
   document.title = `${x.nama} | ${NAMA}`;
   const nilai = j => papan?._nilai.get(j.id)?.[2] ?? -1;
-  const penulis = papan ? papan.penulis.bagi.map((b, i) => [i + 1, b]).filter(([, b]) => { const a = lembaga(papan.orang[b[0]].afiliasi); return a && a === x.nama; }).slice(0, 10) : [];
+  const nomorBagi = papan ? nomorUrut(papan.penulis.bagi, 2) : null;
+  const penulis = papan ? papan.penulis.bagi.map(b => [nomorBagi.get(b[0]), b]).filter(([, b]) => { const a = lembaga(papan.orang[b[0]].afiliasi); return a && a === x.nama; }).slice(0, 10) : [];
   const sinta = x.sinta.map((n, i) => n && `SINTA ${i + 1}: ${angka(n)}`).filter(Boolean).join(", "), tanpaSinta = x.jurnal.length - x.sinta.reduce((a, b) => a + b, 0);
   isi.innerHTML = `<p class="kembali"><a href="#/penerbit">${EN ? `Back to the publisher list` : `Kembali ke daftar penerbit`}</a></p>
   <div class="profil warnaPenerbit"><div class="muka"><div class="isiMuka"><h1>${esc(x.nama)}</h1>
@@ -742,7 +755,7 @@ function halPenerbit(k) {
   <ul class="daftar${papan?.asal ? " tiga" : ""}">${[...x.jurnal].sort((a, b) => nilai(b) - nilai(a) || b.n - a.n).map(barisJurnal).join("")}</ul>
   ${penulis.length ? `${EN ? `<h2>Authors in the top ${angka(papan.penulis.bagi.length)}</h2>` : `<h2>Penulis di ${angka(papan.penulis.bagi.length)} teratas</h2>`}
   <p class="redup">${EN ? `Authors whose recorded affiliation is this institution, according to the <a href="#/penulis">author ranking</a>. Their articles may appear in any indexed journal.` : `Penulis yang afiliasinya tercatat di lembaga ini, menurut <a href="#/penulis">peringkat penulis</a>. Artikelnya bisa terbit di jurnal mana pun yang terindeks.`}</p>
-  <ul class="papan berpita">${penulis.map(([no, b]) => `<li><span class="no">${no}</span><div><a class="nama" href="#/penulis/${b[0]}">${esc(papan.orang[b[0]].nama)}</a><span class="rel"><i style="width:${100 * b[2] / penulis[0][1][2]}%"></i></span></div><span class="skor"><b>${kali(b[2])}${EN ? `</b> shared citations</span>` : `</b> sitasi berbagi</span>`}</li>`).join("")}</ul>` : ""}</div>`;
+  <ul class="papan berpita">${penulis.map(([no, b]) => `<li><span class="no${kelompokUrut(no) ? " rentang" : ""}">${kelompokUrut(no) ? rentangUrut(kelompokUrut(no)) : no}</span><div><a class="nama" href="#/penulis/${b[0]}">${esc(papan.orang[b[0]].nama)}</a><span class="rel"><i style="width:${100 * b[2] / penulis[0][1][2]}%"></i></span></div><span class="skor"><b>${kali(b[2])}${EN ? `</b> shared citations</span>` : `</b> sitasi berbagi</span>`}</li>`).join("")}</ul>` : ""}</div>`;
 }
 
 // Peta sebaran: provinsi penerbit tiap jurnal (scripts/hitung_afiliasi.py) di atas batas provinsi (scripts/susun_peta.py).
@@ -965,6 +978,7 @@ function halMetode() {
   <li>Rentang 95% menunjukkan seberapa bergantung nilai itu pada segelintir artikel. Rentang yang lebar berarti nilainya mudah berubah.</li>
   <li>Total sitasi tersedia sebagai pilihan kedua. Ukuran itu tidak dibagi menurut tahun atau jumlah penulis, sehingga menguntungkan yang sudah lama aktif atau banyak menulis bersama.</li>
   <li>Daftarnya memuat ${angka(papan.penulis.bagi.length)} penulis teratas untuk tiap ukuran, dan ${angka(papan.penulis.baru.length)} untuk penulis baru. Memilih jenis afiliasi hanya menyaring daftar itu.</li>
+  <li>Nomor urut hanya diberikan sampai peringkat ${BATAS_KELOMPOK[0]}. Di bawahnya penulis ditampilkan per kelompok (${rentangUrut(1)} dan ${rentangUrut(2)}) menurut abjad, karena selisih nilainya terlalu tipis dibanding rentangnya. Kelompok mengikuti peringkat keseluruhan, juga saat daftar disaring.</li>
   <li>Indeks h di profil dihitung dari artikel di jurnal terindeks saja, tanpa sitasi sendiri. Angkanya bisa lebih rendah daripada di Google Scholar atau Scopus.</li>
   <li>Profil tanpa ORCID atau bernama tunggal diberi tanda karena identitasnya belum pasti.</li>
   <li>Penulis baru adalah mereka yang artikel pertamanya di jurnal terindeks terbit pada ${papan.jendela[0]} atau sesudahnya. Sebagian mungkin sudah lama menulis di tempat lain.</li>

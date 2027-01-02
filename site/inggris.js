@@ -130,6 +130,7 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>The 95% interval shows how much the score depends on a handful of articles. A wide interval means the score can easily change.</li>
   <li>Total citations are available as a second option. That measure is not adjusted for year or number of authors, so it favours those who have long been active or often write with others.</li>
   <li>The list contains the top ${angka(papan.penulis.bagi.length)} authors for each measure, and ${angka(papan.penulis.baru.length)} for new authors. Choosing an affiliation type only filters that list.</li>
+  <li>Exact ranks are given only down to ${BATAS_KELOMPOK[0]}. Below that, authors are shown in groups (${rentangUrut(1)} and ${rentangUrut(2)}) in alphabetical order, because the differences in score are too small compared with their intervals. Groups follow the overall ranking, also when the list is filtered.</li>
   <li>The h-index in the profile is calculated from articles in indexed journals only, without self-citations. It may be lower than in Google Scholar or Scopus.</li>
   <li>Profiles without an ORCID, or with a single name, are marked because their identity is uncertain.</li>
   <li>New authors are those whose first article in an indexed journal appeared in ${papan.jendela[0]} or later. Some may have been writing elsewhere for a long time.</li>
