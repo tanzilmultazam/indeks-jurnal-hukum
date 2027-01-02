@@ -21,7 +21,7 @@ from kelompok_penerbit import kelompokkan  # noqa: E402
 
 PERIODE = ("semua", "jendela")
 JUMLAH_PENULIS = 1000
-KUOTA_MINIMAL = 0.9  # dolar, termasuk saldo prabayar; korpus sekitar 0,18, pemeriksaan penyitasi 1.000 penulis ditaksir 0,4–0,7
+KUOTA_MINIMAL = 0.7  # dolar, termasuk saldo prabayar; perhitungan 2 Januari 2027 dengan 1.000 penulis memakai 0,62
 
 
 def pendek(u):
