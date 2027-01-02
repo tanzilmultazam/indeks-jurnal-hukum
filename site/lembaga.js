@@ -83,13 +83,12 @@ const LEMBAGA = {
   "Islamic Institute of DDI Sidnreng Rappang": "Institut Agama Islam Darud Dawah Wal Irsyad Sidenreng Rappang",
   "Institute of Transportation and Logistic Trisakti": "Institut Transportasi dan Logistik Trisakti",
   "Informatics and Business Institute Darmajaya": "Institut Informatika dan Bisnis Darmajaya",
-  "International Women University": "Universitas Wanita Internasional",
-  "LSPR Institute of Communication and Business": "Institut Komunikasi dan Bisnis LSPR",
   "Research and Development Agency of East Java Province": "Badan Penelitian dan Pengembangan Provinsi Jawa Timur"
 };
 // Lembaga asing, nama diri, atau yang belum pasti: biarkan apa adanya.
 const TETAP = new Set(["Kampala International University", "Gümüşhane University", "University of Customs and Finance",
-  "Airlangga University Press", "Muhammadiyah University Press", "President University"]);
+  "Airlangga University Press", "Muhammadiyah University Press", "President University",
+  "Perbanas Institute", "International Women University", "LSPR Institute of Communication and Business"]);
 
 // Kampus luar negeri memakai nama aslinya (site/lembaga_asing.js).
 const ASING = typeof LEMBAGA_ASING !== "undefined" ? LEMBAGA_ASING : typeof require === "function" ? require("./lembaga_asing.js").LEMBAGA_ASING : new Set();
