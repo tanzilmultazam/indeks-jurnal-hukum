@@ -371,3 +371,4 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .luarPenerbit{list-style:none;padding:0;margin:0 0 1.5rem}.luarPenerbit li{padding:.6rem 0;border-bottom:1px solid var(--kabut)}.luarPenerbit .fakta{display:block}
 .capPeringkat{display:inline-flex;gap:.35rem;align-items:center;min-height:1.9rem;padding:.08rem .7rem;border:1.5px solid #573a77;border-radius:1rem;background:#fff;color:#573a77;font-size:.85rem;font-weight:600;line-height:1.3;text-decoration:none}.capPeringkat:hover{text-decoration:underline}.capPeringkat b{font-weight:800;white-space:nowrap}.isiMuka .capPenulis{margin-top:.5rem}.capPenulis:empty{display:none}
 .blokBaris.penulisLembaga{background:#573a77}.luarPenerbit .cap{margin-top:.3rem}.cap span.capPeringkat{border:1.5px solid #573a77;white-space:normal}
+.blokBaris.penulisLembaga b{font-size:1.35rem}

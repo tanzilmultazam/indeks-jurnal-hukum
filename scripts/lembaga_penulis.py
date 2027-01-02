@@ -41,6 +41,12 @@ def hitung(korpus, jendela, peta):
     return dict(hasil)
 
 
+def jumlah_penulis(korpus, jendela):
+    """[penulis di jendela, penulis semua tahun], termasuk yang afiliasinya tidak tercatat."""
+    semua = {a for w in korpus.values() for a in w["penulis"]}
+    return [len({a for w in korpus.values() if jendela[0] <= w["tahun"] <= jendela[1] for a in w["penulis"]}), len(semua)]
+
+
 def berprofil(peta_nama):
     """Nama lembaga yang punya sedikitnya satu penulis berprofil di situs."""
     d = json.loads((AKAR / "site/data/peringkat.json").read_text(encoding="utf-8"))["orang"].values()
@@ -68,8 +74,8 @@ def tulis(korpus, jendela, negara):
         kunci.add(k)
         i, ng = asal[n]
         baris.append([k, n, "luar" if ng and ng != "ID" else tentukan(i, koreksi=koreksi), kini, semua, artikel, ng])
-    (AKAR / "site/data/lembaga.json").write_text(json.dumps({"jendela": jendela, "lembaga": baris}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"::notice::Lembaga penulis: {len(baris)} lembaga, {len(punya)} punya penulis berprofil, teratas {[(b[1], b[3]) for b in baris[:5]]}")
+    (AKAR / "site/data/lembaga.json").write_text(json.dumps({"jendela": jendela, "penulis": jumlah_penulis(korpus, jendela), "lembaga": baris}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"::notice::Lembaga penulis: {jumlah_penulis(korpus, jendela)} penulis, {len(baris)} lembaga, {len(punya)} punya penulis berprofil, teratas {[(b[1], b[3]) for b in baris[:5]]}")
 
 
 def main():

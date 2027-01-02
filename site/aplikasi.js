@@ -718,7 +718,8 @@ function halDaftarPenulis(kel = "") {
     document.title = `${EN ? `Law authors${kel ? `: ${KELOMPOK[kel][0]}` : ""} |` : `Penulis hukum${kel ? ` ${KELOMPOK[kel][0]}` : ""} |`} ${NAMA}`;
   };
   pasang();
-  isi.innerHTML = `${EN ? `<h1>Impact of law authors, without self-citations</h1>` : `<h1>Pengaruh penulis hukum, tanpa sitasi sendiri</h1>`}
+  isi.innerHTML = `<h1 id="judulPenulis">${EN ? "Law authors" : "Penulis hukum"}</h1>
+  <p id="totalPenulis" hidden></p>
   <p><span id="uraian"></span>${EN ? ` These figures are not a measure of quality. <a href="#/metode/penulis">Read how they are calculated</a>` : ` Angka ini bukan ukuran mutu. <a href="#/metode/penulis">Baca cara hitungnya</a>`}</p>
   ${afil?.negara ? `<p class="tautPeta"><a class="tombol" href="#/peta/dunia">${EN ? "View the world map of authors" : "Lihat peta asal penulis"}</a></p>` : ""}
   <p class="tautPeta" id="tautLembaga" hidden><a class="tombol" href="#/lembaga">${EN ? "View authors by institution" : "Lihat penulis per universitas dan lembaga"}</a></p>
@@ -726,7 +727,16 @@ function halDaftarPenulis(kel = "") {
   <div class="alat alatPenulis">${kotakCari("penulis", ...(EN ? ["Search authors", "Name or affiliation"] : ["Cari penulis", "Nama atau afiliasi"]))}<label class="periode">${EN ? `Affiliation type<select` : `Jenis afiliasi<select`} id="kelompok"></select></label><label class="periode">${EN ? `Measure<select` : `Ukuran<select`} id="periode">${[["bagi", `${EN ? `Shared citations, ${J}` : `Sitasi berbagi, ${J}`}`], ["baru", `${EN ? `New authors since ${papan.jendela[0]}` : `Penulis baru sejak ${papan.jendela[0]}`}`], ["semua", (EN ? "Total citations, all years" : "Total sitasi, semua tahun")], ["jendela", `${EN ? `Total citations, published ${J}` : `Total sitasi, terbitan ${J}`}`]].map(([v, t]) => `<option value="${v}"${pilih.penulis === v ? " selected" : ""}>${t}</option>`).join("")}</select></label></div>
   <p class="fakta" id="ringkas"></p>
   <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}<div id="luarPapan"></div>`;
-  muatDataLembaga().then(() => { const el = document.getElementById("tautLembaga"); if (el) el.hidden = false; }).catch(() => {});
+  // Jumlah penulis yang tercatat, setara dengan jumlah jurnal di halaman depan.
+  muatNamaPenulis().catch(() => []).then(lain => {
+    const el = document.getElementById("judulPenulis"), n = new Set([...Object.keys(papan.orang), ...lain.map(b => b[0])]).size;
+    if (el) el.textContent = EN ? `${angka(n)} law authors` : `${angka(n)} penulis hukum`;
+  });
+  muatDataLembaga().then(d => {
+    const el = document.getElementById("tautLembaga"), t = document.getElementById("totalPenulis");
+    if (el) el.hidden = false;
+    if (t && d.total) { t.innerHTML = EN ? `They have a profile because they are listed in at least one ranking, out of <b>${angka(d.total[1])}</b> authors recorded in indexed journals. In ${d.jendela.join("–")} there were <b>${angka(d.total[0])}</b>.` : `Mereka punya profil karena masuk sedikitnya satu peringkat, dari <b>${angka(d.total[1])}</b> penulis yang tercatat di jurnal terindeks. Pada ${d.jendela.join("–")} ada <b>${angka(d.total[0])}</b> penulis.`; t.hidden = false; }
+  }).catch(() => {});
   muatBidang("isi").then(() => { const el = document.getElementById("tautBidang"); if (el) el.hidden = false; }).catch(() => {}); // disembunyikan sampai datanya ada
   // Penulis yang cocok dengan pencarian dan punya profil, tetapi tidak ada di daftar yang sedang dibuka (kebanyakan dari daftar per bidang).
   const gambarLuar = () => {
@@ -796,7 +806,7 @@ let dataLembaga = null;
 const muatDataLembaga = () => dataLembaga ??= fetch("data/lembaga.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     const m = new Map(d.lembaga.map(([k, nama, jenis, kini, semua, artikel, negara]) => [nama, { k, nama, jenis, kini, semua, artikel, negara, orang: [], cari: lipat(nama) }]));
-    return { jendela: d.jendela, nama: m, kode: new Map([...m.values()].map(x => [x.k, x])) };
+    return { jendela: d.jendela, total: d.penulis, nama: m, kode: new Map([...m.values()].map(x => [x.k, x])) };
   }).catch(e => { dataLembaga = null; throw e; });
 let orangLembaga = null;
 const muatOrangLembaga = () => orangLembaga ??= Promise.all([muatDataLembaga(), muatNamaPenulis().catch(() => []), muatBidang("isi").catch(() => null)]).then(([d, lain, isiBidang]) => {
