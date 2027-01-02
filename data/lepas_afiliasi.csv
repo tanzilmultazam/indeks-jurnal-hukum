@@ -1,0 +1,3 @@
+openalex_id,pola,kecuali,alasan
+*,"^\W*(SMA[NS]?|SMK[NS]?|SMP[NS]?|MAN \d+|MTs[NS]?|Sekolah Menengah|Madrasah (Aliyah|Tsanawiyah))\b","univers|institut|politeknik|sekolah tinggi|\b(UIN|IAIN|STAIN?|STIH)\b","Sekolah menengah dicocokkan OpenAlex ke perguruan tinggi, misalnya SMAS Al-Azhar Medan ke Universitas Al-Azhar Medan"
+I4210125886,"indonesia|jakarta","medan","Universitas Al-Azhar Indonesia (Jakarta) ikut ditempelkan ke kampus Medan; kampus Jakartanya tetap tercatat"

@@ -1299,6 +1299,7 @@ function halMetode() {
   <ul><li>Lembaga seorang penulis adalah afiliasi yang paling sering tercatat di artikelnya di jurnal terindeks, sama dengan yang tampil di profilnya. Penulis yang pernah pindah dihitung di satu lembaga saja.</li>
   <li>Angka utamanya adalah penulis yang menerbitkan sedikitnya satu artikel pada ${papan.jendela.join("–")}, termasuk mahasiswa dan penulis yang hanya menulis sekali. Ini bukan jumlah dosen hukum di lembaga itu.</li>
   <li>Yang dihitung adalah profil penulis di OpenAlex. Satu orang yang terpecah menjadi beberapa profil bisa terhitung lebih dari sekali, sedangkan penulis tanpa afiliasi tercatat tidak terhitung.</li>
+  <li>Sekolah menengah yang keliru dicocokkan OpenAlex ke perguruan tinggi dilepas dari lembaga itu, dan lembaga berbeda yang namanya sama dipisahkan. <a href="${REPO}/blob/main/data/lepas_afiliasi.csv">Daftar aturannya</a> terbuka.</li>
   <li>Artikel dihitung satu kali untuk tiap lembaga yang penulisnya ikut menulis, sehingga jumlah semua lembaga melebihi jumlah artikel.</li>
   <li>Yang dimuat hanya lembaga dengan minimal lima penulis, atau yang punya penulis berprofil. Urutannya menunjukkan jumlah, bukan mutu, dan lembaga tidak diberi kelas.</li></ul>
   ${h2("bidang")}

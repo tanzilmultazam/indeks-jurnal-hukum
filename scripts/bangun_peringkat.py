@@ -9,6 +9,7 @@ Penulis: sitasi ke artikelnya di jurnal terindeks, dikurangi sitasi dari karya m
 """
 import collections
 import csv
+import functools
 import json
 import os
 import random
@@ -31,7 +32,38 @@ def pendek(u):
     return u.rsplit("/", 1)[-1]
 
 
+@functools.cache
+def baca_lepas_afiliasi():
+    """Aturan data/lepas_afiliasi.csv: [(ID lembaga atau *, pola teks afiliasi, pengecualian atau None)]."""
+    with open(AKAR / "data/lepas_afiliasi.csv", encoding="utf-8", newline="") as f:
+        return [(b["openalex_id"], re.compile(b["pola"], re.I), re.compile(b["kecuali"], re.I) if b["kecuali"] else None)
+                for b in csv.DictReader(f)]
+
+
+def lepas_afiliasi(karya, aturan=None):
+    """Lepaskan lembaga yang keliru dicocokkan. Lembaga hanya hilang bila semua teks afiliasi yang mendasarinya kena aturan."""
+    aturan = baca_lepas_afiliasi() if aturan is None else aturan
+    for a in karya.get("authorships") or []:
+        teks = collections.defaultdict(list)
+        for f in a.get("affiliations") or []:
+            for i in f.get("institution_ids") or []:
+                teks[pendek(i)].append(f.get("raw_affiliation_string") or "")
+
+        def kena(i, t):
+            return any(k in ("*", i) and p.search(t) and not (x and x.search(t)) for k, p, x in aturan)
+        buang = {i for i, daftar in teks.items() if all(kena(i, t) for t in daftar)}
+        if buang:
+            a["institutions"] = [x for x in a.get("institutions") or [] if pendek(x.get("id") or "") not in buang]
+    return karya
+
+
 def semua_karya(saring, select):
+    """Semua karya untuk satu saringan, setelah afiliasi yang keliru dilepas (data/lepas_afiliasi.csv)."""
+    for w in _unduh_karya(saring, select):
+        yield lepas_afiliasi(w)
+
+
+def _unduh_karya(saring, select):
     """Semua hasil untuk satu saringan: cursor bila ada kunci, paging biasa bila tidak."""
     if os.environ.get("OPENALEX_API_KEY", "").strip():
         cursor = "*"

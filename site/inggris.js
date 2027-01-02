@@ -145,6 +145,7 @@ function metodeInggris(bagian, h2, kurasi) {
   <ul><li>An author's institution is the affiliation recorded most often on their articles in indexed journals, the same one shown in their profile. Authors who have moved are counted at one institution only.</li>
   <li>The main figure is the number of authors with at least one article in ${J}, including students and people who wrote only once. It is not the number of law lecturers at the institution.</li>
   <li>OpenAlex author profiles are counted. A person split into several profiles may be counted more than once, while authors without a recorded affiliation are not counted.</li>
+  <li>Secondary schools that OpenAlex wrongly matched to a university are detached from it, and different institutions with the same name are kept apart. The <a href="${REPO}/blob/main/data/lepas_afiliasi.csv">list of rules</a> is public.</li>
   <li>An article counts once for each institution whose authors took part, so the total over all institutions exceeds the number of articles.</li>
   <li>Only institutions with at least five authors, or with an author who has a profile, are included. The order shows numbers, not quality, and institutions are not given a class.</li></ul>
   ${h2("bidang")}

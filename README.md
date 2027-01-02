@@ -21,6 +21,11 @@ Indeks ini bukan akreditasi dan tidak menilai mutu telaah sejawat.
 | `data/provinsi_penerbit.csv` | Provinsi penerbit yang tidak tersedia di OpenAlex |
 | `data/koreksi_penerbit.csv` | Nama penerbit yang sudah diperiksa, dengan dasarnya |
 | `data/penerbit_lacak.csv` | Hasil mentah pencarian penerbit di Crossref, DOAJ, dan situs jurnal (otomatis) |
+| `data/nama_lembaga.csv` | Pemisah lembaga berbeda yang namanya sama di OpenAlex: nama dan negara per ID |
+| `data/lepas_afiliasi.csv` | Afiliasi yang keliru dicocokkan OpenAlex, dilepas di semua perhitungan. `pola` dan `kecuali` adalah ekspresi reguler pada teks afiliasi; `*` berarti semua lembaga |
+| `data/bukan_karya.csv` | Karya yang keliru ditempelkan OpenAlex ke seorang penulis |
+| `data/gabung_penulis.csv` | Profil penulis terpecah yang digabungkan manual, dengan dasarnya |
+| `data/hapus_penulis.csv` | Permintaan hapus arsip penulis |
 | `data/jenis_penerbit.csv` | Koreksi manual jenis penerbit (PTN, PTS, lembaga negara, nonpemerintah, swasta) |
 | `data/situs_artikel.csv` | Alamat situs yang dilacak dari artikel terbaru (otomatis) |
 | `data/audit_klasifikasi.csv` | Hasil klasifikasi seluruh kandidat, termasuk yang ditolak |
