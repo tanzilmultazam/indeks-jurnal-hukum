@@ -700,9 +700,32 @@ function halDaftarPenulis(kel = "") {
   <p class="tautPeta" id="tautBidang" hidden><a class="tombol" href="#/bidang">${EN ? "View authors by field of law" : "Lihat penulis per bidang hukum"}</a></p>
   <div class="alat alatPenulis">${kotakCari("penulis", ...(EN ? ["Search authors", "Name or affiliation"] : ["Cari penulis", "Nama atau afiliasi"]))}<label class="periode">${EN ? `Affiliation type<select` : `Jenis afiliasi<select`} id="kelompok"></select></label><label class="periode">${EN ? `Measure<select` : `Ukuran<select`} id="periode">${[["bagi", `${EN ? `Shared citations, ${J}` : `Sitasi berbagi, ${J}`}`], ["baru", `${EN ? `New authors since ${papan.jendela[0]}` : `Penulis baru sejak ${papan.jendela[0]}`}`], ["semua", (EN ? "Total citations, all years" : "Total sitasi, semua tahun")], ["jendela", `${EN ? `Total citations, published ${J}` : `Total sitasi, terbitan ${J}`}`]].map(([v, t]) => `<option value="${v}"${pilih.penulis === v ? " selected" : ""}>${t}</option>`).join("")}</select></label></div>
   <p class="fakta" id="ringkas"></p>
-  <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}`;
+  <div id="papan" class="awalDaftar" tabindex="-1"></div>${NAV}<div id="luarPapan"></div>`;
   muatBidang("isi").then(() => { const el = document.getElementById("tautBidang"); if (el) el.hidden = false; }).catch(() => {}); // disembunyikan sampai datanya ada
+  // Penulis yang cocok dengan pencarian dan punya profil, tetapi tidak ada di daftar yang sedang dibuka (kebanyakan dari daftar per bidang).
+  const gambarLuar = () => {
+    const nomor = urutan, wadah = document.getElementById("luarPapan"), q = pilih.q.penulis || "", kata = lipat(q).split(/\s+/).filter(Boolean);
+    wadah.innerHTML = "";
+    if (kata.join("").length < 3) return;
+    Promise.all([muatNamaPenulis(), muatBidang("isi")]).then(([semua, d]) => {
+      if (nomor !== urutan || q !== pilih.q.penulis) return;
+      const ada = new Set(papan.penulis[pilih.penulis].map(b => b[0])), kenal = new Set(semua.map(b => b[0]));
+      const lain = Object.entries(papan.orang).filter(([a]) => !kenal.has(a)).map(([a, o]) => [a, o.nama, o.afiliasi, o.jenis]);
+      const x = [...semua, ...lain].filter(b => !ada.has(b[0]) && (!kel || jenisDari({ jenis: b[3] }) === kel) && (t => kata.every(k => t.includes(k)))(lipat(`${b[1]} ${b[2] || ""} ${lembaga(b[2]) || ""}`)))
+        .sort((a, b) => a[1].localeCompare(b[1], "id"));
+      if (!x.length) return;
+      const top = angka(papan.penulis[pilih.penulis].length), sisa = x.length - PER;
+      const kosong = document.querySelector("#papan > p");
+      if (kosong) kosong.textContent = EN ? `Not among the top ${top} authors.` : `Tidak ada di antara ${top} penulis teratas.`;
+      wadah.innerHTML = `<h2>${EN ? `Outside this top ${top}` : `Di luar ${top} penulis ini`}</h2><p class="redup">${EN ? `${angka(x.length)} matching author${jamak(x.length)} with a profile, listed alphabetically.` : `${angka(x.length)} penulis cocok dan punya profil, disusun menurut abjad.`}</p>
+  <ul class="luarPenerbit">${x.slice(0, PER).map(([a, nama, af, , n, nilai, b, no]) => {
+        const bid = b === undefined ? null : d.bidang[b], g = bid && kelompokUrut(no, BATAS_BIDANG);
+        return `<li><a class="nama" href="#/penulis/${a}">${esc(nama)}</a><span class="fakta">${esc(lembaga(af) || (EN ? "Affiliation not recorded" : "Afiliasi tidak tercatat"))}</span>${bid ? `<span class="fakta">${namaBidang(bid[1])}: ${g ? `${EN ? "group" : "kelompok"} ${rentangUrut(g, BATAS_BIDANG)}` : `${EN ? "rank" : "peringkat"} ${angka(no)}`}</span>` : ""}</li>`;
+      }).join("")}</ul>${sisa > 0 ? `<p class="fakta">${EN ? `${angka(sisa)} more. Add another word to narrow the search.` : `Masih ada ${angka(sisa)} lagi. Tambahkan kata untuk mempersempit pencarian.`}</p>` : ""}`;
+    }).catch(() => {}); // bagian tambahan
+  };
   const gambar = () => {
+    gambarLuar();
     const el = document.getElementById("papan"), ukuran = pilih.penulis, seluruh = papan.penulis[ukuran];
     document.getElementById("uraian").textContent = {
       bagi: `${EN ? `Each article's citations are compared with the average for its publication year, then divided equally among its authors. A score of 10 equals ten single-authored articles with average citations. Minimum ${papan.penulis_cfg.min_artikel} articles.` : `Sitasi tiap artikel dibandingkan dengan rata-rata tahun terbitnya, lalu dibagi rata ke para penulisnya. Nilai 10 setara dengan sepuluh artikel tunggal yang sitasinya rata-rata. Minimal ${papan.penulis_cfg.min_artikel} artikel.`}`,
@@ -713,7 +736,7 @@ function halDaftarPenulis(kel = "") {
     ketemu.forEach(b => { const k = milik(b); jumlah[k] = (jumlah[k] || 0) + 1; });
     document.getElementById("kelompok").innerHTML = [["", [(EN ? "All" : "Semua")]], ...Object.entries(KELOMPOK)].filter(([k]) => !k || jumlah[k] || k === kel)
       .map(([k, [t, , p]]) => `<option value="${k}"${k === kel ? " selected" : ""}>${p || t} (${angka(k ? jumlah[k] || 0 : ketemu.length)})</option>`).join("");
-    document.getElementById("ringkas").textContent = `${kel ? `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}. ` : ""}${EN ? `Groups follow the affiliation in the OpenAlex profile. Only those in the overall top ${angka(seluruh.length)} authors are shown. "No ORCID" or "Single name" means the identity is uncertain.` : `Kelompok mengikuti afiliasi di profil OpenAlex. Yang tampil hanya mereka yang masuk ${angka(seluruh.length)} penulis teratas secara keseluruhan. Tanda "Tanpa ORCID" atau "Nama tunggal" berarti identitasnya belum pasti.`}`;
+    document.getElementById("ringkas").textContent = `${kel ? `${KELOMPOK[kel][0]}: ${KELOMPOK[kel][1]}. ` : ""}${EN ? `Groups follow the affiliation in the OpenAlex profile. The list holds the overall top ${angka(seluruh.length)} authors; others who have a profile can be found by searching their name. "No ORCID" or "Single name" means the identity is uncertain.` : `Kelompok mengikuti afiliasi di profil OpenAlex. Daftar ini memuat ${angka(seluruh.length)} penulis teratas; penulis lain yang punya profil bisa ditemukan lewat pencarian nama. Tanda "Tanpa ORCID" atau "Nama tunggal" berarti identitasnya belum pasti.`}`;
     const berbagi = ukuran === "bagi" || ukuran === "baru", kol = berbagi ? 2 : 4;
     const umum = nomorUrut(seluruh, kol), dalam = nomorUrut(seluruh.filter(masuk), kol), klp = b => kelompokUrut(umum.get(b[0]));
     const baris = seluruh.filter(b => masuk(b) && cocokCari(b)).map(b => [dalam.get(b[0]), b, klp(b)])
@@ -748,6 +771,8 @@ const muatBidang = k => {
   if (!berkasBidang.has(k)) berkasBidang.set(k, fetch(`data/bidang/${k}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { berkasBidang.delete(k); throw e; }));
   return berkasBidang.get(k);
 };
+let namaPenulis = null;
+const muatNamaPenulis = () => namaPenulis ??= fetch("data/profil/nama.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { namaPenulis = null; throw e; });
 const namaBidang = n => esc(EN ? BIDANG_EN[n] || n : n);
 const LABEL_UJI = `<span class="labelUji">${EN ? "Trial" : "Uji coba"}</span>`;
 function halBidang(k) {

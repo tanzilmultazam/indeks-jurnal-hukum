@@ -47,6 +47,11 @@ def test_peringkat_dan_berkas_laman():
     assert p["02"]["A1202"]["b"] == [[1, 1], [0, 2]] and p["99"] == {"A7799": {"ke": "A1101"}} and "88" not in p
 
 
+def test_daftar_nama_memuat_posisi_terbaik():
+    o, r = {"A1": {"nama": "Ani", "afiliasi": "Universitas Airlangga"}}, {"A1": {"nilai": [6, 4.4, 2, 6, 0]}}
+    assert b.daftar_nama(o, r, {"A1": [[3, 40], [5, 7]]}) == [["A1", "Ani", "Universitas Airlangga", "ptn", 6, 4.4, 5, 7]]
+
+
 def test_alamat():
     assert b.alamat("Anak, perempuan & kelompok rentan") == "anak-perempuan-kelompok-rentan"
     assert len({b.alamat(n) for n in KAMUS}) == len(KAMUS)

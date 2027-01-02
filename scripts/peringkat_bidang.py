@@ -22,6 +22,7 @@ from bangun_indeks import AKAR  # noqa: E402
 from bangun_peringkat import (ambil_korpus, karya_penulis, nilai_bagi, periksa_kuota, peringkat_penulis, rapikan_penulis,  # noqa: E402
                               rata_tahun, rentang_jumlah, sendiri_karya, susun_profil)
 from bidang_penulis import bidang, muat_kamus  # noqa: E402
+from jenis_penerbit import baca_koreksi, tentukan  # noqa: E402
 
 MAKS, MIN_ARTIKEL, MIN_PORSI = 500, 3, 25
 
@@ -107,6 +108,12 @@ def pecah_profil(orang, rinci, posisi, gabung):
     return pecah
 
 
+def daftar_nama(orang, rinci, posisi, koreksi=None):
+    """Daftar ringkas untuk pencarian penulis: ID, nama, afiliasi, jenis afiliasi, artikel, nilai, dan posisi terbaiknya di bidang."""
+    return [[a, orang[a]["nama"], orang[a].get("afiliasi"), tentukan(orang[a].get("afiliasi"), koreksi=koreksi), *rinci[a]["nilai"][:2],
+             *min(posisi[a], key=lambda x: (x[1], x[0]))] for a in sorted(posisi)]
+
+
 def main():
     periksa_kuota()
     d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
@@ -148,6 +155,7 @@ def main():
     pecah = pecah_profil(orang, rinci, posisi, gabung)
     for n in range(100):  # berkas kosong tetap ditulis, agar data lama tidak tertinggal
         (laman / f"{n:02d}.json").write_text(json.dumps(pecah.get(f"{n:02d}", {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (laman / "nama.json").write_text(json.dumps(daftar_nama(orang, rinci, posisi, baca_koreksi(AKAR / "data/jenis_penerbit.csv")), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"::notice::Penulis per bidang: {[len(h) for h in hasil.values()]}, {len(posisi)} penulis, {len(baru)} laman baru, {len(sendiri)} artikel diperiksa")
 
 
