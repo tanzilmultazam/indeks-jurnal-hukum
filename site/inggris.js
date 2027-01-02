@@ -136,6 +136,7 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>New authors are those whose first article in an indexed journal appeared in ${papan.jendela[0]} or later. Some may have been writing elsewhere for a long time.</li>
   <li>Authors are not given a Lex class. One person's articles are too few, and author identities in OpenAlex are not always accurate.</li>
   <li>OpenAlex identifies authors automatically. Two people with the same name can be merged, and one person can be split into several profiles.</li>
+  <li>Split profiles are combined when they have the same ORCID. They are not combined if their names share no word, or if both appear on the same article. Split profiles without an ORCID cannot be recognised yet. The <a href="${REPO}/blob/main/data/profil_ganda.csv">full list</a> is open.</li>
   <li>This ranking is not designed to assess lecturers' performance, promotion, or the quality of articles. Authors can request a correction from their profile page.</li></ul>
   <p>The design draws on <a href="https://doi.org/10.48550/arXiv.1501.04431">Waltman and van Eck (2015)</a> on dividing citations among authors, <a href="https://doi.org/10.1371/journal.pbio.3000384">Ioannidis et al. (2019)</a> on self-citation and side-by-side measures, and the <a href="https://doi.org/10.1038/520429a">Leiden Manifesto (2015)</a> on the limits of using metrics.</p>` : ""}
   ${h2("bidang")}

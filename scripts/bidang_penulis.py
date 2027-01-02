@@ -65,7 +65,9 @@ def karya_hukum(w, indeks, topik):
 def main():
     d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
     cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))
-    orang = sorted(json.loads((AKAR / "site/data/peringkat.json").read_text(encoding="utf-8"))["orang"])
+    data = json.loads((AKAR / "site/data/peringkat.json").read_text(encoding="utf-8"))["orang"]
+    orang = sorted(data)
+    utama = {x: a for a in orang for x in (a, *data[a].get("gabung", []))}  # profil ber-ORCID sama digabung
     indeks = {j["id"] for j in d["jurnal"] if j["terindeks"]}
     topik = set(cfg["topik_hukum_tambahan"]) | set(cfg["topik_hukum_islam"])
     kamus, tahun_ini = muat_kamus(), datetime.date.fromisoformat(d["diperbarui"]).year
@@ -79,13 +81,14 @@ def main():
                 continue
             k = (re.sub(r"\W+", "", judul.lower()), w.get("publication_year") or 0, karya_hukum(w, indeks, topik), bidang(judul, kamus))
             for a in {pendek((a.get("author") or {}).get("id") or "") for a in w.get("authorships") or []} & mau:
-                h[a].append(k)
+                h[utama[a]].append(k)
         return h
 
-    semua = {}
+    semua, cari = collections.defaultdict(list), sorted(utama)
     with ThreadPoolExecutor(4) as ex:
-        for h in ex.map(satu, [orang[i:i + 50] for i in range(0, len(orang), 50)]):
-            semua.update(h)
+        for h in ex.map(satu, [cari[i:i + 50] for i in range(0, len(cari), 50)]):
+            for a, k in h.items():
+                semua[a].extend(k)
     if len(semua) < 0.9 * len(orang):
         raise RuntimeError(f"Karya hanya ditemukan untuk {len(semua)} dari {len(orang)} penulis; data lama dipertahankan.")
     hasil = {a: r for a in orang if (r := ringkas(semua.get(a, []), tahun_ini))}

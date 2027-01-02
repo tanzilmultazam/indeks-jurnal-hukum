@@ -8,10 +8,13 @@ Penulis: sitasi ke artikelnya di jurnal terindeks, dikurangi sitasi dari karya m
          (Waltman dan van Eck 2015).
 """
 import collections
+import csv
 import json
 import os
 import random
+import re
 import sys
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -88,6 +91,83 @@ def ambil_korpus(jurnal):
     with ThreadPoolExecutor(4) as ex:
         korpus = {w["id"]: w for bagian in ex.map(satu, list(kelompok_jurnal(jurnal))) for w in bagian}
     return korpus
+
+
+NAMA_UMUM = {"muhammad", "mohammad", "mochammad", "mochamad", "muhamad", "mohamad", "moch", "moh", "muh", "ahmad", "achmad", "abdul",
+             "siti", "nur", "dewi", "putri", "putra", "sri", "dan", "bin", "binti"}
+
+
+def nama_cocok(x, y):
+    """Punya sedikitnya satu kata khas yang sama. Kata umum seperti Muhammad saja tidak cukup."""
+    x, y = kata_nama(x), kata_nama(y)
+    return bool((x - NAMA_UMUM) & (y - NAMA_UMUM)) or (bool(x) and x == y)
+
+
+def kata_nama(nama):
+    """Kata di nama, tanpa gelar, inisial, dan tanda baca."""
+    polos = unicodedata.normalize("NFKD", nama or "").encode("ascii", "ignore").decode().lower()
+    return {k for k in re.findall(r"[a-z]+", polos) if len(k) > 2}
+
+
+def cari_profil_ganda(korpus):
+    """Profil OpenAlex yang ORCID-nya sama. Hasil: (gabung: {id lain: id utama}, kasus untuk dilaporkan).
+
+    Tidak digabung bila namanya tidak punya kata yang sama (ORCID bisa salah tempel),
+    atau bila kedua profil tampil bersama di satu artikel (berarti dua orang).
+    Profil utama adalah yang artikelnya paling banyak di jurnal terindeks.
+    """
+    jumlah, nama, per_orcid = collections.Counter(), {}, collections.defaultdict(set)
+    for w in korpus.values():
+        for a, (n, o, _) in w["penulis"].items():
+            jumlah[a] += 1
+            nama[a] = n
+            if o:
+                per_orcid[o].add(a)
+    per_orcid = {o: s for o, s in per_orcid.items() if len(s) > 1}
+    banyak = set().union(*per_orcid.values()) if per_orcid else set()
+    bersama = set()
+    for w in korpus.values():
+        ada = sorted(banyak & w["penulis"].keys())
+        bersama.update((x, y) for i, x in enumerate(ada) for y in ada[i + 1:])
+    gabung, kasus = {}, []
+    for o, s in sorted(per_orcid.items()):
+        utama, *lain = sorted(s, key=lambda a: (-jumlah[a], a))
+        for a in lain:
+            if a in gabung:  # profil dengan dua ORCID berbeda
+                continue
+            satu = [utama, *(x for x, u in gabung.items() if u == utama)]
+            if any(tuple(sorted((a, x))) in bersama for x in satu):
+                putusan = "tidak digabung: tampil bersama di satu artikel"
+            elif not nama_cocok(nama[a], nama[utama]):
+                putusan = "tidak digabung: nama berbeda"
+            elif utama in gabung:
+                putusan = "tidak digabung: profil utama sudah ikut profil lain"
+            else:
+                putusan = "digabung"
+                gabung[a] = utama
+            kasus.append([o, utama, nama[utama], jumlah[utama], a, nama[a], jumlah[a], putusan])
+    return gabung, kasus
+
+
+def gabungkan_profil(korpus, gabung):
+    """Ganti ID profil lain dengan ID utamanya di semua artikel. Jumlah penulis artikel tidak berubah."""
+    nama_utama = {}
+    for w in korpus.values():
+        for a, isi in w["penulis"].items():
+            if a not in gabung:
+                nama_utama.setdefault(a, isi[:2])
+    for w in korpus.values():
+        if w["penulis"].keys() & gabung.keys():
+            w["penulis"] = {gabung.get(a, a): ((*nama_utama.get(gabung[a], (n, o)), i) if a in gabung else (n, o, i))
+                            for a, (n, o, i) in w["penulis"].items()}
+        w["pertama"] = gabung.get(w["pertama"], w["pertama"])
+
+
+def simpan_profil_ganda(kasus):
+    with open(AKAR / "data/profil_ganda.csv", "w", newline="", encoding="utf-8") as f:
+        t = csv.writer(f, lineterminator="\n")
+        t.writerow(["orcid", "profil_utama", "nama_utama", "artikel_utama", "profil_lain", "nama_lain", "artikel_lain", "putusan"])
+        t.writerows(kasus)
 
 
 def periode_dari(tahun, jendela):
@@ -228,9 +308,14 @@ def karya_penulis(korpus):
     return h
 
 
-def sendiri_karya(ids, korpus):
+def sendiri_karya(ids, korpus, gabung=None, orcid_utama=None):
     """Untuk tiap artikel: jumlah karya penyitasi di OpenAlex yang berbagi penulis dengannya."""
-    ids = sorted(ids)
+    ids, gabung, orcid_utama = sorted(ids), gabung or {}, orcid_utama or {}
+
+    def kenali(p):
+        """ID penulis penyitasi, disamakan dengan profil gabungannya."""
+        a = pendek(p["id"])
+        return gabung.get(a) or orcid_utama.get(p.get("orcid")) or a
 
     def satu(bagian):
         target, h, lihat = set(bagian), collections.Counter(), set()
@@ -238,7 +323,7 @@ def sendiri_karya(ids, korpus):
             if w["id"] in lihat:
                 continue
             lihat.add(w["id"])
-            penyitasi = {pendek(a["author"]["id"]) for a in w.get("authorships") or [] if (a.get("author") or {}).get("id")}
+            penyitasi = {kenali(a["author"]) for a in w.get("authorships") or [] if (a.get("author") or {}).get("id")}
             for r in {pendek(r) for r in w.get("referenced_works") or []} & target:
                 if penyitasi & korpus[r]["penulis"].keys():
                     h[r] += 1
@@ -422,6 +507,12 @@ def main():
     if len(korpus) < 0.7 * harap:
         raise RuntimeError("Korpus tidak lengkap; peringkat lama dipertahankan.")
 
+    gabung, kasus = cari_profil_ganda(korpus)
+    gabungkan_profil(korpus, gabung)
+    simpan_profil_ganda(kasus)
+    print(f"::notice::Profil ganda menurut ORCID: {len(gabung)} digabung, {len(kasus) - len(gabung)} tidak digabung")
+    orcid_utama = {k[0]: k[1] for k in kasus if k[7] == "digabung"}
+
     semua_cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))
     cfg, cfg_penulis = semua_cfg["pengaruh"], semua_cfg["penulis"]
     pengaruh = hitung_pengaruh(korpus, jendela, cfg)
@@ -437,7 +528,10 @@ def main():
     hj = hitung_jurnal(korpus, jendela)
     berkas = AKAR / "site/data/peringkat.json"
     try:
-        penulis, orang, rinci, periksa = peringkat_semua_penulis(korpus, jendela, cfg_penulis, lambda ids: sendiri_karya(ids, korpus))
+        penulis, orang, rinci, periksa = peringkat_semua_penulis(korpus, jendela, cfg_penulis, lambda ids: sendiri_karya(ids, korpus, gabung, orcid_utama))
+        for lain, utama in sorted(gabung.items()):
+            if utama in orang:
+                orang[utama].setdefault("gabung", []).append(lain)
     except KuotaHabis as e:
         # Bagian jurnal sudah lengkap: simpan itu dan pertahankan data penulis yang lama.
         lama = json.loads(berkas.read_text(encoding="utf-8"))

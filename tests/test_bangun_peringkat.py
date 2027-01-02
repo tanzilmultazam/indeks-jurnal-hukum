@@ -151,3 +151,36 @@ def test_asal_sitasi_tanpa_penerbit_yang_sama():
     assert h["ST"]["sama"] == 120 and h["SU"]["sama"] == 0
     assert h["ST"]["tanpaP"][0] == round(1 / 1.5, 2)
     assert p.hitung_asal(k, J, cfg)["ST"]["sama"] == 0          # tanpa data penerbit tidak ada yang dikurangi
+
+
+def test_profil_ganda_menurut_orcid():
+    def w(i, **orang):
+        return {"id": i, "penulis": {a: (n, o, "Kampus") for a, (n, o) in orang.items()}, "pertama": next(iter(orang)), "n_penulis": len(orang)}
+    k = {x["id"]: x for x in (
+        w("W1", A1=("Mochammad Tanzil Contoh", "o1")), w("W2", A1=("Mochammad Tanzil Contoh", "o1")),
+        w("W3", A2=("Muhammad Tanzil Contoh", "o1"), B1=("Budi Satu", "o2")),
+        w("W4", B1=("Budi Satu", "o2"), B2=("Siti Lain", "o2")),                 # tampil bersama
+        w("W5", C1=("Rina Dewi", "o3")), w("W6", C2=("Agus Salim", "o3")),       # nama berbeda
+        w("W7", D1=("Tanpa Orcid", None)), w("W8", D2=("Tanpa Orcid", None)))}
+    gabung, kasus = p.cari_profil_ganda(k)
+    assert gabung == {"A2": "A1"}
+    assert sorted(x[7].split(":")[-1].strip() for x in kasus) == ["digabung", "nama berbeda", "tampil bersama di satu artikel"]
+    p.gabungkan_profil(k, gabung)
+    assert set(k["W3"]["penulis"]) == {"A1", "B1"} and k["W3"]["pertama"] == "A1" and k["W3"]["n_penulis"] == 2
+    assert k["W3"]["penulis"]["A1"][0] == "Mochammad Tanzil Contoh"
+
+
+def test_sitasi_dari_profil_ganda_dianggap_sendiri(monkeypatch):
+    k = {"W1": {"penulis": {"A1": ("X", "o1", None)}}}
+    sitir = [{"id": "W9", "authorships": [{"author": {"id": f"https://openalex.org/{a}", "orcid": o}}],
+              "referenced_works": ["https://openalex.org/W1"]} for a, o in (("A2", None), ("A3", "o1"), ("A4", None))]
+    for i, s in enumerate(sitir):
+        s["id"] += str(i)
+    monkeypatch.setattr(p, "semua_karya", lambda *a: sitir)
+    assert p.sendiri_karya({"W1"}, k, {"A2": "A1"}, {"o1": "A1"})["W1"] == 2
+
+
+def test_nama_umum_saja_tidak_cukup():
+    assert p.nama_cocok("Mochammad Tanzil Contoh", "M. Tanzil C.")
+    assert not p.nama_cocok("Muhammad Rizki", "Muhammad Fajar")
+    assert p.nama_cocok("Siti Dewi", "Dewi Siti")
