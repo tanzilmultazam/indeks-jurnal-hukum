@@ -25,6 +25,11 @@ jobs:
       - env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/peringkat_bidang.py
+      - name: Baca bidang tulisan penulis
+        continue-on-error: true # bila gagal, data lama tetap dipakai
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/bidang_penulis.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

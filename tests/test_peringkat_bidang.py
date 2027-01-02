@@ -39,6 +39,14 @@ def test_nilai_tanpa_sitasi_sendiri_dan_dibagi_bidang():
     assert dua[2] == round(16 / rata / 2, 1)
 
 
+def test_peringkat_dan_berkas_laman():
+    posisi = b.peringkat_di_bidang({0: [["A1101", 3, 9.0], ["A1202", 3, 5.0], ["A1303", 3, 5.0]], 1: [["A1202", 3, 1.0]]})
+    assert posisi["A1202"] == [[0, 2], [1, 1]] and posisi["A1303"] == [[0, 2]]
+    o = {a: {"nama": a} for a in posisi}
+    p = b.pecah_profil(o, o, posisi, {"A7799": "A1101", "A8888": "A0"})
+    assert p["02"]["A1202"]["b"] == [[1, 1], [0, 2]] and p["99"] == {"A7799": {"ke": "A1101"}} and "88" not in p
+
+
 def test_alamat():
     assert b.alamat("Anak, perempuan & kelompok rentan") == "anak-perempuan-kelompok-rentan"
     assert len({b.alamat(n) for n in KAMUS}) == len(KAMUS)

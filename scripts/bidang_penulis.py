@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bidang tulisan tiap penulis di peringkat, dibaca dari judul karyanya (uji coba).
 
-Masukan:  site/data/peringkat.json (daftar penulis), data/kamus_bidang.json (kata kunci 20 bidang).
+Masukan:  site/data/peringkat.json dan site/data/profil/ (daftar penulis), data/kamus_bidang.json (kata kunci 20 bidang).
 Keluaran: site/data/bidang.json. Kolom tiap penulis:
           [karya hukum yang bidangnya terbaca, karya hukum, karya lain, [[bidang, persen], ...] (3 teratas),
            [karya terbaca pada tiga tahun terakhir, [[bidang, persen], ...]] atau null]
@@ -66,6 +66,10 @@ def main():
     d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
     cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))
     data = json.loads((AKAR / "site/data/peringkat.json").read_text(encoding="utf-8"))["orang"]
+    for berkas in sorted((AKAR / "site/data/profil").glob("*.json")):  # penulis yang hanya ada di daftar per bidang
+        for a, x in json.loads(berkas.read_text(encoding="utf-8")).items():
+            if "o" in x:
+                data.setdefault(a, x["o"])
     orang = sorted(data)
     utama = {x: a for a in orang for x in (a, *data[a].get("gabung", []))}  # profil ber-ORCID sama digabung
     indeks = {j["id"] for j in d["jurnal"] if j["terindeks"]}

@@ -445,6 +445,18 @@ def peringkat_semua_penulis(korpus, jendela, cfg, ambil_sendiri, n=JUMLAH_PENULI
             "semua": daftar(milik, lambda w, c: c), "jendela": daftar(dalam, lambda w, c: c)}
     siapa = sorted(set().union(*atas.values()))
     lengkapi({i for a in siapa for i in milik[a]})
+    baris, orang, rinci = susun_profil(siapa, korpus, milik, jendela, cfg, sendiri)
+    return ({"bagi": [[a, *baris[a]["nilai"]] for a in atas["bagi"]], "baru": [[a, *baris[a]["nilai"]] for a in atas["baru"]],
+             **{p: [[a, *baris[a][p]] for a in atas[p]] for p in PERIODE}}, orang, rinci, len(sendiri))
+
+
+def susun_profil(siapa, korpus, milik, jendela, cfg, sendiri):
+    """Angka, identitas, dan rincian laman tiap penulis. `sendiri` harus memuat semua artikel mereka."""
+    rata = rata_tahun(korpus)
+    dalam = {a: [i for i in milik[a] if jendela[0] <= korpus[i]["tahun"] <= jendela[1]] for a in siapa}
+
+    def bersih(i):
+        return max(0, korpus[i]["sitasi"] - sendiri[i])
 
     per_tahun = collections.defaultdict(list)
     for w in korpus.values():
@@ -453,7 +465,7 @@ def peringkat_semua_penulis(korpus, jendela, cfg, ambil_sendiri, n=JUMLAH_PENULI
     baris = {}
     for a in siapa:
         k, d = milik[a], dalam[a]
-        v = [bagi(korpus[i], bersih(i)) for i in d]
+        v = [nilai_bagi(korpus[i], bersih(i), rata) for i in d]
         lo, hi = rentang_jumlah(v, a, cfg["bootstrap"]) if v else (0, 0)
         # Kolom: artikel, nilai berbagi, batas bawah, batas atas, % di 10% teratas
         nilai = [len(d), round(sum(v), 1), lo, hi,
@@ -477,8 +489,7 @@ def peringkat_semua_penulis(korpus, jendela, cfg, ambil_sendiri, n=JUMLAH_PENULI
             "karya": [[i, korpus[i]["judul"][:220], korpus[i]["tahun"], korpus[i]["jurnal"], bersih(i), korpus[i]["n_penulis"]]
                       for i in sorted(k, key=lambda i: (-bersih(i), i))[:5]],
             **baris[a]}
-    return ({"bagi": [[a, *baris[a]["nilai"]] for a in atas["bagi"]], "baru": [[a, *baris[a]["nilai"]] for a in atas["baru"]],
-             **{p: [[a, *baris[a][p]] for a in atas[p]] for p in PERIODE}}, orang, rinci, len(sendiri))
+    return baris, orang, rinci
 
 
 def identitas(korpus, ids):

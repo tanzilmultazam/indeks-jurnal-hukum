@@ -12,8 +12,7 @@ boleh lacak_penerbit
 wajib perbarui_penerbit
 boleh pasang_cabang
 boleh bangun_peringkat
-boleh bidang_penulis
-# scripts/peringkat_bidang.py dijalankan terpisah pada hari berikutnya, agar kuota harian OpenAlex cukup.
+# Jalankan scripts/peringkat_bidang.py lalu scripts/bidang_penulis.py terpisah pada hari berikutnya, agar kuota harian OpenAlex cukup.
 wajib pasang_apjhi
 wajib pasang_sinta
 wajib jenis_penerbit
