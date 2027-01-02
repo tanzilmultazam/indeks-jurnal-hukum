@@ -147,6 +147,11 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>Profiles show only the three largest fields, when at least five titles could be read.</li>
   <li>This shows topics written about, not expertise, education, or courses taught. Writing in many fields is common and is not misconduct.</li>
   <li>If OpenAlex merges two people into one profile, their fields are mixed too. Authors can report this with the Report wrong data button.</li></ul>
+  <h3>Authors by field</h3>
+  <ul><li>The list contains only authors with at least 3 articles in the field during the scoring period, making up at least 25% of their articles in indexed journals. This separates authors who write consistently in one field from those who write a lot everywhere.</li>
+  <li>The order uses shared citations, with the same rules as the author ranking, but only from articles in that field. An article that touches two fields contributes half to each.</li>
+  <li>Each field contains at most 500 authors. Small fields contain fewer, because the requirements are not relaxed.</li>
+  <li>Exact ranks are given only down to 50. Below that, authors are shown in groups in alphabetical order.</li></ul>
   ${h2("sinta")}
   <p>SINTA is the Indonesian government's national journal accreditation. Its rank is shown for information and does not affect the score or the Lex class.</p>
   <ul><li>The main source is the SINTA lists in <a href="https://openalex.org/source-lists/sinta-s1">OpenAlex</a>${data.versi_sinta ? `, ${tgl(data.versi_sinta)} edition` : ""}. Those lists include only journals whose accreditation period covers the year of the edition.</li>

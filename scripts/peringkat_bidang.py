@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Penulis per bidang hukum (uji coba): hingga 500 penulis yang konsisten menulis di tiap bidang.
+
+Syarat:   minimal MIN_ARTIKEL artikel di bidang itu pada periode penilaian, dan minimal MIN_PORSI persen
+          dari artikelnya yang bidangnya terbaca. Bidang dibaca dari judul (data/kamus_bidang.json).
+Urutan:   sitasi berbagi tanpa sitasi sendiri, sama dengan peringkat penulis, hanya dari artikel di bidang itu.
+          Artikel yang menyentuh beberapa bidang dibagi rata.
+Keluaran: site/data/bidang/isi.json dan satu berkas tiap bidang. Kolom: id, nama, afiliasi, ORCID, artikel di bidang,
+          nilai, batas bawah, batas atas, persen artikelnya di bidang itu.
+Dijalankan terpisah dari pembaruan bulanan, setelah kuota harian OpenAlex terisi lagi.
+"""
+import collections
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bangun_indeks import AKAR  # noqa: E402
+from bangun_peringkat import (ambil_korpus, identitas, nilai_bagi, periksa_kuota, peringkat_penulis, rapikan_penulis,  # noqa: E402
+                              rata_tahun, rentang_jumlah, sendiri_karya)
+from bidang_penulis import bidang, muat_kamus  # noqa: E402
+
+MAKS, MIN_ARTIKEL, MIN_PORSI = 500, 3, 25
+
+
+def alamat(nama):
+    return re.sub(r"[^a-z0-9]+", "-", nama.lower()).strip("-")
+
+
+def kandidat(korpus, jendela, kamus):
+    """Hasil: {bidang: {penulis: ([artikel di bidang], persen)}} untuk yang memenuhi syarat, dan bidang tiap artikel."""
+    isi, milik = {}, collections.defaultdict(list)
+    for i in sorted(korpus):
+        w = korpus[i]
+        if jendela[0] <= w["tahun"] <= jendela[1] and (b := bidang(w["judul"], kamus)):
+            isi[i] = b
+            for a in w["penulis"]:
+                milik[a].append(i)
+    hasil = collections.defaultdict(dict)
+    for a, k in milik.items():
+        bobot, per = collections.Counter(), collections.defaultdict(list)
+        for i in k:
+            for b in isi[i]:
+                bobot[b] += 1 / len(isi[i])
+                per[b].append(i)
+        for b, daftar in per.items():
+            porsi = 100 * bobot[b] / len(k)
+            if len(daftar) >= MIN_ARTIKEL and porsi >= MIN_PORSI:
+                hasil[b][a] = (daftar, round(porsi))
+    return hasil, isi
+
+
+def susun(korpus, jendela, kamus, ambil_sendiri, maks=MAKS, bootstrap=1000):
+    calon, isi = kandidat(korpus, jendela, kamus)
+    rata, sendiri = rata_tahun(korpus), {}
+
+    def nilai(i, bersih):
+        w = korpus[i]
+        return nilai_bagi(w, max(0, w["sitasi"] - (sendiri[i] if bersih else 0)), rata) / len(isi[i])
+
+    def lengkapi(ids):
+        baru = {i for i in ids if i not in sendiri}
+        perlu = {i for i in baru if korpus[i]["sitasi"]}
+        h = ambil_sendiri(perlu) if perlu else {}
+        sendiri.update((i, h.get(i, 0)) for i in baru)
+
+    hasil = {}
+    for b in range(len(kamus)):
+        c = calon.get(b, {})
+
+        def hitung(bagian):
+            lengkapi({i for a in bagian for i in c[a][0]})
+            return {a: sum(nilai(i, True) for i in c[a][0]) for a in bagian}
+
+        atas = peringkat_penulis({a: sum(nilai(i, False) for i in k) for a, (k, _) in c.items()}, hitung, maks)
+        baris = []
+        for a in atas:
+            v = [nilai(i, True) for i in c[a][0]]
+            baris.append([a, len(v), round(sum(v), 1), *rentang_jumlah(v, a, bootstrap), c[a][1]])
+        hasil[b] = baris
+    return hasil, len(sendiri)
+
+
+def main():
+    periksa_kuota()
+    d = json.loads((AKAR / "site/data/jurnal.json").read_text(encoding="utf-8"))
+    jurnal = [j for j in d["jurnal"] if j["terindeks"]]
+    korpus = ambil_korpus(jurnal)
+    if len(korpus) < 0.7 * sum(j["karya"] for j in jurnal):
+        raise RuntimeError("Korpus tidak lengkap; daftar lama dipertahankan.")
+    gabung, _, orcid_utama = rapikan_penulis(korpus)
+    kamus = muat_kamus()
+    hasil, periksa = susun(korpus, d["jendela"], kamus, lambda ids: sendiri_karya(ids, korpus, gabung, orcid_utama))
+    orang = identitas(korpus, {b[0] for h in hasil.values() for b in h})
+    folder, nama = AKAR / "site/data/bidang", list(kamus)
+    folder.mkdir(exist_ok=True)
+
+    def tulis(berkas, isi):
+        (folder / f"{berkas}.json").write_text(json.dumps(isi, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    for b, h in hasil.items():
+        tulis(alamat(nama[b]), [[a, orang[a]["nama"], orang[a]["afiliasi"], orang[a]["orcid"], *sisa] for a, *sisa in h])
+    tulis("isi", {"diperbarui": d["diperbarui"], "jendela": d["jendela"], "maks": MAKS, "min_artikel": MIN_ARTIKEL, "min_porsi": MIN_PORSI,
+                  "bidang": [[alamat(nama[b]), nama[b], len(h)] for b, h in hasil.items()]})
+    print(f"::notice::Penulis per bidang: {[len(h) for h in hasil.values()]}, {len(orang)} penulis, {periksa} artikel diperiksa")
+
+
+if __name__ == "__main__":
+    main()

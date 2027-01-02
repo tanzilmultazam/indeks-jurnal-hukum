@@ -366,3 +366,4 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 .berpita .no.rentang{width:2.6rem;border-radius:.5rem;font-size:.7rem;line-height:1.15;text-align:center}
 .labelUji{display:inline-block;margin-left:.35rem;padding:.1rem .5rem;border:1px solid currentColor;border-radius:1rem;font-size:.75rem;font-weight:600;vertical-align:.15em;color:#573a77}
 #bidangTulisan{max-width:40rem}
+.daftarBidang{list-style:none;margin:1rem 0;padding:0;border-top:2px solid #573a77}.daftarBidang li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--garis)}.daftarBidang a{font-weight:700}.daftarBidang span{color:var(--redup);white-space:nowrap}

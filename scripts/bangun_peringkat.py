@@ -190,6 +190,16 @@ def gabungkan_profil(korpus, gabung):
         w["pertama"] = gabung.get(w["pertama"], w["pertama"])
 
 
+def rapikan_penulis(korpus):
+    """Lepas karya yang keliru ditempelkan, lalu gabungkan profil milik orang yang sama."""
+    lepas_bukan_karya(korpus, muat_bukan_karya())
+    gabung, kasus = cari_profil_ganda(korpus)
+    with open(AKAR / "data/gabung_penulis.csv", encoding="utf-8", newline="") as f:
+        tambah_gabung_manual(korpus, gabung, kasus, list(csv.DictReader(f)))
+    gabungkan_profil(korpus, gabung)
+    return gabung, kasus, {k[0]: k[1] for k in kasus if k[7] == "digabung"}
+
+
 def simpan_profil_ganda(kasus):
     with open(AKAR / "data/profil_ganda.csv", "w", newline="", encoding="utf-8") as f:
         t = csv.writer(f, lineterminator="\n")
@@ -534,14 +544,9 @@ def main():
     if len(korpus) < 0.7 * harap:
         raise RuntimeError("Korpus tidak lengkap; peringkat lama dipertahankan.")
 
-    lepas_bukan_karya(korpus, muat_bukan_karya())
-    gabung, kasus = cari_profil_ganda(korpus)
-    with open(AKAR / "data/gabung_penulis.csv", encoding="utf-8", newline="") as berkas_gabung:
-        tambah_gabung_manual(korpus, gabung, kasus, list(csv.DictReader(berkas_gabung)))
-    gabungkan_profil(korpus, gabung)
+    gabung, kasus, orcid_utama = rapikan_penulis(korpus)
     simpan_profil_ganda(kasus)
     print(f"::notice::Profil ganda: {len(gabung)} digabung, {len(kasus) - len(gabung)} tidak digabung")
-    orcid_utama = {k[0]: k[1] for k in kasus if k[7] == "digabung"}
 
     semua_cfg = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))
     cfg, cfg_penulis = semua_cfg["pengaruh"], semua_cfg["penulis"]
