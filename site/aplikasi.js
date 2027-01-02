@@ -9,7 +9,7 @@ const INDIKATOR = [
   ["lisensi", (EN ? "Licence" : "Lisensi"), (EN ? "The article's licence is recorded." : "Lisensi artikel tercatat.")]
 ];
 const NAMA = "NusaLex";
-const ALAMAT = "https://tanzilmultazam.github.io/indeks-jurnal-hukum/";
+const ALAMAT = "https://nusalex.apjhi.org/";
 const PER = 25;
 const isi = document.getElementById("isi");
 // Navigasi halaman bernomor. Mengembalikan indeks awal; "ganti" dipanggil dengan nomor halaman baru.
