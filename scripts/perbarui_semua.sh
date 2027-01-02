@@ -18,5 +18,6 @@ wajib pasang_sinta
 wajib jenis_penerbit
 wajib susun_penerbit
 boleh hitung_afiliasi
+boleh arsip_penulis  # perlu folder Git: membandingkan dengan commit terakhir
 wajib buat_badge
 echo "Selesai. Isi folder site/ siap disajikan."

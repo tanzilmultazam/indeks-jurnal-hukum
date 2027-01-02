@@ -621,10 +621,10 @@ function halPenulis(id) {
   const tanpaProfil = () => { isi.innerHTML = `${EN ? `<h1>Author not on this list</h1><p>Profiles are available only for authors who appear in the ranking or in a list by field. <a href="#/penulis">See the author ranking</a></p>` : `<h1>Penulis tidak ada di daftar ini</h1><p>Profil hanya tersedia untuk penulis yang masuk peringkat atau daftar per bidang. <a href="#/penulis">Lihat peringkat penulis</a></p>`}`; };
   const gagal = () => { if (nomor === urutan) isi.innerHTML = `<h1>${esc(o?.nama || (EN ? "Author" : "Penulis"))}</h1><p>${EN ? `The profile could not be loaded. Check your connection, then reload the page.` : `Profil tidak dapat dimuat. Periksa koneksi, lalu muat ulang halaman.`}</p>`; };
   if (!o) {
-    muatPecahan(id).then(h => {
+    muatPecahan(id).catch(e => { if (e.message === "404") return {}; throw e; }).then(h => h[id] ? [h[id]] : muatArsip(id).then(y => [null, y])).then(([x, y]) => {
       if (nomor !== urutan) return;
-      const x = h[id];
-      if (x?.ke) location.replace(`#/penulis/${x.ke}`);
+      if (y) gambarPenulis(id, y.o, y.d, y);
+      else if (x?.ke) location.replace(`#/penulis/${x.ke}`);
       else if (x) gambarPenulis(id, x.o, x.d);
       else tanpaProfil();
     }).catch(e => e.message === "404" ? nomor === urutan && tanpaProfil() : gagal());
@@ -660,9 +660,19 @@ const capPeringkat = (href, t, u, sifat = "") => `<a class="capPeringkat" href="
 const badgePenulis = id => `<div class="cap capPenulis" id="badgePenulis" role="group" aria-label="${EN ? "Listed in these rankings" : "Tercatat di peringkat"}">${daftarUmum(id).map(([k, t, no]) => capPeringkat("#/penulis", t, urutTeks(no), ` data-ukuran="${k}"`)).join("")}</div>`;
 document.addEventListener("click", e => { const a = e.target.closest?.("a[data-ukuran]"); if (a) { pilih.penulis = a.dataset.ukuran; pilih.hal.penulis = 1; pilih.q.penulis = ""; } });
 
-function gambarPenulis(id, o, d) {
+// Profil penulis yang sudah keluar dari semua daftar (scripts/arsip_penulis.py).
+let namaArsip = null;
+const muatNamaArsip = () => namaArsip ??= fetch("data/arsip/nama.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => { namaArsip = null; return []; });
+const muatArsip = id => muatNamaArsip().then(x => x.some(b => b[0] === id) ? fetch(`data/arsip/${id.slice(-2)}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(h => h[id]) : null);
+function catatanArsip({ p, jendela, keluar }) {
+  const J = jendela.join("–"), nama = { bagi: EN ? `Shared citations ${J}` : `Sitasi berbagi ${J}`, baru: EN ? `New authors since ${jendela[0]}` : `Penulis baru sejak ${jendela[0]}`, semua: EN ? "Total citations, all years" : "Total sitasi, semua tahun", jendela: EN ? `Total citations ${J}` : `Total sitasi ${J}` };
+  const baris = p.map(x => x.length === 2 ? `${nama[x[0]]}: ${urutTeks(x[1])}` : `${namaBidang(x[1])}: ${urutTeks(x[2], BATAS_BIDANG)}`);
+  return `<div class="catatan"><strong>${EN ? "Archived profile" : "Profil arsip"}</strong><p>${EN ? `Not in any ranking since the update of ${tgl(keluar)}. The figures below are the last ones recorded and are no longer updated.` : `Tidak masuk peringkat mana pun sejak pembaruan ${tgl(keluar)}. Angka di bawah adalah catatan terakhir dan tidak diperbarui lagi.`}</p>${baris.length ? `<p class="fakta">${EN ? "Last recorded ranks" : "Peringkat terakhir"}: ${baris.join("; ")}</p>` : ""}</div>`;
+}
+
+function gambarPenulis(id, o, d, arsip = null) {
   document.title = `${o.nama} | ${NAMA}`;
-  const J = papan.jendela.join("–"), [n, nilai, lo, hi, top] = d.nilai, cukup = n >= papan.penulis_cfg.min_artikel;
+  const P = arsip?.jendela || papan.jendela, J = P.join("–"), [n, nilai, lo, hi, top] = d.nilai, cukup = n >= papan.penulis_cfg.min_artikel;
   const [nk, total, sendiri, bersih] = d.semua;
   const t0 = d.tahun[0][0], t1 = d.tahun.at(-1)[0], per = new Map(d.tahun), maks = Math.max(...d.tahun.map(t => t[1]));
   const deret = Array.from({ length: Math.min(10, t1 - t0 + 1) }, (_, i) => t1 - Math.min(9, t1 - t0) + i);
@@ -671,8 +681,9 @@ function gambarPenulis(id, o, d) {
   isi.innerHTML = `<p class="kembali"><a href="#/penulis">${EN ? `Back to the author list` : `Kembali ke daftar penulis`}</a></p>
   <div class="profil warnaPenulis"><div class="muka"><div class="isiMuka"><h1>${esc(o.nama)}</h1>
   <p>${esc(lembaga(o.afiliasi) || (EN ? "Affiliation not recorded" : "Afiliasi tidak tercatat"))}</p>
-  ${web(o.orcid) ? `<div class="cap"><a class="capOrcid" href="${esc(o.orcid)}" rel="noopener">ORCID ${esc(o.orcid.replace(/^https?:\/\/orcid\.org\//, ""))}</a></div>` : ""}${badgePenulis(id)}</div>
-  <a class="blokLex" href="#/metode/penulis" ${EN ? `title="See how it is calculated"` : `title="Lihat cara hitung"`}>${cukup ? `<span class="hurufLex angkaBesar"><b>${kali(nilai)}</b></span>${EN ? `<span class="artiBlok">shared citations<b>${urutan ? `${klp ? "group" : "rank"} ${urutan}` : `outside the top ${angka(papan.penulis.bagi.length)}`}</b></span>` : `<span class="artiBlok">sitasi berbagi<b>${urutan ? `${klp ? "kelompok" : "peringkat"} ${urutan}` : `di luar ${angka(papan.penulis.bagi.length)} besar`}</b></span>`}` : `<span class="artiBlok">${EN ? `<b>Not scored</b> only ${angka(n)} of ${papan.penulis_cfg.min_artikel} articles` : `<b>Belum dinilai</b> baru ${angka(n)} dari ${papan.penulis_cfg.min_artikel} artikel`}</span>`}</a></div>
+  ${web(o.orcid) ? `<div class="cap"><a class="capOrcid" href="${esc(o.orcid)}" rel="noopener">ORCID ${esc(o.orcid.replace(/^https?:\/\/orcid\.org\//, ""))}</a></div>` : ""}${arsip ? "" : badgePenulis(id)}</div>
+  <a class="blokLex" href="#/metode/penulis" ${EN ? `title="See how it is calculated"` : `title="Lihat cara hitung"`}>${cukup ? `<span class="hurufLex angkaBesar"><b>${kali(nilai)}</b></span>${EN ? `<span class="artiBlok">shared citations<b>${urutan ? `${klp ? "group" : "rank"} ${urutan}` : arsip ? "archived" : `outside the top ${angka(papan.penulis.bagi.length)}`}</b></span>` : `<span class="artiBlok">sitasi berbagi<b>${urutan ? `${klp ? "kelompok" : "peringkat"} ${urutan}` : arsip ? "arsip" : `di luar ${angka(papan.penulis.bagi.length)} besar`}</b></span>`}` : `<span class="artiBlok">${EN ? `<b>Not scored</b> only ${angka(n)} of ${papan.penulis_cfg.min_artikel} articles` : `<b>Belum dinilai</b> baru ${angka(n)} dari ${papan.penulis_cfg.min_artikel} artikel`}</span>`}</a></div>
+  ${arsip ? catatanArsip(arsip) : ""}
   ${ragu(o) ? `<div class="catatan">${EN ? `<strong>Identity needs checking</strong>` : `<strong>Identitas perlu dicek</strong>`}<p>${ragu(o)}${EN ? `. OpenAlex assigns articles to profiles automatically.` : `. OpenAlex menggabungkan artikel ke profil secara otomatis.`}</p></div>` : ""}
   ${ubinPokok([
     [angka(nk), (EN ? "Articles" : "Artikel"), t0 === t1 ? t0 : `${t0}–${t1}`],
@@ -685,7 +696,7 @@ function gambarPenulis(id, o, d) {
   <p class="aksi"><a class="tombol" href="https://openalex.org/${id}" rel="noopener"${EN ? `>View in OpenAlex<` : `>Lihat di OpenAlex<`}/a><a class="tombol" href="${esc(koreksi)}"${EN ? `>Report wrong data<` : `>Laporkan data keliru<`}/a></p>
   ${o.gabung ? `<p class="fakta">${EN ? `Combines ${angka(o.gabung.length + 1)} OpenAlex profiles of the same person: ` : `Gabungan ${angka(o.gabung.length + 1)} profil OpenAlex milik orang yang sama: `}${[id, ...o.gabung].map(a => `<a href="https://openalex.org/${a}" rel="noopener">${a}</a>`).join(", ")}. <a href="#/metode/penulis">${EN ? "How it is calculated" : "Cara hitung"}</a></p>` : ""}
   <div class="jajar"><section>${EN ? `<h2>Articles per year</h2>` : `<h2>Artikel per tahun</h2>`}
-  <ol class="tahun">${deret.map(t => `<li${t < papan.jendela[0] || t > papan.jendela[1] ? ' class="luarJendela"' : ""}>${angka(per.get(t) || 0)}<i style="height:${Math.round(100 * (per.get(t) || 0) / maks)}px"></i><span>${t}</span></li>`).join("")}</ol>
+  <ol class="tahun">${deret.map(t => `<li${t < P[0] || t > P[1] ? ' class="luarJendela"' : ""}>${angka(per.get(t) || 0)}<i style="height:${Math.round(100 * (per.get(t) || 0) / maks)}px"></i><span>${t}</span></li>`).join("")}</ol>
   <p class="fakta ketTahun"><i></i>${J}${EN ? `, the scored period` : `, periode yang dinilai`}</p></section>
   <section>${EN ? `<h2>Journals published in</h2>` : `<h2>Jurnal tempat menulis</h2>`}
   <ul class="ukur">${d.jurnal.map(([jr, k]) => `<li><span>${tautJurnal(jr)}</span><b>${angka(k)}</b><span class="rel"><i style="width:${100 * k / d.jurnal[0][1]}%"></i></span>${EN ? `<span class="fakta">article${jamak(k)}</span></li>` : `<span class="fakta">artikel</span></li>`}`).join("")}</ul></section></div>
@@ -719,11 +730,11 @@ function halDaftarPenulis(kel = "") {
     const nomor = urutan, wadah = document.getElementById("luarPapan"), q = pilih.q.penulis || "", kata = lipat(q).split(/\s+/).filter(Boolean);
     wadah.innerHTML = "";
     if (kata.join("").length < 3) return;
-    Promise.all([muatNamaPenulis(), muatBidang("isi")]).then(([semua, d]) => {
+    Promise.all([muatNamaPenulis(), muatBidang("isi"), muatNamaArsip()]).then(([semua, d, arsip]) => {
       if (nomor !== urutan || q !== pilih.q.penulis) return;
       const ada = new Set(papan.penulis[pilih.penulis].map(b => b[0])), kenal = new Set(semua.map(b => b[0]));
       const lain = Object.entries(papan.orang).filter(([a]) => !kenal.has(a)).map(([a, o]) => [a, o.nama, o.afiliasi, o.jenis]);
-      const x = [...semua, ...lain].filter(b => !ada.has(b[0]) && (!kel || jenisDari({ jenis: b[3] }) === kel) && (t => kata.every(k => t.includes(k)))(lipat(`${b[1]} ${b[2] || ""} ${lembaga(b[2]) || ""}`)))
+      const x = [...semua, ...lain, ...arsip.map(([a, nama, af, jenis, t]) => [a, nama, af, jenis, null, null, undefined, t])].filter(b => !ada.has(b[0]) && (!kel || jenisDari({ jenis: b[3] }) === kel) && (t => kata.every(k => t.includes(k)))(lipat(`${b[1]} ${b[2] || ""} ${lembaga(b[2]) || ""}`)))
         .sort((a, b) => a[1].localeCompare(b[1], "id"));
       if (!x.length) return;
       const top = angka(papan.penulis[pilih.penulis].length), sisa = x.length - PER;
@@ -732,7 +743,7 @@ function halDaftarPenulis(kel = "") {
       wadah.innerHTML = `<h2>${EN ? `Outside this top ${top}` : `Di luar ${top} penulis ini`}</h2><p class="redup">${EN ? `${angka(x.length)} matching author${jamak(x.length)} with a profile, listed alphabetically.` : `${angka(x.length)} penulis cocok dan punya profil, disusun menurut abjad.`}</p>
   <ul class="luarPenerbit">${x.slice(0, PER).map(([a, nama, af, , n, nilai, b, no]) => {
         const bid = b === undefined ? null : d.bidang[b], g = bid && kelompokUrut(no, BATAS_BIDANG);
-        return `<li><a class="nama" href="#/penulis/${a}">${esc(nama)}</a><span class="fakta">${esc(lembaga(af) || (EN ? "Affiliation not recorded" : "Afiliasi tidak tercatat"))}</span>${bid ? `<span class="fakta">${namaBidang(bid[1])}: ${g ? `${EN ? "group" : "kelompok"} ${rentangUrut(g, BATAS_BIDANG)}` : `${EN ? "rank" : "peringkat"} ${angka(no)}`}</span>` : daftarUmum(a).map(([, t, no]) => `<span class="fakta">${t}: ${urutTeks(no)}</span>`).join("")}</li>`;
+        return `<li><a class="nama" href="#/penulis/${a}">${esc(nama)}</a><span class="fakta">${esc(lembaga(af) || (EN ? "Affiliation not recorded" : "Afiliasi tidak tercatat"))}</span>${bid ? `<span class="fakta">${namaBidang(bid[1])}: ${g ? `${EN ? "group" : "kelompok"} ${rentangUrut(g, BATAS_BIDANG)}` : `${EN ? "rank" : "peringkat"} ${angka(no)}`}</span>` : b === undefined && no ? `<span class="fakta">${EN ? "Archived, not in any ranking since" : "Arsip, tidak masuk peringkat sejak"} ${tgl(no)}</span>` : daftarUmum(a).map(([, t, no]) => `<span class="fakta">${t}: ${urutTeks(no)}</span>`).join("")}</li>`;
       }).join("")}</ul>${sisa > 0 ? `<p class="fakta">${EN ? `${angka(sisa)} more. Add another word to narrow the search.` : `Masih ada ${angka(sisa)} lagi. Tambahkan kata untuk mempersempit pencarian.`}</p>` : ""}`;
     }).catch(() => {}); // bagian tambahan
   };
@@ -1147,6 +1158,7 @@ function halMetode() {
   <li>Profil tanpa ORCID atau bernama tunggal diberi tanda karena identitasnya belum pasti.</li>
   <li>Penulis baru adalah mereka yang artikel pertamanya di jurnal terindeks terbit pada ${papan.jendela[0]} atau sesudahnya. Sebagian mungkin sudah lama menulis di tempat lain.</li>
   <li>Penulis tidak diberi kelas Lex. Jumlah artikel satu orang terlalu sedikit, dan identitas penulis di OpenAlex belum selalu tepat.</li>
+  <li>Penulis yang keluar dari semua daftar tidak dihapus. Profilnya menjadi arsip: angkanya berhenti diperbarui, tidak ikut peringkat, dan diberi tanggal. Bila ia masuk lagi ke salah satu daftar, profil biasanya kembali. Penulis bisa meminta arsipnya dihapus lewat <a href="${REPO}/issues/new">halaman koreksi</a> dengan menyebut ID OpenAlex-nya.</li>
   <li>OpenAlex mengenali penulis secara otomatis. Dua orang bernama sama bisa tergabung, dan satu orang bisa terpecah menjadi beberapa profil.</li>
   <li>Profil yang terpecah digabungkan bila ORCID-nya sama. Penggabungan dibatalkan bila namanya tidak punya kata yang sama, atau bila kedua profil tampil bersama di satu artikel. Profil terpecah yang tanpa ORCID hanya digabungkan setelah diperiksa, misalnya atas laporan pemiliknya (<a href="${REPO}/blob/main/data/gabung_penulis.csv">daftar dan dasarnya</a>). Karya yang keliru ditempelkan ke seorang penulis dilepas dengan cara yang sama (<a href="${REPO}/blob/main/data/bukan_karya.csv">daftar</a>). <a href="${REPO}/blob/main/data/profil_ganda.csv">Daftar lengkapnya</a> terbuka.</li>
   <li>Peringkat ini tidak dirancang untuk menilai kinerja dosen, kenaikan jabatan, atau mutu artikel. Penulis dapat meminta koreksi dari halaman profilnya.</li></ul>

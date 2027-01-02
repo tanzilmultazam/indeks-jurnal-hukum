@@ -35,6 +35,9 @@ jobs:
       - run: python scripts/jenis_penerbit.py
       - name: Susun daftar penerbit
         run: python scripts/susun_penerbit.py
+      - name: Arsipkan profil penulis yang keluar dari semua daftar
+        continue-on-error: true # profil lama tetap ada di riwayat Git
+        run: python scripts/arsip_penulis.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

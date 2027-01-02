@@ -71,6 +71,9 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/hitung_afiliasi.py
+      - name: Arsipkan profil penulis yang keluar dari semua daftar
+        continue-on-error: true # profil lama tetap ada di riwayat Git
+        run: python scripts/arsip_penulis.py
       - name: Simpan perubahan
         env:
           GH_TOKEN: ${{ github.token }}
