@@ -631,6 +631,7 @@ function pasangPosisi(id) {
 }
 
 function gambarPenulis(id, o, d) {
+  document.title = `${o.nama} | ${NAMA}`;
   const J = papan.jendela.join("–"), [n, nilai, lo, hi, top] = d.nilai, cukup = n >= papan.penulis_cfg.min_artikel;
   const [nk, total, sendiri, bersih] = d.semua;
   const t0 = d.tahun[0][0], t1 = d.tahun.at(-1)[0], per = new Map(d.tahun), maks = Math.max(...d.tahun.map(t => t[1]));
