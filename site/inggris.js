@@ -43,6 +43,7 @@ function catatan(t) {
   if ((m = t.match(/^Hanya (\d+) artikel tercatat dalam (\d+) tahun$/))) return `Only ${m[1]} article${jamak(+m[1])} recorded in ${m[2]} years`;
   if ((m = t.match(/^Tidak ada karya tercatat sejak (\d+)$/))) return `No works recorded since ${m[1]}`;
   return {
+    "Jurnal multidisiplin: kurang dari separuh judul terbarunya bertema hukum": "Multidisciplinary journal: fewer than half of its recent titles are on law",
     "ISSN tidak tercatat di OpenAlex": "No ISSN recorded in OpenAlex",
     "Terindeks Scopus pada bidang hukum (ASJC 3308); porsi topik hukum di OpenAlex di bawah ambang": "Indexed in Scopus under Law (ASJC 3308); its share of law topics in OpenAlex is below the threshold",
     "Jurnal hukum anggota APJHI dan terindeks Scopus; porsi topik hukum di OpenAlex di bawah ambang": "Law journal, APJHI member, and indexed in Scopus; its share of law topics in OpenAlex is below the threshold",
