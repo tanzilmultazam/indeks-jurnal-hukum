@@ -79,7 +79,13 @@ const LEMBAGA = {
   "Ministry of Education and Culture": "Kementerian Pendidikan dan Kebudayaan",
   "Ministry of Environment and Forestry, Republic of Indonesia": "Kementerian Lingkungan Hidup dan Kehutanan",
   "Ministry of Research, Technology and Higher Education": "Kementerian Riset, Teknologi, dan Pendidikan Tinggi",
-  "Indonesian Bakti University of Banyuwangi": "Universitas Bakti Indonesia Banyuwangi"
+  "Indonesian Bakti University of Banyuwangi": "Universitas Bakti Indonesia Banyuwangi",
+  "Islamic Institute of DDI Sidnreng Rappang": "Institut Agama Islam Darud Dawah Wal Irsyad Sidenreng Rappang",
+  "Institute of Transportation and Logistic Trisakti": "Institut Transportasi dan Logistik Trisakti",
+  "Informatics and Business Institute Darmajaya": "Institut Informatika dan Bisnis Darmajaya",
+  "International Women University": "Universitas Wanita Internasional",
+  "LSPR Institute of Communication and Business": "Institut Komunikasi dan Bisnis LSPR",
+  "Research and Development Agency of East Java Province": "Badan Penelitian dan Pengembangan Provinsi Jawa Timur"
 };
 // Lembaga asing, nama diri, atau yang belum pasti: biarkan apa adanya.
 const TETAP = new Set(["Kampala International University", "Gümüşhane University", "University of Customs and Finance",

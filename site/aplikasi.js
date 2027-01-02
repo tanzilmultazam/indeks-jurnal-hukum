@@ -808,7 +808,8 @@ const keteranganLembaga = x => jenisDari(x) === "luar" ? negaraLembaga(x.negara)
 let dataLembaga = null;
 const muatDataLembaga = () => dataLembaga ??= fetch("data/lembaga.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
-    const m = new Map(d.lembaga.map(([k, nama, jenis, kini, semua, artikel, negara]) => [nama, { k, nama, jenis, kini, semua, artikel, negara, orang: [], cari: lipat(`${nama} ${jenis === "luar" ? negaraLembaga(negara) : ""}`) }]));
+    const namaLama = new Map(Object.entries(LEMBAGA).map(([lama, kini]) => [kini, lama])); // nama di OpenAlex tetap bisa dicari
+    const m = new Map(d.lembaga.map(([k, nama, jenis, kini, semua, artikel, negara]) => [nama, { k, nama, jenis, kini, semua, artikel, negara, orang: [], cari: lipat(`${nama} ${namaLama.get(nama) || ""} ${jenis === "luar" ? negaraLembaga(negara) : ""}`) }]));
     return { jendela: d.jendela, total: d.penulis, nama: m, kode: new Map([...m.values()].map(x => [x.k, x])) };
   }).catch(e => { dataLembaga = null; throw e; });
 let orangLembaga = null;
