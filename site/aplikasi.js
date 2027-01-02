@@ -268,7 +268,7 @@ const asalPonsel = j => {
   return t.map(x => `<div class="fakta asalPonsel">${x}</div>`).join("");
 };
 
-const tautPenerbit = j => j.pn ? `<a class="halus" href="#/penerbit/${j.pn}">${esc(data.penerbit[j.pn])}</a>` : esc(lembaga(j.penerbit) || (EN ? "Publisher not recorded" : "Penerbit tidak tercatat"));
+const tautPenerbit = j => j.pn || j.pl ? `<a class="halus" href="#/penerbit/${j.pn || j.pl}">${esc(data.penerbit[j.pn || j.pl])}</a>` : esc(lembaga(j.penerbit) || (EN ? "Publisher not recorded" : "Penerbit tidak tercatat"));
 const barisJurnal = j => {
   const b = papan?._nilai.get(j.id), q = sendiriDari(j);
   return `<li>${blokBaris(j)}<div>
@@ -862,6 +862,7 @@ function halPenerbit(k) {
   const nilai = j => papan?._nilai.get(j.id)?.[2] ?? -1;
   const nomorBagi = papan ? nomorUrut(papan.penulis.bagi, 2) : null;
   const penulis = papan ? papan.penulis.bagi.map(b => [nomorBagi.get(b[0]), b]).filter(([, b]) => { const a = lembaga(papan.orang[b[0]].afiliasi); return a && a === x.nama; }).slice(0, 10) : [];
+  const luar = data.jurnal.filter(j => !j.terindeks && j.pl === k);
   const sinta = x.sinta.map((n, i) => n && `SINTA ${i + 1}: ${angka(n)}`).filter(Boolean).join(", "), tanpaSinta = x.jurnal.length - x.sinta.reduce((a, b) => a + b, 0);
   isi.innerHTML = `<p class="kembali"><a href="#/penerbit">${EN ? `Back to the publisher list` : `Kembali ke daftar penerbit`}</a></p>
   <div class="profil warnaPenerbit"><div class="muka"><div class="isiMuka"><h1>${esc(x.nama)}</h1>
@@ -878,6 +879,7 @@ function halPenerbit(k) {
   ${EN ? `<h2>Journals</h2>` : `<h2>Jurnal</h2>`}
   ${judulKolom()}
   <ul class="daftar${papan?.asal ? " tiga" : ""}">${[...x.jurnal].sort((a, b) => nilai(b) - nilai(a) || b.n - a.n).map(barisJurnal).join("")}</ul>
+  ${luar.length ? `${EN ? `<h2>Not in the index</h2><p class="redup">Other journals of this publisher in our data. They are not counted in the figures above.</p>` : `<h2>Tidak terindeks</h2><p class="redup">Jurnal lain dari penerbit ini di data kami. Tidak dihitung dalam angka di atas.</p>`}<ul class="luarPenerbit">${luar.map(j => `<li><a class="nama" href="#/jurnal/${j.id}">${esc(j.nama)}</a><span class="fakta">${esc(alasanLuar(j))}</span></li>`).join("")}</ul>` : ""}
   ${penulis.length ? `${EN ? `<h2>Authors in the top ${angka(papan.penulis.bagi.length)}</h2>` : `<h2>Penulis di ${angka(papan.penulis.bagi.length)} teratas</h2>`}
   <p class="redup">${EN ? `Authors whose recorded affiliation is this institution, according to the <a href="#/penulis">author ranking</a>. Their articles may appear in any indexed journal.` : `Penulis yang afiliasinya tercatat di lembaga ini, menurut <a href="#/penulis">peringkat penulis</a>. Artikelnya bisa terbit di jurnal mana pun yang terindeks.`}</p>
   <ul class="papan berpita">${penulis.map(([no, b]) => `<li><span class="no${kelompokUrut(no) ? " rentang" : ""}">${kelompokUrut(no) ? rentangUrut(kelompokUrut(no)) : no}</span><div><a class="nama" href="#/penulis/${b[0]}">${esc(papan.orang[b[0]].nama)}</a><span class="rel"><i style="width:${100 * b[2] / penulis[0][1][2]}%"></i></span></div><span class="skor"><b>${kali(b[2])}${EN ? `</b> shared citations</span>` : `</b> sitasi berbagi</span>`}</li>`).join("")}</ul>` : ""}</div>`;

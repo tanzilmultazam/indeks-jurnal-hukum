@@ -19,3 +19,4 @@ def test_susun_menyatukan_domain_kampus_saja():
     n = susun(d, {x["penerbit"]: x["penerbit"] for x in d if x["penerbit"]})
     assert [x.get("pn") for x in d] == ["universitas-airlangga"] * 2 + ["lpkd", "universitas-widya-karya", None, None]
     assert n["lpkd"] == "LPKD"
+    assert [x.get("pl") for x in d] == [None] * 5 + ["lpkd"]

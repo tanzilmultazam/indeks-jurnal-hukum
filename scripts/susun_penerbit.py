@@ -2,7 +2,7 @@
 """Menyatukan jurnal terindeks per penerbit untuk halaman penerbit di situs.
 
 Jurnal disatukan bila nama penerbitnya sama atau situsnya berada di domain kampus/pemerintah yang sama.
-Hasilnya: j["pn"] (kode penerbit) dan daftar nama penerbit di jurnal.json.
+Hasilnya: j["pn"] (kode penerbit), j["pl"] (kode penerbit untuk jurnal yang tidak terindeks), dan daftar nama penerbit di jurnal.json.
 """
 import json
 import re
@@ -40,6 +40,7 @@ def susun(jurnal, peta):
     ada = [j for j in jurnal if j["terindeks"] and j["penerbit"]]
     for j in jurnal:
         j.pop("pn", None)
+        j.pop("pl", None)
     for j in ada:
         n = ("n", re.sub(r"[^a-z0-9]+", " ", peta[j["penerbit"]].lower()).strip())
         induk[akar(("j", j["id"]))] = akar(n)
@@ -59,6 +60,17 @@ def susun(jurnal, peta):
         nama[k] = n
         for j in g:
             j["pn"] = k
+    # Jurnal yang tidak terindeks hanya ditautkan ke penerbit yang sudah ada; ia tidak mengubah pengelompokan.
+    milik = {akar(("j", j["id"])): j["pn"] for j in ada}
+    for j in jurnal:
+        if j["terindeks"]:
+            continue
+        d = domain(j["situs"])
+        d = PADANAN.get(d, d)
+        n = re.sub(r"[^a-z0-9]+", " ", peta[j["penerbit"]].lower()).strip() if j["penerbit"] else None
+        k = next((x for x in (("n", n), ("d", d)) if x[1] and x in induk), None)
+        if k:
+            j["pl"] = milik[akar(k)]
     return dict(sorted(nama.items()))
 
 

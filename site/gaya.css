@@ -368,3 +368,4 @@ summary::after{content:"";width:.5rem;height:.5rem;border:solid;border-width:0 2
 #bidangTulisan,#posisiBidang{max-width:40rem}
 .daftarBidang{list-style:none;margin:1rem 0;padding:0;border-top:2px solid #573a77}.daftarBidang li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--garis)}.daftarBidang a{font-weight:700}.daftarBidang span{color:var(--redup);white-space:nowrap}
 #daftar li.luarIndeks{display:block;border-left:4px solid var(--redup);padding-left:1rem}.luarIndeks p{margin:.35rem 0}.luarIndeks .fakta{display:block}
+.luarPenerbit{list-style:none;padding:0;margin:0 0 1.5rem}.luarPenerbit li{padding:.6rem 0;border-bottom:1px solid var(--kabut)}.luarPenerbit .fakta{display:block}
