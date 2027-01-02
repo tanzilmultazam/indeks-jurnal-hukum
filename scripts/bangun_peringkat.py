@@ -20,8 +20,8 @@ from bangun_indeks import AKAR, KuotaHabis, ambil, tulis_csv_jurnal  # noqa: E40
 from kelompok_penerbit import kelompokkan  # noqa: E402
 
 PERIODE = ("semua", "jendela")
-JUMLAH_PENULIS = 200
-KUOTA_MINIMAL = 0.6  # dolar; korpus sekitar 0,18, pemeriksaan penyitasi penulis sekitar 0,3
+JUMLAH_PENULIS = 1000
+KUOTA_MINIMAL = 0.9  # dolar, termasuk saldo prabayar; korpus sekitar 0,18, pemeriksaan penyitasi 1.000 penulis ditaksir 0,4–0,7
 
 
 def pendek(u):

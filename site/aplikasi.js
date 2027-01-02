@@ -740,7 +740,7 @@ function halPenerbit(k) {
   ${EN ? `<h2>Journals</h2>` : `<h2>Jurnal</h2>`}
   ${judulKolom()}
   <ul class="daftar${papan?.asal ? " tiga" : ""}">${[...x.jurnal].sort((a, b) => nilai(b) - nilai(a) || b.n - a.n).map(barisJurnal).join("")}</ul>
-  ${penulis.length ? `${EN ? `<h2>Authors in the top 200</h2>` : `<h2>Penulis di 200 teratas</h2>`}
+  ${penulis.length ? `${EN ? `<h2>Authors in the top ${angka(papan.penulis.bagi.length)}</h2>` : `<h2>Penulis di ${angka(papan.penulis.bagi.length)} teratas</h2>`}
   <p class="redup">${EN ? `Authors whose recorded affiliation is this institution, according to the <a href="#/penulis">author ranking</a>. Their articles may appear in any indexed journal.` : `Penulis yang afiliasinya tercatat di lembaga ini, menurut <a href="#/penulis">peringkat penulis</a>. Artikelnya bisa terbit di jurnal mana pun yang terindeks.`}</p>
   <ul class="papan berpita">${penulis.map(([no, b]) => `<li><span class="no">${no}</span><div><a class="nama" href="#/penulis/${b[0]}">${esc(papan.orang[b[0]].nama)}</a><span class="rel"><i style="width:${100 * b[2] / penulis[0][1][2]}%"></i></span></div><span class="skor"><b>${kali(b[2])}${EN ? `</b> shared citations</span>` : `</b> sitasi berbagi</span>`}</li>`).join("")}</ul>` : ""}</div>`;
 }
