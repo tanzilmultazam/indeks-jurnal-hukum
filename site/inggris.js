@@ -53,7 +53,7 @@ function catatan(t) {
 }
 
 const BULAN_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const JUDUL_METODE_EN = { masuk: "How journals enter the index", periode: "Period behind each figure", metadata: "Metadata completeness", lex: "Scores and Lex classes", cabang: "Score within the same branch of law", asal: "Citation sources", penulis: "Author ranking", bidang: "Authors' fields of writing", sinta: "SINTA rank", scopus: "Scopus and APJHI membership", volume: "Publication volume", sendiri: "Authors from the journal's own publisher", edisi: "Author diversity by issue", afiliasi: "Author affiliations", negara: "Author countries", penerbit: "Publisher pages", peta: "Map", kelompok: "Publisher types", batas: "Data limitations", badge: "Badge for journal websites", koreksi: "Corrections and updates" };
+const JUDUL_METODE_EN = { masuk: "How journals enter the index", periode: "Period behind each figure", metadata: "Metadata completeness", lex: "Scores and Lex classes", cabang: "Score within the same branch of law", asal: "Citation sources", penulis: "Author ranking", lembaga: "Authors by institution", bidang: "Authors' fields of writing", sinta: "SINTA rank", scopus: "Scopus and APJHI membership", volume: "Publication volume", sendiri: "Authors from the journal's own publisher", edisi: "Author diversity by issue", afiliasi: "Author affiliations", negara: "Author countries", penerbit: "Publisher pages", peta: "Map", kelompok: "Publisher types", batas: "Data limitations", badge: "Badge for journal websites", koreksi: "Corrections and updates" };
 
 function metodeInggris(bagian, h2, kurasi) {
   const a = data.ambang, p = x => `${Math.round(x * 100)}%`, J = data.jendela.join("–");
@@ -141,6 +141,12 @@ function metodeInggris(bagian, h2, kurasi) {
   <li>Split profiles are combined when they have the same ORCID. They are not combined if their names share no word, or if both appear on the same article. Split profiles without an ORCID are combined only after a check, for example when the owner reports them (<a href="${REPO}/blob/main/data/gabung_penulis.csv">list and grounds</a>). Works wrongly attached to an author are removed in the same way (<a href="${REPO}/blob/main/data/bukan_karya.csv">list</a>). The <a href="${REPO}/blob/main/data/profil_ganda.csv">full list</a> is open.</li>
   <li>This ranking is not designed to assess lecturers' performance, promotion, or the quality of articles. Authors can request a correction from their profile page.</li></ul>
   <p>The design draws on <a href="https://doi.org/10.48550/arXiv.1501.04431">Waltman and van Eck (2015)</a> on dividing citations among authors, <a href="https://doi.org/10.1371/journal.pbio.3000384">Ioannidis et al. (2019)</a> on self-citation and side-by-side measures, and the <a href="https://doi.org/10.1038/520429a">Leiden Manifesto (2015)</a> on the limits of using metrics.</p>` : ""}
+  ${h2("lembaga")}
+  <ul><li>An author's institution is the affiliation recorded most often on their articles in indexed journals, the same one shown in their profile. Authors who have moved are counted at one institution only.</li>
+  <li>The main figure is the number of authors with at least one article in ${J}, including students and people who wrote only once. It is not the number of law lecturers at the institution.</li>
+  <li>OpenAlex author profiles are counted. A person split into several profiles may be counted more than once, while authors without a recorded affiliation are not counted.</li>
+  <li>An article counts once for each institution whose authors took part, so the total over all institutions exceeds the number of articles.</li>
+  <li>Only institutions with at least five authors, or with an author who has a profile, are included. The order shows numbers, not quality, and institutions are not given a class.</li></ul>
   ${h2("bidang")}
   <p>This section is a trial. Its accuracy is due to be checked by two law lecturers on 200 random titles, and the results may change what is shown.</p>
   <ul><li>Fields are read from keywords in titles, in Indonesian and English, for 20 fields of law. OpenAlex topics are not used because most Indonesian law works fall into a few topics that are too general.</li>
